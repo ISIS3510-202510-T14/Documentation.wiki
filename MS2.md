@@ -46,6 +46,19 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
 
 # 3. Interview Summaries
 
+# 3.1. Food Waste
+[Edited interview audio: 5 minutes](https://uniandes-my.sharepoint.com/:u:/g/personal/ds_valderrama_uniandes_edu_co/EaIUywlV0IBEl8G-oZop_0QB0vt-C1sAwMjawen6GClleQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=TEwgZH)
+
+[Full interview audio](https://uniandes-my.sharepoint.com/:u:/g/personal/ds_valderrama_uniandes_edu_co/ETOCj9HEMH1FplHHF2aZd68Bv5JVYFFuENq-nzKJaOBqXA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qqNDCz)
+
+[Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:w:/g/personal/ds_valderrama_uniandes_edu_co/EQd7C3hmEvdBoIf1Bb6UbqcBuRzQ_b3omPMoS9N9xZVtgQ?e=mHXqc1)
+
+Interviewer: David Valderrama
+
+Interviewee: Deni Shkembi, 3rd year student at Université Libre de Bruxelles
+
+Purpose: This interview with Deni aimed to collect user insights and feedback during the empathize and define stages of the design thinking process. The goal was to understand his experiences with surplus food on campus, identify the features he would find great value in for a surplus food sale app, and uncover potential challenges. These insights are crucial for validating the problem, understanding user needs, and ensuring the app's design is practical and user-centered.
+
 # 4. Journey Map
 
 # 5. Brainstorming Process
