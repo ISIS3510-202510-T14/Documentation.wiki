@@ -1,6 +1,5 @@
 # Introduction
 # Table of Contents
-# Table of contents
 
 - [1. Selected Problems](#1-selected-problems)  
   - [1.1. Food Waste](#11-food-waste)  
