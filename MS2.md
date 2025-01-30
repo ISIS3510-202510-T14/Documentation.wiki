@@ -1,4 +1,6 @@
 # Introduction
+In this microsprint, we applied the first four steps of the design thinking process to four different problems in order to identify which problem to develop during the semester. This approach helped us gain a deeper understanding of the users who would be using the application.
+
 # Table of Contents
 
 - [1. Selected Problems](#1-selected-problems)  
