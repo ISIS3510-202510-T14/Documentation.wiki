@@ -1,7 +1,7 @@
 # Introduction
 In this microsprint, we applied the first four steps of the design thinking process to three different problems in order to identify which problem to develop during the semester. This approach helped us gain a deeper understanding of the users who would be using the application.
 
-# Table of contents
+# Table of Contents
 
 - [1. Selected Problems](#1-selected-problems)  
   - [1.1. Food Waste](#11-food-waste)  
@@ -18,11 +18,11 @@ In this microsprint, we applied the first four steps of the design thinking proc
 
 - [6. Prototype](#6-prototype)  
 
-# 1. Selected problems
+# 1. Selected Problems
 
 ## 1.1. Food Waste
 
-# 2. Interview structures
+# 2. Interview Structures
 
 ## 2.1. Food Waste
 
@@ -31,6 +31,6 @@ In this microsprint, we applied the first four steps of the design thinking proc
 
 # 4. Journey Maps
 
-# 5. Brainstorming process
+# 5. Brainstorming Process
 
 # 6. Prototype
