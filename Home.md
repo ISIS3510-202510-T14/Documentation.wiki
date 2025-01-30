@@ -1,0 +1,1 @@
+Welcome to the Campus Picks wiki! Please use the Project Sidebar to navigate to each sprint's sub-wiki.
