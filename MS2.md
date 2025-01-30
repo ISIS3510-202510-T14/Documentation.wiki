@@ -53,11 +53,21 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
 
 [Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:w:/g/personal/ds_valderrama_uniandes_edu_co/EQd7C3hmEvdBoIf1Bb6UbqcBuRzQ_b3omPMoS9N9xZVtgQ?e=mHXqc1)
 
-Interviewer: David Valderrama
+**Interviewer:** David Valderrama
 
-Interviewee: Deni Shkembi, 3rd year student at Université Libre de Bruxelles
+**Interviewee:** Deni Shkembi, 3rd year student at Université Libre de Bruxelles
 
-Purpose: This interview with Deni aimed to collect user insights and feedback during the empathize and define stages of the design thinking process. The goal was to understand his experiences with surplus food on campus, identify the features he would find great value in for a surplus food sale app, and uncover potential challenges. These insights are crucial for validating the problem, understanding user needs, and ensuring the app's design is practical and user-centered.
+**Purpose:** This interview with Deni aimed to collect user insights and feedback during the empathize and define stages of the design thinking process. The goal was to understand his experiences with surplus food on campus, identify the features he would find great value in for a surplus food sale app, and uncover potential challenges. These insights are crucial for validating the problem, understanding user needs, and ensuring the app's design is practical and user-centered.
+
+**What? How? Why? Who? Analysis:**
+
+| Situation | What? | How? | Why? | Who? |
+|-----------|-------|------|------|------|
+| **Uncertainty About Surplus Food Availability** | Students are unsure when surplus food is available on campus. | There's no notification system or real-time updates about leftover food, leaving students uninformed. | Lack of timely information discourages students from utilizing available surplus food, leading to missed opportunities for both saving money and reducing food waste. | Students who rely on campus food services, especially those looking to save money on meals. |
+| **Inflexible Pickup Times** | Students face difficulties in picking up surplus food due to rigid or inconvenient pickup schedules. | The system used by students requires them to pick up food within a narrow time window, often resulting in long waits or missed opportunities. | Inflexible pickup times make it hard for students with busy or unpredictable schedules to take advantage of the surplus food, leading to potential food waste. | Students with varied schedules, particularly those balancing classes, part-time jobs, and other commitments. |
+| **Lack of Ability to Notify Dietary Restrictions** | Students receive surplus food items that may not align with their dietary preferences. | The current system provides pre-packed food bundles without allowing students to choose specific items. | Receiving unwanted food items leads to additional waste as students may not use all the food they receive. | Students with dietary restrictions, specific preferences, or allergies. |
+| **Limited Awareness of the App’s Benefits** | Students are unaware of the potential benefits of using the food waste reduction initiatives. | Already-existing initiatives lack clear communication about their features, such as discounts, loyalty rewards, or the environmental impact of reducing food waste. | Without understanding the full range of benefits, students may be less motivated to use the app regularly, reducing its effectiveness in tackling food waste. | All students on campus, especially those who are price-sensitive or interested in sustainability. |
+
 
 # 4. Journey Map
 
