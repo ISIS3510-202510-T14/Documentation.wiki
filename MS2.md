@@ -15,8 +15,10 @@ In this microsprint, we applied the first four steps of the design thinking proc
 
 - [3. Interview Summaries](#3-interview-summaries)  
   - [3.1. Food Waste](#31-food-waste)  
-
+  - [3.2. Campus Picks](#31-campus-picks)
+ 
 - [4. Journey Maps](#4-journey-maps)  
+  - [4.2. Campus picks](#42-campus-picks)
 
 - [5. Brainstorming Process](#5-brainstorming-process)  
 
@@ -137,7 +139,7 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 | **Lack of Ability to Notify Dietary Restrictions** | Students receive surplus food items that may not align with their dietary preferences. | The current system provides pre-packed food bundles without allowing students to choose specific items. | Receiving unwanted food items leads to additional waste as students may not use all the food they receive. | Students with dietary restrictions, specific preferences, or allergies. |
 | **Limited Awareness of the App’s Benefits** | Students are unaware of the potential benefits of using the food waste reduction initiatives. | Already-existing initiatives lack clear communication about their features, such as discounts, loyalty rewards, or the environmental impact of reducing food waste. | Without understanding the full range of benefits, students may be less motivated to use the app regularly, reducing its effectiveness in tackling food waste. | All students on campus, especially those who are price-sensitive or interested in sustainability. |
 
-## 3.2 Campus pickups
+## 3.2 Campus Picks
 
 [Full interview audio](https://uniandes-my.sharepoint.com/:u:/g/personal/f_bogota_uniandes_edu_co/EWlqzEkWfSNAjns2sERLdQcBO55OP9M_0hWwJApQj_FgpQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aSo8DF)
 
@@ -163,7 +165,7 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 
 # 4. Journey Map
 
-## 4.1 Campus pickups
+## 4.1 Campus picks
 
 ![Mapa del recorrido del cliente](https://github.com/user-attachments/assets/07dfc5f3-fc25-43c9-acfc-ca7541bc121f)
 
