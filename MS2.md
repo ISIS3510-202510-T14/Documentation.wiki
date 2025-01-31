@@ -104,6 +104,8 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
 
 [Full interview audio](https://uniandes-my.sharepoint.com/:u:/g/personal/f_bogota_uniandes_edu_co/EWlqzEkWfSNAjns2sERLdQcBO55OP9M_0hWwJApQj_FgpQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aSo8DF)
 
+[Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:w:/g/personal/f_bogota_uniandes_edu_co/EUTvxnQJoDBCseo8MZhl7zIBmQlIIwWjatX4tRGGwlZPFw?e=eH5ub4)
+
 **Interviewer:** Federico Bogotá
 
 **Interviewee:** Juan Diego Bogotá
