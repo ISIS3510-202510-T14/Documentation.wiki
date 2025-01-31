@@ -139,7 +139,7 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 
 [Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:w:/g/personal/f_bogota_uniandes_edu_co/EUTvxnQJoDBCseo8MZhl7zIBmQlIIwWjatX4tRGGwlZPFw?e=eH5ub4)
 
-[Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:u:/g/personal/f_bogota_uniandes_edu_co/EdkpiE45qo9Nmj76IpFhCrEBX9KvBNCIIYpvY3PzVc7yNA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Ehk701
+[Edited interview audio: 5 minutes](https://uniandes-my.sharepoint.com/:u:/g/personal/f_bogota_uniandes_edu_co/EdkpiE45qo9Nmj76IpFhCrEBX9KvBNCIIYpvY3PzVc7yNA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Ehk701
 )
 
 
