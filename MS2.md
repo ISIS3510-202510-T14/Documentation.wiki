@@ -22,6 +22,9 @@ In this microsprint, we applied the first four steps of the design thinking proc
 ## 1.1. Food Waste
 Food waste is a major problem and one of the main sources of waste. Businesses in the food industry often produce more than they need to meet customer demand. To address this issue, there are two solutions that can be implemented. One is to change the business model to one where food is only prepared once an order is placed. The other solution is to sell or give away excess food. An app can be used to connect nearby consumers with businesses that have leftover food. This allows customers to “rescue” the food and prevents it from going to waste. The app can also help users find nearby shops, such as restaurants, cafes, and bakeries. While there may not be discounts on the food, the service is still developing and the concept of rescuing food is still meaningful.
 
+## 1.2. Academic News
+Imagine having a single, streamlined platform where all the announcements, deadlines, and opportunities relevant to your university life converge. Our academic news app does just that: it gathers essential updates from various channels—faculty bulletins, student forums, department newsletters—and organizes them into one intuitive feed. With customized filters by topic or major, you’ll never miss an upcoming internship or research opportunity again. Need timely reminders? The built-in calendar syncs key dates like seminar schedules, scholarship deadlines, and group project milestones, sending notifications straight to your device so you stay ahead of the curve. Best of all, the app’s recommendation engine tailors content to your personal interests, spotlighting the announcements that matter most to you. Your academic journey just got easier, more efficient, and a whole lot more exciting!
+
 # 2. Interview Structures
 ## 2.1. Food Waste
 ### **I. How often do you notice surplus food at campus businesses, and what typically happens to it?**
