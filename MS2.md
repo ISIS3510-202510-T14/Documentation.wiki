@@ -51,7 +51,7 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 ### **VII. What challenges or concerns do you think might arise with an app like this? How could these challenges be addressed to ensure the app's success on your campus?**
   - **Purpose:** This question is intended to surface potential obstacles and user concerns that could hinder the app’s effectiveness. By identifying these challenges early, designers can proactively address them in the design process, leading to a more robust and user-centered solution.
 
-## 3.1. Campus Picks
+## 2.2. Campus Picks
 
 ### I. "Have you ever participated in any official university sport, or have you only attended events as a spectator or a recreational player?"
 - **Purpose:** This question clarifies the interviewee’s level of involvement with university sports. It helps determine whether they have an official player background or if they engage more casually as a spectator or recreational participant.
@@ -80,6 +80,33 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 
 ### VI. "What do you think could go wrong with such an initiative? Is there anything that worries you or that you believe wouldn’t work?"
 - **Purpose:** This question invites the interviewee to consider potential drawbacks or risks. Identifying possible issues ensures that we can address them and refine the idea to better suit user concerns and expectations.
+
+## 2.3. Academic News
+
+### I. "¿Dónde y cómo sueles enterarte de noticias o fechas importantes de tu carrera (convocatorias, seminarios, becas, trámites)?"
+- **Propósito:** Conocer los canales actuales (redes sociales, correo, páginas web, boca a boca) y entender la rutina de búsqueda de información.
+
+---
+
+### II. "¿Con qué problemas te has encontrado cuando intentas mantenerte al día con la información relevante de tu carrera o de la universidad?"
+- **Propósito:** Identificar “pain points” específicos, como dispersión de la información, poca claridad en las fechas límite, exceso de correos, etc.
+
+---
+
+### III. "¿Qué tipo de noticias y oportunidades te interesan más (ofertas de empleo, eventos académicos, proyectos de investigación, trámites administrativos, etc.) y por qué?"
+- **Propósito:** Comprender prioridades de contenido y las motivaciones detrás de cada tipo de información.
+
+---
+
+### IV. "¿Cuál sería la manera ideal de recibir alertas sobre noticias o eventos importantes (notificaciones instantáneas, correos semanales, canales de mensajería interna, etc.)?"
+- **Propósito:** Identificar la frecuencia y el medio preferido para difundir la información, asegurando que el usuario se mantenga actualizado sin saturación.
+
+---
+
+### V. "Si tuvieras una app que centralizara todas las noticias y oportunidades de tu carrera, ¿qué características o funcionalidades crees que no podrían faltar (filtros por tema, calendario integrado, recomendaciones personalizadas, etc.)?"
+- **Propósito:** Descubrir los elementos que harían la app verdaderamente valiosa y práctica para el usuario.
+
+---
 
 
 # 3. Interview Summaries
