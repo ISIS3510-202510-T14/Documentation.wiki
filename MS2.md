@@ -158,6 +158,11 @@ Edit
 
 # 4. Journey Map
 
+## 4.1 Campus pickups
+
+![Mapa del recorrido del cliente](https://github.com/user-attachments/assets/07dfc5f3-fc25-43c9-acfc-ca7541bc121f)
+
+
 # 5. Brainstorming Process
 
 # 6. Prototype
