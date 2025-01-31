@@ -139,16 +139,15 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 
 [Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:w:/g/personal/f_bogota_uniandes_edu_co/EUTvxnQJoDBCseo8MZhl7zIBmQlIIwWjatX4tRGGwlZPFw?e=eH5ub4)
 
+[Edited interview audio: 5 minutes] https://uniandes-my.sharepoint.com/:u:/g/personal/f_bogota_uniandes_edu_co/EdkpiE45qo9Nmj76IpFhCrEBX9KvBNCIIYpvY3PzVc7yNA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Ehk701
+
 **Interviewer:** Federico Bogotá
 
 **Interviewee:** Juan Diego Bogotá
 
 
 
-Who?
-markdown
-Copy
-Edit
+
 | **Situation**| **What?**|**How?**|**Why?**|**Who?**|                                                                                                                                                                                                                       
 |--------|--------|------|--------|-------|
 | **Low Awareness of Upcoming Games**|Many students do not know when campus sports events are scheduled.                                                                | Official announcements are often limited to specific channels or shared at the last minute, reaching only a small audience.  | Without timely, broad communication, potential attendees remain uninformed and miss opportunities to support campus teams. | General student body and potential spectators who might attend if they had better information.|
