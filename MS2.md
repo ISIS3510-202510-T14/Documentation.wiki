@@ -73,7 +73,7 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
 ---
 
 ### VI. "What do you think could go wrong with such an initiative? Is there anything that worries you or that you believe wouldn’t work?"
-- **Purpose:** This question invites the interviewee to consider potential drawbacks or risks. Identifying possible issues early on ensures that designers can address them and refine the idea to better suit user concerns and expectations.
+- **Purpose:** This question invites the interviewee to consider potential drawbacks or risks. Identifying possible issues ensures that we can address them and refine the idea to better suit user concerns and expectations.
 
 
 # 3. Interview Summaries
