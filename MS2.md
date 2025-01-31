@@ -153,6 +153,7 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 
 **Interviewee:** Juan Diego Bogotá
 
+**Purpose:** The objective was to explore experiences and challenges related to student participation in university sports events, understand motivational factors, and identify potential barriers. These insights are essential for validating the problem, understanding user behaviors, and designing a solution that fosters greater student engagement and attendance at sports events.
 
 
 
