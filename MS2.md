@@ -81,30 +81,30 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 ### VI. "What do you think could go wrong with such an initiative? Is there anything that worries you or that you believe wouldn’t work?"
 - **Purpose:** This question invites the interviewee to consider potential drawbacks or risks. Identifying possible issues ensures that we can address them and refine the idea to better suit user concerns and expectations.
 
-## 2.3. Academic News
+## 2.3. Information Sources and App Features
 
-### I. "¿Dónde y cómo sueles enterarte de noticias o fechas importantes de tu carrera (convocatorias, seminarios, becas, trámites)?"
-- **Propósito:** Conocer los canales actuales (redes sociales, correo, páginas web, boca a boca) y entender la rutina de búsqueda de información.
-
----
-
-### II. "¿Con qué problemas te has encontrado cuando intentas mantenerte al día con la información relevante de tu carrera o de la universidad?"
-- **Propósito:** Identificar “pain points” específicos, como dispersión de la información, poca claridad en las fechas límite, exceso de correos, etc.
+### I. "Where and how do you usually learn about important news or dates related to your program (calls, seminars, scholarships, procedures)?"
+- **Purpose:** To understand the current channels (social media, email, websites, word of mouth) and to comprehend the information search routine.
 
 ---
 
-### III. "¿Qué tipo de noticias y oportunidades te interesan más (ofertas de empleo, eventos académicos, proyectos de investigación, trámites administrativos, etc.) y por qué?"
-- **Propósito:** Comprender prioridades de contenido y las motivaciones detrás de cada tipo de información.
+### II. "What problems have you encountered when trying to stay updated with relevant information about your program or the university?"
+- **Purpose:** To identify specific pain points, such as information dispersion, unclear deadlines, excessive emails, etc.
 
 ---
 
-### IV. "¿Cuál sería la manera ideal de recibir alertas sobre noticias o eventos importantes (notificaciones instantáneas, correos semanales, canales de mensajería interna, etc.)?"
-- **Propósito:** Identificar la frecuencia y el medio preferido para difundir la información, asegurando que el usuario se mantenga actualizado sin saturación.
+### III. "What types of news and opportunities interest you the most (job offers, academic events, research projects, administrative procedures, etc.) and why?"
+- **Purpose:** To understand content priorities and the motivations behind each type of information.
 
 ---
 
-### V. "Si tuvieras una app que centralizara todas las noticias y oportunidades de tu carrera, ¿qué características o funcionalidades crees que no podrían faltar (filtros por tema, calendario integrado, recomendaciones personalizadas, etc.)?"
-- **Propósito:** Descubrir los elementos que harían la app verdaderamente valiosa y práctica para el usuario.
+### IV. "What would be the ideal way to receive alerts about important news or events (instant notifications, weekly emails, internal messaging channels, etc.)?"
+- **Purpose:** To identify the preferred frequency and medium for disseminating information, ensuring users stay updated without feeling overwhelmed.
+
+---
+
+### V. "If you had an app that centralized all the news and opportunities related to your program, what features or functionalities do you think are essential (topic filters, integrated calendar, personalized recommendations, etc.)?"
+- **Purpose:** To discover the elements that would make the app truly valuable and practical for the user.
 
 ---
 
