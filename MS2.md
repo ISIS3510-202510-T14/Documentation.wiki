@@ -45,6 +45,37 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
 ### **VII. What challenges or concerns do you think might arise with an app like this? How could these challenges be addressed to ensure the app's success on your campus?**
   - **Purpose:** This question is intended to surface potential obstacles and user concerns that could hinder the app’s effectiveness. By identifying these challenges early, designers can proactively address them in the design process, leading to a more robust and user-centered solution.
 
+## 3.1. Campus Picks
+
+### I. "Have you ever participated in any official university sport, or have you only attended events as a spectator or a recreational player?"
+- **Purpose:** This question clarifies the interviewee’s level of involvement with university sports. It helps determine whether they have an official player background or if they engage more casually as a spectator or recreational participant.
+
+---
+
+### II. "How frequently do you attend sporting events at the university, and what motivates you to go (or why do you usually not attend)?"
+- **Purpose:** This question explores the interviewee’s attendance habits and underlying motivations. It provides insights into the factors that influence their decision to participate (or not) in campus sports events.
+
+---
+
+### III. "How would you describe the atmosphere and the attendance you usually see at the events you’ve gone to (or know about) at the university?"
+- **Purpose:** This question aims to capture the interviewee’s perception of overall turnout and environment at campus sporting events. Understanding the current atmosphere helps identify potential areas for improving student engagement.
+
+---
+
+### IV. "From your experience, what do you think causes most students not to attend these events regularly? Could it be lack of information, lack of interest, or something else?"
+- **Purpose:** This question probes deeper into the possible reasons behind low attendance. By identifying barriers—such as insufficient communication or lack of appeal—designers can pinpoint which issues need to be addressed to boost participation.
+
+---
+
+### V. "Imagine a virtual betting app with no real money involved, where you receive 'Campus Coins' to wager on the results of campus sports matches or events. With those coins, you could redeem items like merchandise, VIP access to certain events, or achievements within the app itself. How do you think students would react to this?"
+- **Purpose:** This question tests the interviewee’s reaction to the proposed gamified solution and whether such rewards (merchandise, VIP access, app achievements) might entice more students to attend and engage with campus sports.
+
+---
+
+### VI. "What do you think could go wrong with such an initiative? Is there anything that worries you or that you believe wouldn’t work?"
+- **Purpose:** This question invites the interviewee to consider potential drawbacks or risks. Identifying possible issues early on ensures that designers can address them and refine the idea to better suit user concerns and expectations.
+
+
 # 3. Interview Summaries
 
 ## 3.1. Food Waste
