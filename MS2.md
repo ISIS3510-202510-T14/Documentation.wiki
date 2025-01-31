@@ -110,6 +110,18 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
 
 **Interviewee:** Juan Diego Bogotá
 
+
+
+Who?
+markdown
+Copy
+Edit
+| **Situation**| **What?**|**How?**|**Why?**|**Who?**|                                                                                                                                                                                                                       
+|--------|--------|------|--------|-------|
+| Low Awareness of Upcoming Games|Many students do not know when campus sports events are scheduled.                                                                | Official announcements are often limited to specific channels or shared at the last minute, reaching only a small audience.  | Without timely, broad communication, potential attendees remain uninformed and miss opportunities to support campus teams.                   | General student body and potential spectators who might attend if they had better information.                  |
+| Minimal Attraction to Internal Tournaments| Students rarely attend internal matches except to support a friend directly involved.                                               | The social circle of each participant constitutes the primary audience, while the broader student population remains unaware. | With limited publicity and lack of widespread appeal, the events fail to attract non-affiliated students.                                     | Players participating in internal tournaments, their close acquaintances, and students who might enjoy casual sports events.                |
+| Scheduling and Location Challenges        | Some games occur off-campus or at inconvenient times, lowering overall attendance.                                                  | Travel distance and conflicting class schedules make it difficult for students to show up consistently.                       | When sports events aren’t easily accessible or are scheduled during peak class hours, attendance and engagement naturally decline.           | Students balancing coursework, part-time jobs, and other commitments; event organizers who set game locations.   |
+
 # 4. Journey Map
 
 # 5. Brainstorming Process
