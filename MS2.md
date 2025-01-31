@@ -81,7 +81,7 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 ### VI. "What do you think could go wrong with such an initiative? Is there anything that worries you or that you believe wouldn’t work?"
 - **Purpose:** This question invites the interviewee to consider potential drawbacks or risks. Identifying possible issues ensures that we can address them and refine the idea to better suit user concerns and expectations.
 
-## 2.3. Information Sources and App Features
+## 2.3. Academic News
 
 ### I. "Where and how do you usually learn about important news or dates related to your program (calls, seminars, scholarships, procedures)?"
 - **Purpose:** To understand the current channels (social media, email, websites, word of mouth) and to comprehend the information search routine.
