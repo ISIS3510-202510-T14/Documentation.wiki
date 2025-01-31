@@ -116,7 +116,7 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 
 [Full interview audio](https://uniandes-my.sharepoint.com/:u:/g/personal/ds_valderrama_uniandes_edu_co/ETOCj9HEMH1FplHHF2aZd68Bv5JVYFFuENq-nzKJaOBqXA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qqNDCz)
 
-[Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:w:/g/personal/ds_valderrama_uniandes_edu_co/EQd7C3hmEvdBoIf1Bb6UbqcBuRzQ_b3omPMoS9N9xZVtgQ?e=mHXqc1)
+[Transcript of the full interview audio](https://uniandesmy.sharepoint.com/:w:/g/personal/ds_valderrama_uniandes_edu_co/EQd7C3hmEvdBoIf1Bb6UbqcBuRzQ_b3omPMoS9N9xZVtgQ?e=mHXqc1)
 
 **Interviewer:** David Valderrama
 
