@@ -5,10 +5,13 @@ In this microsprint, we applied the first four steps of the design thinking proc
 
 - [1. Selected Problems](#1-selected-problems)  
   - [1.1. Food Waste](#11-food-waste)  
+  - [1.2 Academic News](#12-academic-news)
+  - [1.3 Campus Picks](#13-campus-picks)
 
 - [2. Interview Structures](#2-interview-structures)  
   - [2.1. Food Waste](#21-food-waste)  
   - [2.2. Campus Picks](#22-campus-picks)
+
 
 - [3. Interview Summaries](#3-interview-summaries)  
   - [3.1. Food Waste](#31-food-waste)  
