@@ -38,10 +38,10 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
 ## 1.2. Academic News
 Imagine having a single, streamlined platform where all the announcements, deadlines, and opportunities relevant to your university life converge. Our academic news app does just that: it gathers essential updates from various channels—faculty bulletins, student forums, department newsletters—and organizes them into one intuitive feed. With customized filters by topic or major, you’ll never miss an upcoming internship or research opportunity again. Need timely reminders? The built-in calendar syncs key dates like seminar schedules, scholarship deadlines, and group project milestones, sending notifications straight to your device so you stay ahead of the curve. Best of all, the app’s recommendation engine tailors content to your personal interests, spotlighting the announcements that matter most to you. Your academic journey just got easier, more efficient, and a whole lot more exciting!
 
-## 1.3 Campus Picks
+## 1.3. Campus Picks
 The betting and sports app lets students use Campus Coins to predict the outcomes of campus sports events. Users earn coins by accurately forecasting game results or by attending matches and scanning QR codes. They redeem coins for exclusive merchandise, VIP event access, and in-app achievements. The app provides virtual trophies and rankings on user profiles, which users share on social media to foster a competitive and social environment. It offers live streaming of events with real-time chat for engaging with games and interacting with fellow fans. Additionally, the app includes community-building tools such as virtual fan zones where students participate in app-linked activities. When one eliminates real money risks, the system encourages widespread participation, increases event attendance, and strengthens the community’s connection to university sports.
 
-## 1.4 University Gastronomic Offer
+## 1.4. University Gastronomic Offer
 There are a lot of different places for eating breakfast, lunch, snacks, desserts or drink some coffee around the university. But, is there a place where to find the diverse offer? The answer is sadly negative. This hinders the possibility of people to know new places, prevents the gastronomic offer diversification and obstructs the growth of establishments with potential. 
 Finally, nowadays the most powerful way in which a place can make itself known in the community is by voice to voice, using advertisements or being located on a concurrent place.
 
@@ -50,23 +50,37 @@ Finally, nowadays the most powerful way in which a place can make itself known i
 ### **I. How often do you notice surplus food at campus businesses, and what typically happens to it?**
   - **Purpose:** This question aims to gather insights about the frequency and visibility of surplus food on campus. It helps identify the scale of the problem and whether students are aware of it. Understanding what typically happens to the surplus also provides context on current practices and potential opportunities for improvement.
 
+---
+
 ### **II. How do you currently handle situations where you have leftover food or see surplus food available on campus? Would you be interested in a service that allows you to purchase this surplus at a discount?**
   - **Purpose:** This question is designed to explore current behaviors and solutions students use to deal with surplus food. It also tests the appeal of a potential solution (a service to purchase surplus food), which helps in assessing the demand for such a service and understanding user openness to new approaches.
+
+---
 
 ### **III. What features would you find most valuable in an app designed to help reduce food waste on campus? (e.g., notifications about available surplus, easy payment options, pickup time flexibility)**
   - **Purpose:** This question seeks to identify the key functionalities that would make the app user-friendly and effective. By understanding the features that users value most, designers can prioritize these in the app’s development to ensure it meets user needs and expectations.
 
+---
+
 ### **IV. What would motivate you to use an app like this regularly? Are there specific incentives (like discounts, loyalty rewards, or environmental impact tracking) that would encourage your participation?**
   - **Purpose:** This question focuses on uncovering the drivers of user engagement and sustained usage. By identifying what motivates users, designers can incorporate elements that increase user retention and encourage regular interaction with the app.
+
+---
 
 ### **V. How likely are you to purchase discounted food from campus outlets if it’s close to expiration?**
   - **Purpose:** This question assesses the likelihood of students engaging with the service, especially when it involves food that is close to expiration. It helps gauge potential user concerns and acceptance levels, which are critical for understanding the app's market viability.
 
+---
+
 ### **VI. How do you think this app could benefit both students and campus businesses?**
   - **Purpose:** This question explores the perceived value of the app for both students and campus businesses. Understanding the benefits from multiple perspectives helps ensure that the solution is mutually beneficial, thereby increasing its chances of adoption and success.
 
+---
+
 ### **VII. What challenges or concerns do you think might arise with an app like this? How could these challenges be addressed to ensure the app's success on your campus?**
   - **Purpose:** This question is intended to surface potential obstacles and user concerns that could hinder the app’s effectiveness. By identifying these challenges early, designers can proactively address them in the design process, leading to a more robust and user-centered solution.
+
+---
 
 ## 2.2. Campus Picks
 
@@ -123,7 +137,6 @@ Finally, nowadays the most powerful way in which a place can make itself known i
 ### V. "If you had an app that centralized all the news and opportunities related to your program, what features or functionalities do you think are essential (topic filters, integrated calendar, personalized recommendations, etc.)?"
 - **Purpose:** To discover the elements that would make the app truly valuable and practical for the user.
 
----
 
 
 # 3. Interview Summaries
@@ -150,7 +163,7 @@ Finally, nowadays the most powerful way in which a place can make itself known i
 | **Lack of Ability to Notify Dietary Restrictions** | Students receive surplus food items that may not align with their dietary preferences. | The current system provides pre-packed food bundles without allowing students to choose specific items. | Receiving unwanted food items leads to additional waste as students may not use all the food they receive. | Students with dietary restrictions, specific preferences, or allergies. |
 | **Limited Awareness of the App’s Benefits** | Students are unaware of the potential benefits of using the food waste reduction initiatives. | Already-existing initiatives lack clear communication about their features, such as discounts, loyalty rewards, or the environmental impact of reducing food waste. | Without understanding the full range of benefits, students may be less motivated to use the app regularly, reducing its effectiveness in tackling food waste. | All students on campus, especially those who are price-sensitive or interested in sustainability. |
 
-## 3.2 Campus Picks
+## 3.2. Campus Picks
 
 [Full interview audio](https://uniandes-my.sharepoint.com/:u:/g/personal/f_bogota_uniandes_edu_co/EWlqzEkWfSNAjns2sERLdQcBO55OP9M_0hWwJApQj_FgpQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aSo8DF)
 
@@ -177,7 +190,7 @@ Finally, nowadays the most powerful way in which a place can make itself known i
 
        
 
-## 3.3 Academic News
+## 3.3. Academic News
 
 [Full interview audio](https://uniandes-my.sharepoint.com/:u:/g/personal/sa_ospino_uniandes_edu_co/EdO3tP9GBP9Eun04opy3L28BSpuN_RBwsTqDKvL22fyeuA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=OEDlIS)
 
@@ -202,7 +215,7 @@ The objective was to explore the experiences and challenges students face in acc
 
 # 4. Journey Map
 
-## 4.1 Campus Picks
+## 4.1. Campus Picks
 
 ![Mapa del recorrido del cliente](https://github.com/user-attachments/assets/07dfc5f3-fc25-43c9-acfc-ca7541bc121f)
 
@@ -212,7 +225,7 @@ The objective was to explore the experiences and challenges students face in acc
 ![post it](https://github.com/user-attachments/assets/7af78cf1-2d4e-4e7e-a3c3-fdb28d041af1)
 
 
-## 1. FOUR CATEGORIES OF IDEAS
+## 5.1. Four Categories Of Ideas
 
 ### A. The Rational Option (feasible and achievable)
 
@@ -305,7 +318,7 @@ The objective was to explore the experiences and challenges students face in acc
 
 ---
 
-## 2. QUICK AND LOW-COST PROTOTYPES TO LEARN (PURPOSES)
+## 5.2. Quick And Low-Cost Prototypes To Learn (Purposes)
 
 1. **Prototype for Empathy**
    - We design small tests to observe how students handle event information, which channels they prefer, and why.
@@ -322,7 +335,7 @@ The objective was to explore the experiences and challenges students face in acc
 
 ---
 
-## 3. ACTION PLAN FOR IMPLEMENTATION
+## 5.3. Action Plan For Implementation
 
 1. **Gather the Team:** We come together to present the ideas from each category, discussing the pros, cons, and necessary resources.
 2. **Choose One or Two Ideas:** We select one or two ideas to prototype immediately (ideally, one rational idea and one that “delights”).
