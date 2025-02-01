@@ -16,11 +16,11 @@ In this microsprint, we applied the first four steps of the design thinking proc
 
 - [3. Interview Summaries](#3-interview-summaries)  
   - [3.1. Food Waste](#31-food-waste)  
-  - [3.2. Campus Picks](#31-campus-picks)
-  - [3.3. Academic News](#31-academic-news)
+  - [3.2. Campus Picks](#32-campus-picks)
+  - [3.3. Academic News](#33-academic-news)
  
 - [4. Journey Maps](#4-journey-maps)  
-  - [4.2. Campus picks](#41-campus-picks)
+  - [4.2. Campus picks](#42-campus-picks)
 
 - [5. Brainstorming Process](#5-brainstorming-process)  
 
