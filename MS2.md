@@ -219,6 +219,9 @@ The objective was to explore the experiences and challenges students face in acc
 
 ![Mapa del recorrido del cliente](https://github.com/user-attachments/assets/07dfc5f3-fc25-43c9-acfc-ca7541bc121f)
 
+## 4.2. Academic News
+![Screenshot_20250131_230536](https://github.com/user-attachments/assets/927fb7a8-961c-4d78-96f7-8c223c06063c)
+
 
 # 5. Brainstorming Process
 
