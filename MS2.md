@@ -7,6 +7,8 @@ In this microsprint, we applied the first four steps of the design thinking proc
   - [1.1. Food Waste](#11-food-waste)  
   - [1.2 Academic News](#12-academic-news)
   - [1.3 Campus Picks](#13-campus-picks)
+  - [1.4 University Gastronomic Offer](#14-university-gastronomic-offer)
+
 
 - [2. Interview Structures](#2-interview-structures)  
   - [2.1. Food Waste](#21-food-waste)  
@@ -20,7 +22,7 @@ In this microsprint, we applied the first four steps of the design thinking proc
   - [3.3. Academic News](#33-academic-news)
  
 - [4. Journey Maps](#4-journey-maps)  
-  - [4.1. Campus picks](#41-campus-picks)
+  - [4.1. Campus Picks](#41-campus-picks)
 
 - [5. Brainstorming Process](#5-brainstorming-process)  
 
@@ -35,6 +37,10 @@ Imagine having a single, streamlined platform where all the announcements, deadl
 
 ## 1.3 Campus Picks
 The betting and sports app lets students use Campus Coins to predict the outcomes of campus sports events. Users earn coins by accurately forecasting game results or by attending matches and scanning QR codes. They redeem coins for exclusive merchandise, VIP event access, and in-app achievements. The app provides virtual trophies and rankings on user profiles, which users share on social media to foster a competitive and social environment. It offers live streaming of events with real-time chat for engaging with games and interacting with fellow fans. Additionally, the app includes community-building tools such as virtual fan zones where students participate in app-linked activities. When one eliminates real money risks, the system encourages widespread participation, increases event attendance, and strengthens the community’s connection to university sports.
+
+## 1.4 University Gastronomic Offer
+There are a lot of different places for eating breakfast, lunch, snacks, desserts or drink some coffee around the university. But, is there a place where to find the diverse offer? The answer is sadly negative. This hinders the possibility of people to know new places, prevents the gastronomic offer diversification and obstructs the growth of establishments with potential. 
+Finally, nowadays the most powerful way in which a place can make itself known in the community is by voice to voice, using advertisements or being located on a concurrent place.
 
 # 2. Interview Structures
 ## 2.1. Food Waste
