@@ -199,7 +199,7 @@ The objective was to explore the experiences and challenges students face in acc
 
 # 4. Journey Map
 
-## 4.1 Campus picks
+## 4.1 Campus Picks
 
 ![Mapa del recorrido del cliente](https://github.com/user-attachments/assets/07dfc5f3-fc25-43c9-acfc-ca7541bc121f)
 
