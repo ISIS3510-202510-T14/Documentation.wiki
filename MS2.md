@@ -363,4 +363,4 @@ The objective was to explore the experiences and challenges students face in acc
 | 6            | Match Detail (Betting)         | <img src="https://github.com/user-attachments/assets/23be7012-7d6d-40ff-a623-2f83e522aa26" width="150"/> |
 
 # 7. Video
-
+[![Watch the video](https://img.youtube.com/vi/hrQjABqWKLk/0.jpg)](https://youtu.be/hrQjABqWKLk)
