@@ -197,7 +197,7 @@ Finally, nowadays the most powerful way in which a place can make itself known i
 
 [Full interview audio](https://uniandes-my.sharepoint.com/:u:/g/personal/sa_ospino_uniandes_edu_co/EdO3tP9GBP9Eun04opy3L28BSpuN_RBwsTqDKvL22fyeuA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=OEDlIS)
 
-[Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:w:/g/personal/sa_ospino_uniandes_edu_co/ERVSzaBbj_lEm3SzfCjN8qQBFatd5SKw7A6DMxCz9-geQg?e=XDXesT)
+[Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:w:/g/personal/ds_valderrama_uniandes_edu_co/EQd7C3hmEvdBoIf1Bb6UbqcBuRzQ_b3omPMoS9N9xZVtgQ?e=RhMwmLT)
 
 **Interviewer:** Sebastián Ospino
 
