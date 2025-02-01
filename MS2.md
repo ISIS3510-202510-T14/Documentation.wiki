@@ -20,7 +20,7 @@ In this microsprint, we applied the first four steps of the design thinking proc
   - [3.3. Academic News](#33-academic-news)
  
 - [4. Journey Maps](#4-journey-maps)  
-  - [4.2. Campus picks](#42-campus-picks)
+  - [4.1. Campus picks](#41-campus-picks)
 
 - [5. Brainstorming Process](#5-brainstorming-process)  
 
