@@ -209,6 +209,7 @@ The objective was to explore the experiences and challenges students face in acc
 - **Centralized calendar and push notifications** for events and schedules.
   - We propose a section in the app that consolidates all upcoming games (both official and internal) with automatic reminders and push notifications.
   - We plan to synchronize with personal calendars (Google Calendar, Outlook, etc.) so that students do not forget dates and times.
+- **Location** for events and games.
 
 **Why it's rational:**
 
