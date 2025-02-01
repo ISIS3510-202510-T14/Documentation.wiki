@@ -206,6 +206,9 @@ The objective was to explore the experiences and challenges students face in acc
 
 # 5. Brainstorming Process
 
+![post it](https://github.com/user-attachments/assets/7af78cf1-2d4e-4e7e-a3c3-fdb28d041af1)
+
+
 ## 1. FOUR CATEGORIES OF IDEAS
 
 ### A. The Rational Option (feasible and achievable)
