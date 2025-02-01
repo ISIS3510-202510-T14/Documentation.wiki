@@ -166,13 +166,14 @@ The betting and sports app lets students use Campus Coins to predict the outcome
 
        
 
-## 3.3 Academic News App Picks
+## 3.3 Academic News
 
 [Full interview audio](https://uniandes-my.sharepoint.com/:u:/g/personal/sa_ospino_uniandes_edu_co/EdO3tP9GBP9Eun04opy3L28BSpuN_RBwsTqDKvL22fyeuA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=OEDlIS)
 
 [Transcript of the full interview audio](https://uniandes-my.sharepoint.com/:w:/g/personal/sa_ospino_uniandes_edu_co/ERVSzaBbj_lEm3SzfCjN8qQBFatd5SKw7A6DMxCz9-geQg?e=XDXesT)
 
 **Interviewer:** Sebastián Ospino
+
 **Interviewee:** Felipe, electronics engineering student at the Universidad del Norte
 
 **Purpose:**  
