@@ -200,5 +200,124 @@ The objective was to explore the experiences and challenges students face in acc
 
 # 5. Brainstorming Process
 
+## 1. FOUR CATEGORIES OF IDEAS
+
+### A. The Rational Option (feasible and achievable)
+
+**Idea:**
+
+- **Centralized calendar and push notifications** for events and schedules.
+  - We propose a section in the app that consolidates all upcoming games (both official and internal) with automatic reminders and push notifications.
+  - We plan to synchronize with personal calendars (Google Calendar, Outlook, etc.) so that students do not forget dates and times.
+
+**Why it's rational:**
+
+- It addresses the main problem of “lack of awareness” about events.
+- It requires moderate development resources (integration of a calendar and notifications).
+- It is easily scalable to other university activities.
+
+**How to prototype it:**
+
+1. **Digital Mockup:** We design simple screens of a calendar section and demonstrate how the notifications would appear.
+2. **Test with real students:** We simulate the flow (e.g., “Would you find it useful to see all the games of the week on a single page?”) and validate whether the notifications seem useful or intrusive.
+
+---
+
+### B. The Most Likely to Delight (to the audience / to generate engagement)
+
+**Idea:**
+
+- **Bets with “Campus Coins” + Fun and Social Rewards**
+  - We gamify attendance and outcome predictions: students earn coins by guessing correctly or simply by attending (scanning a QR code on-site).
+  - Rewards include not only physical items (merchandise, VIP perks) but also “virtual trophies” or a “fan of the month” ranking, visible on their profile.
+  - We integrate leaderboards and achievements on social media to boost the “hype” on campus.
+
+**Why it will delight:**
+
+- Students love immediate rewards and competing with their peers.
+- The idea of betting without real money eliminates financial risk while maintaining excitement.
+- It reinforces a sense of community and belonging (collecting trophies, displaying achievements).
+
+**How to prototype it:**
+
+1. **Quick digital prototype (mockup):** We create screens for the betting mechanics and rewards redemption.
+2. **Focus group:** We ask participants how they would feel using virtual coins and which rewards would motivate them most (merch vs. VIP vs. virtual achievements).
+3. **Small proof of concept:** We enable the system for a single event with a few rewards to observe the users’ real reaction.
+
+---
+
+### C. The Team's Favorite (the “darling”)
+
+**Idea (hypothetical favorite due to personal affinity):**
+
+- **Integration with social media and live streaming**
+  - We integrate live streaming of games via the app (or an app link) with real-time chat for fans.
+  - We plan to include clips of the best plays and quick post-game interviews to generate shareable content.
+  - We propose creating a “virtual community” that follows the sports even if they cannot attend in person.
+
+**Why it's the ‘darling’:**
+
+- Many design and development teams love integrating social media and streaming to increase reach.
+- It adds a “cool” and technologically advanced factor, promoting an active ecosystem around the events.
+- It can strengthen the campus sports culture by offering exclusive content.
+
+**How to prototype it:**
+
+1. **Digital Mockup:** We create a prototype showing what the streaming section and live chat would look like.
+2. **Usability Testing:** We ask users if they would watch the streaming via the app and how they would interact with the chat.
+3. **Pilot:** We broadcast a single sporting event, measuring how many people tune in and participate in the chat.
+
+---
+
+### D. The High-Risk Bet (Long Shot)
+
+**Idea:**
+
+- **Large thematic events and “Fan Zones” on campus**
+  - We propose using the app to coordinate a Fan Zone with giant screens, music, live contests, and merchandising stands during key events.
+  - Rewards and bets in the app would be linked to in-person activities in the Fan Zone (e.g., mini-games, trivia).
+  - We envision that “Campus Coins” could be used for discounts at food or beverage stands during the event.
+
+**Why it is high risk:**
+
+- It requires significant resources (physical space, university permission, investment in audiovisual equipment).
+- It needs greater logistical coordination and large-scale marketing.
+- It has a high initial cost, although it could generate strong social involvement if successful.
+
+**How to prototype it:**
+
+1. **Small-scale test event:** We set up a pilot Fan Zone in a smaller space with only one relevant game.
+2. **Pre-event Surveys:** We validate the level of interest in such a space and determine whether students would be willing to attend.
+3. **Measure ROI:** We assess if the flow of students, app engagement, and event coverage justify the effort and investment.
+
+---
+
+## 2. QUICK AND LOW-COST PROTOTYPES TO LEARN (PURPOSES)
+
+1. **Prototype for Empathy**
+   - We design small tests to observe how students handle event information, which channels they prefer, and why.
+   - *Example:* We interview 5–10 students using a prototype of the calendar section and observe whether they understand the logic of notifications and dates.
+2. **Prototype for Testing**
+   - We create a simple version of the app (or even an online form) where users can make predictions and view a balance of virtual coins.
+   - We observe whether they find value in the proposed rewards and if the mechanics are clear.
+
+### **Recommendations for Prototyping Quickly**
+
+- **Use prototyping platforms** (Figma, Marvel, Balsamiq, etc.) to design simple screens and flows.
+- **Conduct in-person and online tests** (through quick questionnaires, focus groups).
+- **Iterate** based on feedback: If something does not capture students’ attention, we adjust the mechanics or rewards accordingly.
+
+---
+
+## 3. ACTION PLAN FOR IMPLEMENTATION
+
+1. **Gather the Team:** We come together to present the ideas from each category, discussing the pros, cons, and necessary resources.
+2. **Choose One or Two Ideas:** We select one or two ideas to prototype immediately (ideally, one rational idea and one that “delights”).
+3. **Design Low-Fidelity Prototypes:** We create sketches and wireframes to validate the ideas with a small group of students.
+4. **Obtain Quick Feedback:** We gather rapid feedback and measure interest.
+5. **Refine the Concept:** We incorporate adjustments based on the findings.
+6. **Progressively Scale:** We expand the prototype to include more complex functionalities (e.g., streaming, special events) if the interest is validated.
+
+
 # 6. Prototype
 
