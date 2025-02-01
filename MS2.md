@@ -27,7 +27,9 @@ In this microsprint, we applied the first four steps of the design thinking proc
 
 - [5. Brainstorming Process](#5-brainstorming-process)  
 
-- [6. Prototype](#6-prototype)  
+- [6. Prototype](#6-prototype)
+
+- [7. Video](#7-video)  
 
 # 1. Selected Problems
 ## 1.1. Food Waste
@@ -331,4 +333,15 @@ The objective was to explore the experiences and challenges students face in acc
 
 
 # 6. Prototype
+
+| Screen Number | Screen Name            | Preview |
+|--------------|-----------------------|---------|
+| 1            | Loading Screen        | <img src="https://github.com/user-attachments/assets/1fcec1d6-eef7-478a-bed4-0c9d76653246" width="150"/> |
+| 2            | Home Screen (No Log In)| <img src="https://github.com/user-attachments/assets/76d67ee7-e3a0-4fc7-aeac-896cec8f26e3" width="150"/> |
+| 3            | Log In Screen | <img src="https://github.com/user-attachments/assets/3c1a9c36-96ef-4847-9f4e-41275ae39b8e" width="150"/> |
+| 4            | Sign Up Screen             | <img src="https://github.com/user-attachments/assets/75fc847c-de77-4080-9005-9fe124409d77" width="150"/> |
+| 5            | Home Screen (Logged In)  | <img src="https://github.com/user-attachments/assets/33fa5534-7f6a-4a7d-8e08-cc44c5905222" width="150"/> |
+| 6            | Match Detail (Betting)         | <img src="https://github.com/user-attachments/assets/23be7012-7d6d-40ff-a623-2f83e522aa26" width="150"/> |
+
+# 7. Video
 
