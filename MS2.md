@@ -25,7 +25,10 @@ In this microsprint, we applied the first four steps of the design thinking proc
   - [4.1. Campus Picks](#41-campus-picks)
   - [4.2. Academic News](#42-academic-news)
 
-- [5. Brainstorming Process](#5-brainstorming-process)  
+- [5. Brainstorming Process](#5-brainstorming-process)
+  - [5.1. Four Categories Of Ideas](#51-four-categories-of-ideas)
+  - [5.2. Quick And Low-Cost Prototypes To Learn (Purposes)](#52-quick-and-low-cost-prototypes-to-learn-purposes)
+  - [5.3. Action Plan For Implementation](#53-action-plan-for-implementation)  
 
 - [6. Prototype](#6-prototype)
 
@@ -80,7 +83,7 @@ Finally, nowadays the most powerful way in which a place can make itself known i
 ### **VII. What challenges or concerns do you think might arise with an app like this? How could these challenges be addressed to ensure the app's success on your campus?**
   - **Purpose:** This question is intended to surface potential obstacles and user concerns that could hinder the app’s effectiveness. By identifying these challenges early, designers can proactively address them in the design process, leading to a more robust and user-centered solution.
 
----
+
 
 ## 2.2. Campus Picks
 
@@ -319,7 +322,7 @@ The objective was to explore the experiences and challenges students face in acc
 2. **Pre-event Surveys:** We validate the level of interest in such a space and determine whether students would be willing to attend.
 3. **Measure ROI:** We assess if the flow of students, app engagement, and event coverage justify the effort and investment.
 
----
+
 
 ## 5.2. Quick And Low-Cost Prototypes To Learn (Purposes)
 
@@ -336,7 +339,7 @@ The objective was to explore the experiences and challenges students face in acc
 - **Conduct in-person and online tests** (through quick questionnaires, focus groups).
 - **Iterate** based on feedback: If something does not capture students’ attention, we adjust the mechanics or rewards accordingly.
 
----
+
 
 ## 5.3. Action Plan For Implementation
 
