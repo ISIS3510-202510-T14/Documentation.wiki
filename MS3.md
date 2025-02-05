@@ -2,7 +2,12 @@ Space for the content of the MS3 deliverable!
 # Introduction
 This report documents the comprehensive process undertaken by our team to develop a user-centered application. It covers the key stages of our project, from the initial brainstorming of ideas to the final decision-making and the creation of empathy maps and personas. By following a structured and methodical approach, we aimed to ensure that every aspect of our application is thoughtfully designed to meet the needs and expectations of our target users. The following sections provide detailed insights into our brainstorming, decision-making, and user research processes, culminating in a solution that is both innovative and practical.
 # Table Of Contents
-
+ - [1. Brainstorming Process](#1-brainstorming-process)
+ - [2. Empathy Maps](#2-empathy-maps)
+   - [2.1. Team Trainer](#21-team-trainer)
+   - [2.2. Sports Enthusiast](#22-sports-enthusiast)
+   - [2.3. Competitive Gamer and Risk-taker](#23-competitive-gamer-and-risktaker)
+ - [3. Personas](#3-personas)
 # 1. Brainstorming Process
 # 2. Empathy Maps
 ## 2.1. Team Trainer
