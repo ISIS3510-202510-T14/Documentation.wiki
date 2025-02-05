@@ -223,7 +223,8 @@ The objective was to explore the experiences and challenges students face in acc
 ![Mapa del recorrido del cliente](https://github.com/user-attachments/assets/07dfc5f3-fc25-43c9-acfc-ca7541bc121f)
 
 ## 4.2. Academic News
-![Screenshot_20250131_230536](https://github.com/user-attachments/assets/927fb7a8-961c-4d78-96f7-8c223c06063c)
+![Customer Journey Map Brainstorm Whiteboard in Blue Pink Green Grey Spaced Color Blocks Style (1)](https://github.com/user-attachments/assets/5d0409d9-5eef-4cc5-8156-dea0de2e11be)
+
 
 
 # 5. Brainstorming Process
