@@ -15,7 +15,13 @@ This report documents the comprehensive process undertaken by our team to develo
 ## 2.2. Sports Enthusiast
 ![WhatsApp Image 2025-02-05 at 07 19 39_eb1bffe2](https://github.com/user-attachments/assets/349466fa-2fbd-410b-aaee-492ec7980e6d)
 ## 2.3. Competitive Gamer and Risk-taker
-![WhatsApp Image 2025-02-05 at 07 25 25_68b66a63](https://github.com/user-attachments/assets/c490aba0-d46e-4ac2-9924-d2ab5a1e578b)
+!
+[WhatsApp Image 2025-02-05 at 07 25 25_68b66a63](https://github.com/user-attachments/assets/c490aba0-d46e-4ac2-9924-d2ab5a1
+e578b)
 
 # 3. Personas
 ![Persona1](https://github.com/user-attachments/assets/e648da18-2b4a-4f19-9b36-cf473b0bbee1)
+
+![Persona2](https://github.com/user-attachments/assets/e2e5c762-13fa-4292-893f-c26754229c69)
+
+
