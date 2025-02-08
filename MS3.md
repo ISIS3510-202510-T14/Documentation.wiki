@@ -12,9 +12,12 @@ This report documents the comprehensive process undertaken by our team to develo
 
 # 1. Brainstorming Process
 
-To generate a wide range of ideas, our team followed a **structured brainstorming session** using the **“Yes, and…”** technique. This method encouraged idea expansion rather than rejection, ensuring that each team member could contribute freely and build upon others’ suggestions.  
+## **Process Description**
+To generate a wide range of ideas, our team followed a **structured brainstorming session** using the **“Yes, and…”** technique. This method encouraged idea expansion rather than rejection, ensuring that each team member could contribute freely and build upon others’ suggestions.
 
-During this phase, our goal was **quantity over quality**. We avoided limiting ourselves and allowed all ideas, even the most ambitious ones, to be considered. We categorized our ideas into **four key frameworks** to help us structure our thinking effectively:  
+### **I. Divergence Phase**  
+
+During this phase, our goal was **quantity over quality**. We avoided limiting ourselves and allowed all ideas, even the most ambitious ones, to be considered. We categorized our ideas into four key frameworks to help us structure our thinking effectively:  
 
 - **The Rational Choice:** The most feasible and easily implementable idea.  
 - **The Most Likely to Delight:** The idea that would engage students the most.  
@@ -22,6 +25,8 @@ During this phase, our goal was **quantity over quality**. We avoided limiting o
 - **The Long Shot:** The most ambitious, high-risk, high-reward concept.  
 
 Using this framework, we generated multiple ideas, ranging from simple solutions to more complex, large-scale innovations.
+
+### **II. Ideas Derived From the Process **
 
 After brainstorming, we selected key ideas under each framework:  
 
@@ -39,13 +44,19 @@ By applying this structured brainstorming process, we ensured that we explored m
 
 # 2. Decision Process
 
+
+## **How We Made the Decision** 
+
 Once we had a variety of potential solutions, we needed to **narrow them down** and select the most effective and feasible ideas for implementation. We used **Post-it Voting** as our primary **convergence strategy** to determine which ideas best addressed the problem.
 
+## **I. Convergence Phase - Refining the Ideas**
 1. Each team member had **three votes** to distribute across the ideas they found most promising.  
 2. We analyzed ideas based on three key criteria:  
    - **Feasibility:** Could we realistically implement this within one semester?  
    - **Engagement Potential:** Would students find this idea exciting and motivating?  
    - **Impact:** Does this directly solve the issue of low participation in campus sports events?  
+
+## **II. Convergence Phase - Selected Ideas**
 
 After voting and discussion, we **selected the following ideas:**
 
@@ -54,6 +65,7 @@ After voting and discussion, we **selected the following ideas:**
 - **Live Streaming & Virtual Fan Community** → Kept as an **optional feature**, depending on time and resource availability.  
 - **Fan Zones** → **Eliminated** due to high logistical and financial constraints.  
 
+## **III. Justification of the Final Selection**
 Our final choices were based on the balance between feasibility, impact, and engagement:  
 
 - **Calendar & Notifications ensure students stay informed** → **Directly addresses the awareness issue.**  
@@ -61,6 +73,7 @@ Our final choices were based on the balance between feasibility, impact, and eng
 - **Live Streaming is valuable, but time-dependent** → **A useful feature but requires more development effort.**  
 - **Fan Zones were discarded** → **Required too many physical resources beyond the semester’s scope.**
 
+## *Applied Decision Techniques*
 We applied a structured approach using both **divergence and convergence strategies** as taught in class:  
 
 - **Divergence Phase:** “Yes, and…” technique to generate as many ideas as possible.  
