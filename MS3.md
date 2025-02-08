@@ -34,6 +34,9 @@ This phase helped us explore a broad spectrum of potential solutions before movi
 
 By applying this structured brainstorming process, we ensured that we explored multiple creative solutions **before narrowing down to the most effective ones**.
 
+
+![Braimstorm](https://github.com/user-attachments/assets/dd604e97-a599-4448-9673-160d2349fd80)
+
 # 2. Decision Process
 
 Once we had a variety of potential solutions, we needed to **narrow them down** and select the most effective and feasible ideas for implementation. We used **Post-it Voting** as our primary **convergence strategy** to determine which ideas best addressed the problem.
