@@ -77,7 +77,10 @@ This method ensured that our final selection was achievable, engaging, and align
 e578b)
 
 # 4. Personas
+## 4.1 Sports enthusiast
 ![Persona1](https://github.com/user-attachments/assets/e648da18-2b4a-4f19-9b36-cf473b0bbee1)
+
+## 4.2 Sports coach
 
 ![Persona2](https://github.com/user-attachments/assets/e2e5c762-13fa-4292-893f-c26754229c69)
 
