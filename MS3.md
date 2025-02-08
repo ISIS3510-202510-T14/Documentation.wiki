@@ -37,6 +37,36 @@ By applying this structured brainstorming process, we ensured that we explored m
 
 # 2. Decision Process
 
+Once we had a variety of potential solutions, we needed to **narrow them down** and select the most effective and feasible ideas for implementation. We used **Post-it Voting** as our primary **convergence strategy** to determine which ideas best addressed the problem.
+
+1. Each team member had **three votes** to distribute across the ideas they found most promising.  
+2. We analyzed ideas based on three key criteria:  
+   - **Feasibility:** Could we realistically implement this within one semester?  
+   - **Engagement Potential:** Would students find this idea exciting and motivating?  
+   - **Impact:** Does this directly solve the issue of low participation in campus sports events?  
+
+After voting and discussion, we **selected the following ideas:**
+
+- **Centralized Calendar & Notifications** → Chosen for its ability to solve the **lack of awareness** about events.  
+- **Gamified Betting with "Campus Coins"** → Selected for its strong **engagement potential**, adding excitement to sports participation.  
+- **Live Streaming & Virtual Fan Community** → Kept as an **optional feature**, depending on time and resource availability.  
+- **Fan Zones** → **Eliminated** due to high logistical and financial constraints.  
+
+Our final choices were based on the balance between feasibility, impact, and engagement:  
+
+- **Calendar & Notifications ensure students stay informed** → **Directly addresses the awareness issue.**  
+- **Gamified Betting encourages attendance & engagement** → **Increases participation through competition and rewards.**  
+- **Live Streaming is valuable, but time-dependent** → **A useful feature but requires more development effort.**  
+- **Fan Zones were discarded** → **Required too many physical resources beyond the semester’s scope.**
+
+We applied a structured approach using both **divergence and convergence strategies** as taught in class:  
+
+- **Divergence Phase:** “Yes, and…” technique to generate as many ideas as possible.  
+- **Convergence Phase:** **Post-it Voting & Feasibility Discussion** to refine our options based on realistic constraints.  
+
+This method ensured that our final selection was achievable, engaging, and aligned with solving the problem of low student participation in campus sports events.  In conclusion, by applying a well-defined brainstorming and decision-making process, we were able to **effectively explore, refine, and select the best solutions** for the semester. The combination of a **Centralized Calendar and Gamified Betting System** allows us to **directly target the main issues while maintaining a high engagement factor** for students. 
+
+
 # 3. Empathy Maps
 ## 3.1. Team Trainer
 ![Empathy map Trainer_2025-02-05_12-23-36](https://github.com/user-attachments/assets/b064171b-9494-4471-a905-7048566d3695)
