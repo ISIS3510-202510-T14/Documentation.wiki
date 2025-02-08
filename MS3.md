@@ -83,5 +83,35 @@ This method ensured that our final selection was achievable, engaging, and align
 ![Persona2](https://github.com/user-attachments/assets/e2e5c762-13fa-4292-893f-c26754229c69)
 
 # 5. Solution description
+## Overview
 
+Campus Picks is a mobile application designed to increase student engagement with university sports through an interactive and gamified experience. The app combines real-time event tracking, a virtual betting system using "Campus Coins," and a digital social space to foster a vibrant sports community.
+
+## Key Features
+
+### I. Centralized Event Calendar & Notifications
+
+The application provides a detailed schedule of all university sports events, keeping students informed through real-time updates. Users receive push notifications about game times, team lineups, and last-minute changes, with the ability to set personalized reminders for their favorite matches.
+
+### II. Gamified Betting with "Campus Coins"
+
+Students can engage in friendly competition by predicting game outcomes and placing bets using a virtual currency system. Accurate predictions and active participation earn Campus Coins, which can be redeemed for rewards such as university merchandise, event tickets, and exclusive discounts. Leaderboards foster a competitive spirit by ranking top participants based on their betting success.
+
+### III. Social Features & Community Engagement
+
+The app fosters a connected sports community by enabling users to form groups, follow their favorite teams, and share updates. A dynamic social feed allows students to post discussions, sports-related memes, and event highlights. Customizable profiles provide an interactive way to showcase betting history, sports interests, and engagement within the platform.
+
+### IV. Security & Fair Play
+
+The platform ensures ethical participation by restricting Campus Coins to in-app activities without monetary conversion. Robust fraud prevention measures protect the integrity of the betting system while maintaining a fair and enjoyable user experience. Privacy settings give users control over profile visibility and interaction preferences, ensuring a secure and personalized engagement.
+
+### V. Live Streaming & Virtual Fan Community (Optional based on resources)
+
+For students unable to attend games in person, the app integrates live streaming of university sports events. A virtual fan community enhances the viewing experience with real-time chat rooms, allowing fans to discuss matches, share insights, and interact. Additional engagement features include live polls and trivia contests to keep users actively involved throughout the game.
+
+## Development Roadmap
+
+The initial release will prioritize the event calendar and betting system, ensuring a robust foundation. Additional features like live streaming and advanced social functionalities will be introduced in later updates based on user feedback and resource availability.
+
+Campus Picks aims to revolutionize how students interact with university sports, making every game an immersive and social experience.
 
