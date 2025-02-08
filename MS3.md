@@ -91,10 +91,10 @@ This method ensured that our final selection was achievable, engaging, and align
 ![WhatsApp Image 2025-02-05 at 07 31 07_56439682](https://github.com/user-attachments/assets/c0ba3e9c-b24c-432a-b7e8-8bb70f740055)
 
 # 4. Personas
-## 4.1 Sports enthusiast
+## 4.1 Sports Enthusiast
 ![Persona1](https://github.com/user-attachments/assets/e648da18-2b4a-4f19-9b36-cf473b0bbee1)
 
-## 4.2 Sports coach
+## 4.2 Sports Coach
 
 ![Persona2](https://github.com/user-attachments/assets/e2e5c762-13fa-4292-893f-c26754229c69)
 
