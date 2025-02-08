@@ -9,7 +9,21 @@ This report documents the comprehensive process undertaken by our team to develo
    - [3.3. Competitive Gamer and Risk-taker](#33-competitive-gamer-and-risktaker)
  - [4. Personas](#4-personas)
  - [5. Solution description](#5-solution-description)
+
 # 1. Brainstorming Process
+
+To generate a wide range of ideas, our team followed a **structured brainstorming session** using the **“Yes, and…”** technique. This method encouraged idea expansion rather than rejection, ensuring that each team member could contribute freely and build upon others’ suggestions.  
+
+During this phase, our goal was **quantity over quality**. We avoided limiting ourselves and allowed all ideas, even the most ambitious ones, to be considered. We categorized our ideas into **four key frameworks** to help us structure our thinking effectively:  
+
+- **The Rational Choice:** The most feasible and easily implementable idea.  
+- **The Most Likely to Delight:** The idea that would engage students the most.  
+- **The Team’s Favorite:** The idea that the team personally found the most exciting.  
+- **The Long Shot:** The most ambitious, high-risk, high-reward concept.  
+
+Using this framework, we generated multiple ideas, ranging from simple solutions to more complex, large-scale innovations.
+
+
 # 3. Empathy Maps
 ## 3.1. Team Trainer
 ![Empathy map Trainer_2025-02-05_12-23-36](https://github.com/user-attachments/assets/b064171b-9494-4471-a905-7048566d3695)
