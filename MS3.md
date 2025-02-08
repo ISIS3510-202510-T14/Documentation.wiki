@@ -72,9 +72,7 @@ This method ensured that our final selection was achievable, engaging, and align
 ## 3.2. Sports Enthusiast
 ![WhatsApp Image 2025-02-05 at 07 19 39_eb1bffe2](https://github.com/user-attachments/assets/349466fa-2fbd-410b-aaee-492ec7980e6d)
 ## 3.3. Competitive Gamer and Risk-taker
-!
-[WhatsApp Image 2025-02-05 at 07 25 25_68b66a63](https://github.com/user-attachments/assets/c490aba0-d46e-4ac2-9924-d2ab5a1
-e578b)
+![WhatsApp Image 2025-02-05 at 07 31 07_56439682](https://github.com/user-attachments/assets/c0ba3e9c-b24c-432a-b7e8-8bb70f740055)
 
 # 4. Personas
 ## 4.1 Sports enthusiast
