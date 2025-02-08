@@ -92,7 +92,7 @@ This method ensured that our final selection was achievable, engaging, and align
 
 # 4. Personas
 ## 4.1 Sports Enthusiast
-![Persona1](https://github.com/user-attachments/assets/e648da18-2b4a-4f19-9b36-cf473b0bbee1)
+![Persona1](https://github.com/user-attachments/assets/4a87520e-f68b-4bcb-91e9-dbf371df0232)
 
 ## 4.2 Sports Coach
 
