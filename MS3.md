@@ -26,7 +26,7 @@ During this phase, our goal was **quantity over quality**. We avoided limiting o
 
 Using this framework, we generated multiple ideas, ranging from simple solutions to more complex, large-scale innovations.
 
-### **II. Ideas Derived From the Process **
+### **II. Ideas Derived From the Process**
 
 After brainstorming, we selected key ideas under each framework:  
 
@@ -73,7 +73,7 @@ Our final choices were based on the balance between feasibility, impact, and eng
 - **Live Streaming is valuable, but time-dependent** → **A useful feature but requires more development effort.**  
 - **Fan Zones were discarded** → **Required too many physical resources beyond the semester’s scope.**
 
-## *Applied Decision Techniques*
+## **Applied Decision Techniques**
 We applied a structured approach using both **divergence and convergence strategies** as taught in class:  
 
 - **Divergence Phase:** “Yes, and…” technique to generate as many ideas as possible.  
