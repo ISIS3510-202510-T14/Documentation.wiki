@@ -23,6 +23,17 @@ During this phase, our goal was **quantity over quality**. We avoided limiting o
 
 Using this framework, we generated multiple ideas, ranging from simple solutions to more complex, large-scale innovations.
 
+After brainstorming, we selected key ideas under each framework:  
+
+- **The Rational Choice:** A **Centralized Event Calendar with Push Notifications**, ensuring students have clear and accessible information about upcoming games.  
+- **The Most Likely to Delight:** **Gamified Betting with “Campus Coins”**, allowing students to predict game results and earn virtual currency for rewards.  
+- **The Team’s Favorite:** **Live Streaming and a Virtual Fan Community**, enabling students to engage with games even if they cannot attend in person.  
+- **The Long Shot:** **Thematic Fan Zones**, a large-scale initiative involving physical event spaces with mini-games and live contests (discarded due to complexity).  
+
+This phase helped us explore a broad spectrum of potential solutions before moving forward with a structured decision-making process.
+
+By applying this structured brainstorming process, we ensured that we explored multiple creative solutions **before narrowing down to the most effective ones**.
+
 
 # 3. Empathy Maps
 ## 3.1. Team Trainer
