@@ -3,7 +3,7 @@
 # Table of Contents
 
 - [1. App Description](#1-app-description)  
-  - [1.1. Core Features](#11-core features)  
+  - [1.1. Core Features](#11-core-features)  
   - [1.2 Revenue Model](#12-revenue-model)
   - [1.3 Downloads and Popularity](#13-downloads-and-popularity)
   - [1.4 Interesting Aspects](#14-interesting-aspects)
