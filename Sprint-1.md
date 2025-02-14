@@ -3,3 +3,4 @@ Sprint 1 marks the beginning of our project, where we focus on laying the ground
 For detailed documentation and deliverables, please refer to the following item list:
  * [MS2: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS2)
  * [MS3: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS3)
+ * [App report](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-report)
