@@ -13,7 +13,9 @@
 
 - [6. VD Map](#6-vd-map)
 
+# 1. Problem and Proposed Solution
 
+# 2. Analytics Persona
 
 # 3. Problems Alternative Solutions
 
@@ -25,3 +27,10 @@
 | No engaging way to interact with sports events | Some students casually discuss game predictions, but there is no formal structure for it. | A **gamified virtual betting system** using Campus Coins allows students to make predictions and compete with friends. By transforming passive spectators into active participants, the app increases excitement and deepens involvement in university sports. |
 | Lack of easy access to game statistics and insights | Students have to check different sources or team social media to find game stats. | A **real-time stats and leaderboard feature** centralizes key match insights, player performance, and rankings. By making this data readily available, students stay informed and develop a deeper connection with the teams they follow. |
 | No way to follow games remotely | Students who cannot attend games rely on word-of-mouth or sporadic social media updates. | A **live-streaming feature** allows students to watch matches remotely while engaging in interactive chat and live polls. By expanding access beyond physical attendance, the app ensures that every student, regardless of location, can be part of the university sports experience. |
+
+
+# 4. Context Canvas
+
+# 5. Business Questions
+
+# 6. VD Map
