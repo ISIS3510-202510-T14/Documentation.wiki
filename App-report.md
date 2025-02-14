@@ -25,6 +25,12 @@
     - [2.6.1. General Observations](#261-general-observations)
     - [2.6.2. Key Takeaways from the Issues Analysis](#262-key-taweaways-from-the-issues-analysis)
   - [2.7. Summary and Final Thoughts](#27-summary-and-final-thoyghts)
+
+- [3. Business Questions Analysis for FluffyChat](#2-business-questions-analysis-for-fluffychat)
+
+  - [3.1. Business Question Type 2](#31-business-question-type-2)
+  - [3.1. Business Question Type 4](#32-business-question-type-4)
+  
  
 
 # 1. **App Description**
@@ -238,7 +244,7 @@ The **FluffyChat** repository is a well-maintained open-source project with an a
 # 3.  Business Questions Analysis for FluffyChat
 
 
-## Business Question Type 2 (Direct User Experience Improvement)
+## 3.1. Business Question Type 2
 
 ### **BQ 2.1: Which messaging features (e.g., text messaging, image/video sharing, file attachments) do users engage with most during their daily interactions?**
 
@@ -264,7 +270,7 @@ The **FluffyChat** repository is a well-maintained open-source project with an a
 
 ---
 
-## Business Question Type 4 (Benefits from Data)
+## 3.2. Business Question Type 4
 
 ### **BQ 4.1: Which sections of the app exhibit the highest user dwell times, and how can this information be leveraged to form strategic partnerships or sponsorship opportunities?**
 
