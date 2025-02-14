@@ -17,32 +17,12 @@
     - [2.3.2. Branches and Development Workflow](#232-branches-and-development-workflow)
       - [2.3.2.1. General Branching Strategy](#2321-general-branching-strategy)
       - [2.3.2.2. Branch Activity and Status](#2321-branch-activity-and-status)
-      - [2.3.2.3. Summary and Observations] (#2321-summary-and-observations)
+      - [2.3.2.3. Summary and Observations](#2321-summary-and-observations)
   - [2.4. Programming Languages Used](#24-programming-languages-used)  
   - [2.5. Codebase and Lines of Code](#25-codebase-and-lines-of-code)
   - [2.6. Analysis of FluffyChat Issues](#26-analysis-of-fluffychat-issues)
   - [2.7. Summary and Final Thoughts](#27-summary-and-final-thoyghts)
  
-
-
-- [3. Interview Summaries](#3-interview-summaries)  
-  - [3.1. Food Waste](#31-food-waste)  
-  - [3.2. Campus Picks](#32-campus-picks)
-  - [3.3. Academic News](#33-academic-news)
- 
-- [4. Journey Maps](#4-journey-maps)  
-  - [4.1. Campus Picks](#41-campus-picks)
-  - [4.2. Academic News](#42-academic-news)
-
-- [5. Brainstorming Process](#5-brainstorming-process)
-  - [5.1. Four Categories Of Ideas](#51-four-categories-of-ideas)
-  - [5.2. Quick And Low-Cost Prototypes To Learn (Purposes)](#52-quick-and-low-cost-prototypes-to-learn-purposes)
-  - [5.3. Action Plan For Implementation](#53-action-plan-for-implementation)  
-
-- [6. Prototype](#6-prototype)
-
-- [7. Video](#7-video)  
-
 
 # 1. **App Description**
 
