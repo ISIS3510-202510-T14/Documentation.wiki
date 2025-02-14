@@ -37,6 +37,9 @@ Campus Picks is a mobile app designed to enhance student engagement with univers
 
 # 4. Context Canvas
 
+![ContextCanvas](https://github.com/user-attachments/assets/8562cc26-20be-4850-996b-38106fd2c878)
+
+
 # 5. Business Questions
 
 # 6. VD Map
