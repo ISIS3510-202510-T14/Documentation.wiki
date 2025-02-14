@@ -2,17 +2,27 @@
 
 # Table of Contents
 
-- [1. Selected Problems](#1-selected-problems)  
-  - [1.1. Food Waste](#11-food-waste)  
-  - [1.2 Academic News](#12-academic-news)
-  - [1.3 Campus Picks](#13-campus-picks)
-  - [1.4 University Gastronomic Offer](#14-university-gastronomic-offer)
+- [1. App Description](#1-app-description)  
+  - [1.1. Core Features](#11-core features)  
+  - [1.2 Revenue Model](#12-revenue-model)
+  - [1.3 Downloads and Popularity](#13-downloads-and-popularity)
+  - [1.4 Interesting Aspects](#14-interesting-aspects)
 
 
-- [2. Interview Structures](#2-interview-structures)  
-  - [2.1. Food Waste](#21-food-waste)  
-  - [2.2. Campus Picks](#22-campus-picks)
-  - [2.3. Academic News](#23-academic-news)
+- [2. FluffyChat GitHub Repository Analysis](#2-fluffychat-github-repository-analysis)  
+  - [2.1. Repository Overview and General Stats](#21-repository-overview-and-general-stats)  
+  - [2.2. Repository Structure and Important Components](#22-repository-structure-and-important-components)
+  - [2.3. Development and Contribution Activity](#23-development-and-contribution-activity)
+    - [2.3.1. Commits and Code Contributions](#231-commits-and-code-contributions)
+    - [2.3.2. Branches and Development Workflow](#232-branches-and-development-workflow)
+      - [2.3.2.1. General Branching Strategy](#2321-general-branching-strategy)
+      - [2.3.2.2. Branch Activity and Status](#2321-branch-activity-and-status)
+      - [2.3.2.3. Summary and Observations] (#2321-summary-and-observations)
+  - [2.4. Programming Languages Used](#24-programming-languages-used)  
+  - [2.5. Codebase and Lines of Code](#25-codebase-and-lines-of-code)
+  - [2.6. Analysis of FluffyChat Issues](#26-analysis-of-fluffychat-issues)
+  - [2.7. Summary and Final Thoughts](#27-summary-and-final-thoyghts)
+ 
 
 
 - [3. Interview Summaries](#3-interview-summaries)  
@@ -69,7 +79,7 @@ The **FluffyChat** repository is a public open-source project hosted on GitHub u
 
 ---
 
-## **2.1. Repository Overview & General Stats**  
+## **2.1. Repository Overview and General Stats**  
 - **Stars**:  1.3k (shows community interest and engagement).  
 - **Forks**:  259 (indicating multiple contributions and independent adaptations).  
 - **Watchers**:  18 (users actively following repository changes).  
@@ -79,7 +89,7 @@ The **FluffyChat** repository is a public open-source project hosted on GitHub u
 
 ---
 
-## **2.2. Repository Structure & Important Components**  
+## **2.2. Repository Structure and Important Components**  
 
 The repository is well-organized, with multiple directories and files serving specific purposes.  
 
@@ -101,15 +111,15 @@ The repository is well-organized, with multiple directories and files serving sp
 
 ---
 
-## **2.3. Development & Contribution Activity**  
+## **2.3. Development and Contribution Activity**  
 
-### **2.3.1 Commits & Code Contributions**
+### **2.3.1 Commits and Code Contributions**
 The repository shows active maintenance, with recent commits made just 3 days ago.  
 - Frequent updates to Android and iOS build configurations indicate continuous improvements for platform compatibility.  
 - Recent commits mention fixes for iOS debugging and AppImage builds, showing efforts to maintain a stable cross-platform experience.  
 - A mix of bug fixes, feature additions, and documentation updates suggests an active and engaged developer community.  
 
-### **2.3.2 Branches & Development Workflow**  
+### **2.3.2 Branches and Development Workflow**  
 
 #### **2.3.2.1 General Branching Strategy**  
 The FluffyChat repository follows a structured branching model, utilizing different types of branches for specific development needs. The repository currently has multiple active branches, suggesting ongoing work on features, bug fixes, and experiments.
@@ -145,7 +155,7 @@ The FluffyChat repository follows a structured branching model, utilizing differ
 
 
 
-#### **2.3.2.2 Branch Activity & Status**  
+#### **2.3.2.2 Branch Activity and Status**  
 From the branch list, we can observe:  
 - The main branch (main) is actively updated and synchronized.  
 - Several feature branches have pull requests (PRs) open, meaning they are being reviewed before merging.  
@@ -157,7 +167,7 @@ From the branch list, we can observe:
 
 
 
-#### **2.3.2.3 Summary & Observations**  
+#### **2.3.2.3 Summary and Observations**  
 - The FluffyChat team follows a disciplined branching strategy, ensuring that new features and fixes go through review processes before merging.  
 - Most branches are well-maintained, with some updated as recently as last week.  
 - PRs are actively managed, and automated checks are run to ensure stability.  
@@ -179,7 +189,7 @@ This mix of languages ensures that **FluffyChat** is optimized for performance a
 
 ---
 
-## **2.5. Codebase & Lines of Code**
+## **2.5. Codebase and Lines of Code**
 To get an exact count of commits and lines of code, we would need to run Git commands or use tools like cloc. However, based on the **size and structure of the repository**, we can infer:  
 - The app has thousands of lines of Dart code, given that **Flutter** is the primary framework.  
 - The presence of **C, C++, and Shell scripts** suggests additional performance-related components.  
@@ -228,7 +238,7 @@ Analyzing the open issues provides valuable insight into the technical challenge
 
 
 
-## **2.7. Summary & Final Thoughts**
+## **2.7. Summary and Final Thoughts**
 The **FluffyChat** repository is a well-maintained open-source project with an active community, modular code organization, and a structured development workflow.  
 
  **Key Strengths**:
