@@ -42,4 +42,59 @@ Campus Picks is a mobile app designed to enhance student engagement with univers
 
 # 5. Business Questions
 
+<table>
+  <tr>
+    <th>Type</th>
+    <th>Question</th>
+    <th>Reasoning behind the type</th>
+  </tr>
+  <tr>
+    <td rowspan="1"><b>Type 1 - App's telemetry </b></td>
+    <td><b>How many times have connection errors occurred across all endpoints in the last week?</b></td>
+    <td>This is a Type 1 question because it monitors the technical performance of the app, focusing on the stability and reliability across all endpoints.</td>
+  </tr>
+  <tr>
+    <td rowspan="4"><b>Type 2 - Direct user experience improvement </b></td>
+    <td><b>Does the user seem to be near a university sports event?</b><br>Yes, then make a pop-up notification appear on their phone letting them know about the event that is taking place nearby.</td>
+    <td>This is a Type 2 question because it enhances the user's experience by providing timely and relevant information based on their location, ensuring they stay informed about nearby events.</td>
+  </tr>
+  <tr>
+    <td><b>Does the user seem to be at a university sports venue during a game?</b><br>Yes, then show a real-time betting prompt on their screen for the ongoing match with quick bet and reporting options.</td>
+    <td>This is a Type 2 question because it directly improves user engagement by offering real-time betting opportunities, making the app more interactive and relevant during live events.</td>
+  </tr>
+  <tr>
+    <td><b>Has the user placed multiple bets on the same team recently?</b><br>Yes, then recommend related bets in a prompt on their screen.</td>
+    <td>This is a Type 2 question because it enhances the user experience by offering personalized betting recommendations, helping users discover new betting opportunities aligned with their interests.</td>
+  </tr>
+  <tr>
+    <td><b>Is the user actively engaging with a specific team's fan community in the app?</b><br>Yes, then suggest joining related discussion groups, following key influencers, or participating in community challenges related to that team.</td>
+    <td>This is a Type 2 question because it improves user interaction by suggesting relevant social features, encouraging engagement with the community and increasing retention.</td>
+  </tr>
+  <tr>
+    <td rowspan="3"><b>Type 3 - Features analysis</b></td>
+    <td><b>In the current sports betting environment, what are the preferred types of bets among the users?</b></td>
+    <td>This is a Type 3 question because it provides insights into user preferences, helping refine existing features or introduce new ones that align with user behavior.</td>
+  </tr>
+  <tr>
+    <td><b>Which user flows or navigation paths are less intuitive, causing users to struggle or spend extra time finding key features within the application?</b></td>
+    <td>This is a Type 3 question because it identifies usability issues, leading to UI/UX improvements that enhance the overall user experience.</td>
+  </tr>
+  <tr>
+    <td><b>What sports events series gather the least attention from our users?</b></td>
+    <td>This is a Type 3 question because it helps the business decide whether to promote, modify, or remove certain event categories based on user engagement data.</td>
+  </tr>
+  <tr>
+    <td rowspan="1"><b>Type 4 - Benefits from data</b></td>
+    <td><b>We are a marketplace that allows universities to offer branded merchandise. What are the most popular university teams among students based on their betting activity?</b><br>If the most popular teams are A, B, and C, then we can provide this data to universities so they can stock and promote their branded merchandise accordingly.</td>
+    <td>This is a Type 4 question because it leverages user betting data to generate insights that can be monetized by universities for targeted merchandise sales.</td>
+  </tr>
+  <tr>
+    <td><b>Type *</b></td>
+    <td><b>What is the most optimal set of sports to display on the sports category bar based on information on the most popular sports in our application and the screen size of the devices our users have?</b></td>
+    <td>This is a Type * question because it combines feature analysis (popular sports) with app telemetry (screen size considerations), ensuring an optimal and user-friendly UI layout.</td>
+  </tr>
+</table>
+
+
+
 # 6. VD Map
