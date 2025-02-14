@@ -10,6 +10,7 @@
 
 
 - [2. FluffyChat GitHub Repository Analysis](#2-fluffychat-github-repository-analysis)  
+
   - [2.1. Repository Overview and General Stats](#21-repository-overview-and-general-stats)  
   - [2.2. Repository Structure and Important Components](#22-repository-structure-and-important-components)
   - [2.3. Development and Contribution Activity](#23-development-and-contribution-activity)
@@ -21,6 +22,8 @@
   - [2.4. Programming Languages Used](#24-programming-languages-used)  
   - [2.5. Codebase and Lines of Code](#25-codebase-and-lines-of-code)
   - [2.6. Analysis of FluffyChat Issues](#26-analysis-of-fluffychat-issues)
+    - [2.6.1. General Observations](#261-general-observations)
+    - [2.6.2. Key Takeaways from the Issues Analysis](#262-key-taweaways-from-the-issues-analysis)
   - [2.7. Summary and Final Thoughts](#27-summary-and-final-thoyghts)
  
 
@@ -230,3 +233,50 @@ The **FluffyChat** repository is a well-maintained open-source project with an a
 
 
 ---
+
+
+# 3.  Business Questions Analysis for FluffyChat
+
+
+## Business Question Type 2 (Direct User Experience Improvement)
+
+### **BQ 2.1: Which messaging features (e.g., text messaging, image/video sharing, file attachments) do users engage with most during their daily interactions?**
+
+- **a. Possible Data Source:**  
+  - Internal analytics logs that record in-app events (button taps, message sends, media uploads, etc.) can be used to track the frequency of each feature’s use.
+
+- **b. How It Is Displayed on the Mobile App:**  
+  - The app could include an in-app “Activity Dashboard” or “Usage Statistics” screen where users see a summary of their interactions. For example, a chart or list might indicate that text messaging accounts for 60% of interactions, image/video sharing 30%, and file attachments 10%.  
+  - This visualization not only helps users understand their behavior but also provides feedback that may encourage exploration of less-used features.
+
+---
+
+### **BQ 2.2: What is the impact of customizable UI themes on user session duration and overall satisfaction?**
+
+- **a. Possible Data Source:**  
+  - Internal logs tracking when users access the theme customization section and the duration of their sessions after a theme change.  
+  - In-app surveys or user feedback forms that collect qualitative ratings regarding satisfaction with the UI themes.
+
+- **b. How It Is Displayed on the Mobile App:**  
+  - Theme customization options are prominently available in the settings menu.  
+  - The app might showcase popular themes (e.g., “Most Used” or “User Favorite”) with preview images.  
+  - Additionally, after selecting a theme, users might receive subtle feedback (like a congratulatory message or a short tip) that acknowledges their choice, enhancing their overall experience.
+
+---
+
+## Business Question Type 4 (Benefits from Data)
+
+### **BQ 4.1: Which sections of the app exhibit the highest user dwell times, and how can this information be leveraged to form strategic partnerships or sponsorship opportunities?**
+
+- **a. Possible Data Source:**  
+  - Detailed internal analytics that capture user engagement metrics—specifically the time users spend on different sections of the app (such as private chats, group chats, and public rooms).  
+  - Heatmaps or session recordings that provide insights into user navigation patterns within the app.
+
+- **c. How It Benefits the Business/App:**  
+  - By identifying high-engagement zones within the app, FluffyChat can pinpoint areas that hold users’ attention the longest.  
+  - This information is valuable when approaching potential sponsors or strategic partners who are interested in reaching an engaged audience. For example, a partner might sponsor a feature or display a branded, yet non-intrusive, element in a section where users spend significant time.  
+  - Such partnerships can generate revenue or support community initiatives without compromising the privacy-first philosophy of FluffyChat.
+
+---
+
+
