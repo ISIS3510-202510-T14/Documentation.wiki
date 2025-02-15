@@ -22,6 +22,7 @@ University sports events suffer from low student engagement due to a lack of cen
 Campus Picks is a mobile app designed to enhance student engagement with university sports through gamification and social interaction. It provides a centralized event calendar with notifications, a virtual betting system using “Campus Coins”, and community-driven features to keep students actively involved. By making sports events more interactive, rewarding, and accessible, Campus Picks strengthens school spirit and fosters a more engaged sports culture on campus.
 
 # 2. Analytics Persona
+![user_analytic drawio](https://github.com/user-attachments/assets/150745fb-26d5-4cc4-978b-d6e418f2d5f5)
 
 # 3. Problems Alternative Solutions
 
