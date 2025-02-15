@@ -100,4 +100,4 @@ Campus Picks is a mobile app designed to enhance student engagement with univers
 
 # 6. VD Map
 
-![VD Map](https://github.com/user-attachments/assets/d0e9116c-d7ba-4e9c-b88b-dc3c5f3eabbe)
+![VD Map](https://github.com/user-attachments/assets/4388ac2d-e0b2-47a0-9be7-b2ecfee79d4e)
