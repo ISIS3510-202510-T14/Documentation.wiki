@@ -6,4 +6,4 @@ For detailed documentation and deliverables, please refer to the following item 
  * [MS4: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS4:-Deliverable)
  * [S1: Final Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/S1:-Final-Deriverable)
 ---
- * [App report 1](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-report)
+ * [App Report 1](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-report)
