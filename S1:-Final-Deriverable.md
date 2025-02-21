@@ -36,11 +36,15 @@
 [Back to Table of Contents](#table-of-contents)  
 
 # 4. Personas  
-## 4.1. Prospective  
+## 4.1. Prospective
+  
+![Persona1](https://github.com/user-attachments/assets/4a87520e-f68b-4bcb-91e9-dbf371df0232)
+![Persona2](https://github.com/user-attachments/assets/e2e5c762-13fa-4292-893f-c26754229c69)
 [Back to Table of Contents](#table-of-contents)  
 
 ## 4.2. Analytic  
 [Back to Table of Contents](#table-of-contents)  
+![user_analytic drawio](https://github.com/user-attachments/assets/150745fb-26d5-4cc4-978b-d6e418f2d5f5)
 
 
 # 5. Empathy Maps  
