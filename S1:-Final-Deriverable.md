@@ -18,9 +18,11 @@
 
 # 1. Problem Introduction  
 ## 1.1. Selected Problem  
+University sports events suffer from low student engagement due to a lack of centralized information, limited incentives to attend, and minimal interactive elements. Many students miss games because they are unaware of schedules, do not feel motivated to participate, or lack a strong connection to university teams. Without an engaging way to follow sports, attendance remains inconsistent, and school spirit is weakened.
 [Back to Table of Contents](#table-of-contents)  
 
 ## 1.2. Proposed Solution  
+Campus Picks is a mobile app designed to enhance student engagement with university sports through gamification and social interaction. It provides a centralized event calendar with notifications, a virtual betting system using “Campus Coins”, and community-driven features to keep students actively involved. By making sports events more interactive, rewarding, and accessible, Campus Picks strengthens school spirit and fosters a more engaged sports culture on campus.
 [Back to Table of Contents](#table-of-contents)  
 
 ## 1.3. Revenue Model  
