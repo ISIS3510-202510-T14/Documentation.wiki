@@ -60,6 +60,9 @@
 
 
 # 5. Empathy Maps  
+![Empathy map Trainer_2025-02-05_12-23-36](https://github.com/user-attachments/assets/b064171b-9494-4471-a905-7048566d3695)
+![WhatsApp Image 2025-02-05 at 07 19 39_eb1bffe2](https://github.com/user-attachments/assets/349466fa-2fbd-410b-aaee-492ec7980e6d)
+![WhatsApp Image 2025-02-05 at 07 31 07_56439682](https://github.com/user-attachments/assets/c0ba3e9c-b24c-432a-b7e8-8bb70f740055)
 [Back to Table of Contents](#table-of-contents)  
 
 
