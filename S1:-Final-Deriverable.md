@@ -30,7 +30,19 @@
 [Back to Table of Contents](#table-of-contents)  
 
 # 2. PAS Description  
+
+| Problem | Alternative | Solutionn |
+|------------|---------------|--------------------------------|
+| Low student attendance at university sports events | Students only attend games when friends are playing or if they randomly hear about an event. | A **centralized calendar with event notifications** ensures students always know about upcoming games. By making schedules easily accessible and integrating reminders, the app increases event awareness and fosters a culture of regular attendance. |
+| Lack of visibility for university sports teams | Teams rely on social media posts, but engagement is low and scattered across different platforms. | A **dedicated in-app news feed** showcases team achievements, match results, and player stats in one place. By providing a structured and engaging way to follow university sports, the app strengthens team recognition and builds stronger fan support. |
+| No strong incentive for students to attend games | Students often lack motivation to attend events beyond personal interest in a specific team or player. | A **Campus Coins reward system** motivates students to attend games by offering points that can be redeemed for university merchandise, VIP experiences, or digital badges. By tying attendance to tangible and social rewards, the app transforms going to games into an engaging and rewarding experience. |
+| No engaging way to interact with sports events | Some students casually discuss game predictions, but there is no formal structure for it. | A **gamified virtual betting system** using Campus Coins allows students to make predictions and compete with friends. By transforming passive spectators into active participants, the app increases excitement and deepens involvement in university sports. |
+| Lack of easy access to game statistics and insights | Students have to check different sources or team social media to find game stats. | A **real-time stats and leaderboard feature** centralizes key match insights, player performance, and rankings. By making this data readily available, students stay informed and develop a deeper connection with the teams they follow. |
+| No way to follow games remotely | Students who cannot attend games rely on word-of-mouth or sporadic social media updates. | A **live-streaming feature** allows students to watch matches remotely while engaging in interactive chat and live polls. By expanding access beyond physical attendance, the app ensures that every student, regardless of location, can be part of the university sports experience. |
+
+
 [Back to Table of Contents](#table-of-contents)  
+
 
 # 3. Context Canvas  
 [Back to Table of Contents](#table-of-contents)  
