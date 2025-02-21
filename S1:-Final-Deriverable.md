@@ -116,8 +116,11 @@ Campus Picks is a mobile app designed to enhance student engagement with univers
     <td>This is a Type 4 question because it leverages user betting data to generate insights that can be monetized by universities for targeted merchandise sales.</td>
   </tr>
   <tr>
-    <td><b>Type 
-
+    <td><b>Type *</b></td>
+    <td><b>What is the most optimal set of sports to display on the sports category bar based on information on the most popular sports in our application and the screen size of the devices our users have?</b></td>
+    <td>This is a Type * question because it combines feature analysis (popular sports) with app telemetry (screen size considerations), ensuring an optimal and user-friendly UI layout.</td>
+  </tr>
+</table>
 [Back to Table of Contents](#table-of-contents)  
 
 
