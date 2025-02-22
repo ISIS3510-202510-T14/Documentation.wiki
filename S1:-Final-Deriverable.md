@@ -209,9 +209,67 @@ Campus Picks is designed to meet specific **user needs**, address **common pain 
 [Back to Table of Contents](#table-of-contents)  
 
 
+```markdown
 # 9. Quality Scenarios  
 
-[Back to Table of Contents](#table-of-contents)  
+Below are six quality scenarios illustrating potential non-functional challenges in **Campus Picks**. Each scenario is presented in a table reflecting key quality attributes, app status, context changes, and the system’s reaction.
+
+---
+
+| **Scenario Name** | Intermittent Connectivity While Placing a Bet |
+|-------------------|-----------------------------------------------|
+| **Quality Attributes** | Eventual connectivity, reliability, resilience |
+| **App Status and Context** | The user is connected to the app, checking live odds and preparing to place a virtual bet during a game. |
+| **Changes in the Context** | The user’s network connection becomes unstable or drops entirely mid-transaction (e.g., moving into a low coverage area). |
+| **System Reaction** | The bet placement request is placed into a retry queue. The app displays a warning message about connectivity issues and allows the user to either cancel or resume the bet once the connection is restored. |
+
+---
+
+| **Scenario Name** | Heavy Load During Live Polling |
+|-------------------|--------------------------------|
+| **Quality Attributes** | Scalability, performance, availability |
+| **App Status and Context** | A large number of students are simultaneously voting in a live poll about an ongoing match. The app’s server endpoints handle real-time data updates. |
+| **Changes in the Context** | The number of concurrent requests spikes due to increased user engagement, potentially causing server overload or slow response times. |
+| **System Reaction** | The system automatically scales server resources or queues incoming requests. Users see a brief “loading” message if capacity is temporarily saturated. Poll results are updated once the spike subsides to maintain real-time functionality. |
+
+---
+
+| **Scenario Name** | Low Battery Mode While Streaming a Game |
+|-------------------|-----------------------------------------|
+| **Quality Attributes** | Usability, power efficiency, performance |
+| **App Status and Context** | The user is live-streaming a university sports event on their phone, which is simultaneously fetching real-time stats. |
+| **Changes in the Context** | The user’s device switches to low battery mode, reducing CPU/GPU performance to conserve power. |
+| **System Reaction** | The app detects the device’s low-power state and adjusts stream quality (e.g., lowering resolution, reducing background processes) to extend battery life while maintaining a usable experience for the user. |
+
+---
+
+| **Scenario Name** | Memory Pressure on Older Devices |
+|-------------------|----------------------------------|
+| **Quality Attributes** | Performance, resilience, compatibility |
+| **App Status and Context** | The user is viewing multiple high-resolution images (e.g., team photos, match highlights) within the app. The device is an older model with limited RAM. |
+| **Changes in the Context** | Several other apps run in the background, causing memory usage to spike. The operating system starts to reclaim memory aggressively. |
+| **System Reaction** | Campus Picks automatically unloads or compresses non-essential resources (e.g., caching only thumbnails, discarding full-resolution images). The app preserves the user’s session state so if it’s forced into the background, it can resume without losing critical data. |
+
+---
+
+| **Scenario Name** | Delayed Server Response for Real-Time Stats |
+|-------------------|---------------------------------------------|
+| **Quality Attributes** | Reliability, responsiveness, user experience |
+| **App Status and Context** | The user is on the match stats screen, expecting near real-time updates (e.g., score changes, player performance). |
+| **Changes in the Context** | Server response time increases due to high traffic or network latency, resulting in delayed stat updates. |
+| **System Reaction** | The app shows a “Refreshing…” indicator and offers partial offline data if available. Once the server responds, the display updates seamlessly. If delays persist, the user is informed of the service issue to reduce confusion or frustration. |
+
+---
+
+| **Scenario Name** | Accessibility for Visually Impaired Users |
+|-------------------|-------------------------------------------|
+| **Quality Attributes** | Accessibility, usability, compliance (e.g., WCAG) |
+| **App Status and Context** | A visually impaired user navigates the Campus Picks interface using a screen reader. |
+| **Changes in the Context** | The user attempts to interact with dynamic UI elements such as pop-up betting forms or real-time notifications. |
+| **System Reaction** | All dynamic components include descriptive text labels. The app ensures screen reader compatibility by announcing new events or updated content clearly. If the user triggers a bet placement, it provides voice guidance and confirmation prompts, maintaining an inclusive experience. |
+
+[Back to Table of Contents](#table-of-contents)
+
 
 
 # 10. Ethics Video  
