@@ -64,8 +64,14 @@ Campus Picks is designed to meet specific **user needs**, address **common pain 
    - **High Reachability**: University students are highly connected through mobile devices and campus networks. In-app notifications, digital word-of-mouth, and campus-oriented campaigns can quickly inform them about the app.  
    - **Marketing Leverage**: Events, student clubs, and campus social groups allow for direct promotion and user onboarding, ensuring quick adoption if the product is compelling.
 
+5. **Value Proposition**  
+   - **Unified, Gamified Experience**: Campus Picks offers a single hub for schedules, real-time updates, and interactive features like friendly betting, incentivizing users to stay connected and engaged.  
+   - **Active Community Building**: By integrating discussion boards, fan polls, and team highlights, the app creates a lively community around university sports—something fragmented solutions rarely achieve.  
+   - **Personalized & Rewarding**: Students can customize their notifications, participate at their own comfort level, and earn virtual rewards (Campus Coins) for attending or predicting match results, reinforcing consistent engagement.  
+   - **Strengthened School Spirit**: Elevating game attendance and fan involvement cultivates a more vibrant, supportive campus culture, helping both teams and spectators benefit from an enhanced sports environment.
 
 [Back to Table of Contents](#table-of-contents)
+
 
 
 [Back to Table of Contents](#table-of-contents)
