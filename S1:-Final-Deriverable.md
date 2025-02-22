@@ -93,6 +93,7 @@ Campus Picks is designed to meet specific **user needs**, address **common pain 
 
 
 # 3. Context Canvas  
+![ContextCanvas](https://github.com/user-attachments/assets/8562cc26-20be-4850-996b-38106fd2c878)
 [Back to Table of Contents](#table-of-contents)  
 
 # 4. Personas  
