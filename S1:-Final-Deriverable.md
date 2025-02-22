@@ -274,4 +274,7 @@ Campus Picks is designed to meet specific **user needs**, address **common pain 
 
 
 # 10. Ethics Video  
+
+[![Watch the video](https://img.youtube.com/vi/hrQjABqWKLk/0.jpg)](https://youtu.be/GeQpG386fEk)
+
 [Back to Table of Contents](#table-of-contents)  
