@@ -26,10 +26,47 @@ Campus Picks is a mobile app designed to enhance student engagement with univers
 [Back to Table of Contents](#table-of-contents)  
 
 ## 1.3. Revenue Model  
+Our revenue model focuses on maintaining an engaging, risk-free betting environment while generating income through:
+
+1. **Campus Sponsorships & Partnerships**  
+   - We plan to partner with local businesses, campus departments, and official merchandise vendors to feature sponsored content or exclusive promotions within the app.  
+   - Universities and third-party sponsors can pay for ad placements or event promotion, tapping into our growing user base of sports fans who actively follow games, read updates, and participate in betting challenges.
+
+2. **Premium Features & In-App Purchases**  
+   - Although our “Campus Coins” are free and cannot be exchanged for real money, users may purchase cosmetic enhancements (e.g., exclusive badges, event-themed backgrounds) or subscribe to premium statistics packages for deeper insights into team performance.  
+   - By offering advanced analytics or exclusive perks on a subscription basis, we provide an additional revenue stream without pressuring casual users.
+
+3. **Affiliate Promotions & Merchandise Sales**  
+   - We plan to integrate a marketplace where official university gear, memorabilia, and other relevant products can be showcased. When students redeem their virtual rewards or shop within the app, our platform can earn a commission from each sale.  
+   - This approach rewards loyal fans with tangible items that reinforce team spirit, while creating a mutually beneficial opportunity for campus merchandisers and the app.
+
+By combining sponsorships, premium features, and affiliate sales, Campus Picks aims to sustain development costs, incentivize ongoing improvements, and ensure a vibrant, community-centered experience.
+
 [Back to Table of Contents](#table-of-contents)  
 
 ## 1.4. Value Proposal  
-[Back to Table of Contents](#table-of-contents)  
+Campus Picks adds significant value by centralizing university sports information, infusing it with gamified engagement elements, and building a dynamic social community:
+
+1. **Elevated Student Engagement**  
+   - Students remain consistently informed about upcoming matches via a unified event calendar, push notifications, and real-time updates.  
+   - Friendly competition through virtual betting (with “Campus Coins”) promotes sustained interaction, school spirit, and camaraderie.
+
+2. **Community Building & School Spirit**  
+   - Shared betting pools, polls, and discussion boards encourage students and fans to connect around their favorite teams.  
+   - By transforming spectators into active participants, Campus Picks fosters a stronger sense of belonging and pride in university sports.
+
+3. **Accessible, Rewarding Experience**  
+   - No real-money gambling means lower risk and broader accessibility for users who simply want to enjoy the thrill of predicting scores or outcomes.  
+   - The app’s built-in rewards system (Campus Coins) motivates attendance and provides a fun way to celebrate and support the teams.
+
+4. **Competitive Advantage**  
+   - Most university sports apps focus solely on scores or schedules. Our integrated system merges event visibility, virtual betting, and community features in a single, easy-to-use platform.  
+   - This unique blend of functionality and gamification sets Campus Picks apart from traditional sports or student engagement applications.
+
+By directly addressing low attendance and limited interactivity—key pain points noted in our problem statement—Campus Picks delivers both a **practical solution** and a **memorable experience**, ultimately strengthening the connection between students and university sports.
+
+[Back to Table of Contents](#table-of-contents)
+
 
 # 2. PAS Description  
 
