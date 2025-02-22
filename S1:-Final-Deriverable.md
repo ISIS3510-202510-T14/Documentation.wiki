@@ -208,12 +208,7 @@ Campus Picks is designed to meet specific **user needs**, address **common pain 
 
 [Back to Table of Contents](#table-of-contents)  
 
-
-```markdown
 # 9. Quality Scenarios  
-
-Below are six quality scenarios illustrating potential non-functional challenges in **Campus Picks**. Each scenario is presented in a table reflecting key quality attributes, app status, context changes, and the system’s reaction.
-
 ---
 
 | **Scenario Name** | Intermittent Connectivity While Placing a Bet |
