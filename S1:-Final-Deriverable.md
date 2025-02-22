@@ -34,18 +34,16 @@ Our revenue model focuses on maintaining an engaging, risk-free betting environm
 
 2. **Premium Features & In-App Purchases**  
    - Although our “Campus Coins” are free and cannot be exchanged for real money, users may purchase cosmetic enhancements (e.g., exclusive badges, event-themed backgrounds) or subscribe to premium statistics packages for deeper insights into team performance.  
-   - By offering advanced analytics or exclusive perks on a subscription basis, we provide an additional revenue stream without pressuring casual users.
+   - The offering of analytics or exclusive perks on a subscription basis provide an additional revenue stream without pressuring casual users.
 
 3. **Affiliate Promotions & Merchandise Sales**  
    - We plan to integrate a marketplace where official university gear, memorabilia, and other relevant products can be showcased. When students redeem their virtual rewards or shop within the app, our platform can earn a commission from each sale.  
    - This approach rewards loyal fans with tangible items that reinforce team spirit, while creating a mutually beneficial opportunity for campus merchandisers and the app.
 
-By combining sponsorships, premium features, and affiliate sales, Campus Picks aims to sustain development costs, incentivize ongoing improvements, and ensure a vibrant, community-centered experience.
-
 [Back to Table of Contents](#table-of-contents)  
 
 ## 1.4. Value Proposal  
-Campus Picks adds significant value by centralizing university sports information, infusing it with gamified engagement elements, and building a dynamic social community:
+Campus Picks adds significant value by centralizing university sports information, as we infuse it with gamified engagement elements, and building a dynamic social community:
 
 1. **Elevated Student Engagement**  
    - Students remain consistently informed about upcoming matches via a unified event calendar, push notifications, and real-time updates.  
@@ -62,8 +60,6 @@ Campus Picks adds significant value by centralizing university sports informatio
 4. **Competitive Advantage**  
    - Most university sports apps focus solely on scores or schedules. Our integrated system merges event visibility, virtual betting, and community features in a single, easy-to-use platform.  
    - This unique blend of functionality and gamification sets Campus Picks apart from traditional sports or student engagement applications.
-
-By directly addressing low attendance and limited interactivity—key pain points noted in our problem statement—Campus Picks delivers both a **practical solution** and a **memorable experience**, ultimately strengthening the connection between students and university sports.
 
 [Back to Table of Contents](#table-of-contents)
 
