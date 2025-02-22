@@ -43,23 +43,31 @@ Our revenue model focuses on maintaining an engaging, risk-free betting environm
 [Back to Table of Contents](#table-of-contents)  
 
 ## 1.4. Value Proposal  
-Campus Picks adds significant value by centralizing university sports information, as we infuse it with gamified engagement elements, and building a dynamic social community:
+Campus Picks is designed to meet specific **user needs**, address **common pain points**, consider **alternative solutions**, and reach our audience effectively:
 
-1. **Elevated Student Engagement**  
-   - Students remain consistently informed about upcoming matches via a unified event calendar, push notifications, and real-time updates.  
-   - Friendly competition through virtual betting (with “Campus Coins”) promotes sustained interaction, school spirit, and camaraderie.
+1. **User Needs**  
+   - **Centralized Information**: Students require a single, reliable source for all event details—times, locations, and updates.  
+   - **Engaging Sports Environment**: Beyond just scores, users crave a fun, interactive way to stay involved (virtual betting, gamified features, social sharing).  
+   - **Community Interaction**: Many students want a sense of belonging and a shared experience with other fans.
 
-2. **Community Building & School Spirit**  
-   - Shared betting pools, polls, and discussion boards encourage students and fans to connect around their favorite teams.  
-   - By transforming spectators into active participants, Campus Picks fosters a stronger sense of belonging and pride in university sports.
+2. **Pain Points (Intensity and Frequency)**  
+   - **Scattered Event Info** (High Frequency): Students often miss important matches or event changes because schedules are spread out across different channels.  
+   - **Low Motivation to Attend** (Moderate to High Intensity): A lack of incentives leads to inconsistent event turnout, diminishing school spirit.  
+   - **Limited Fan Engagement** (Moderate Frequency): Even when aware of games, students may not feel a strong connection or reason to participate beyond casual interest.
 
-3. **Accessible, Rewarding Experience**  
-   - No real-money gambling means lower risk and broader accessibility for users who simply want to enjoy the thrill of predicting scores or outcomes.  
-   - The app’s built-in rewards system (Campus Coins) motivates attendance and provides a fun way to celebrate and support the teams.
+3. **Alternatives**  
+   - **Existing Social Media Platforms**: Teams or groups sporadically post updates on Instagram or Facebook, but these channels are not event-focused and can be lost in crowded news feeds.  
+   - **University Websites / Email Blasts**: Official schedules are often buried in static pages or mass email announcements, which students frequently overlook.  
+   - **Third-Party Sports Apps**: Generic sports apps do not tailor experiences to university events, lacking localized incentives and community-building features.
 
-4. **Competitive Advantage**  
-   - Most university sports apps focus solely on scores or schedules. Our integrated system merges event visibility, virtual betting, and community features in a single, easy-to-use platform.  
-   - This unique blend of functionality and gamification sets Campus Picks apart from traditional sports or student engagement applications.
+4. **How Reachable Is the Customer?**  
+   - **High Reachability**: University students are highly connected through mobile devices and campus networks. In-app notifications, digital word-of-mouth, and campus-oriented campaigns can quickly inform them about the app.  
+   - **Marketing Leverage**: Events, student clubs, and campus social groups allow for direct promotion and user onboarding, ensuring quick adoption if the product is compelling.
+
+By consolidating schedules, offering a virtual betting system for friendly competition, and creating a vibrant social layer, Campus Picks provides a **unique, high-value solution** that stands apart from scattered or generic alternatives—ultimately strengthening user engagement and campus spirit.
+
+[Back to Table of Contents](#table-of-contents)
+
 
 [Back to Table of Contents](#table-of-contents)
 
