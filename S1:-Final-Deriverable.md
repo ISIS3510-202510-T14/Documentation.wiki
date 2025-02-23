@@ -19,10 +19,12 @@
 # 1. Problem Introduction  
 ## 1.1. Selected Problem  
 University sports events suffer from low student engagement due to a lack of centralized information, limited incentives to attend, and minimal interactive elements. Many students miss games because they are unaware of schedules, do not feel motivated to participate, or lack a strong connection to university teams. Without an engaging way to follow sports, attendance remains inconsistent, and school spirit is weakened.
+
 [Back to Table of Contents](#table-of-contents)  
 
 ## 1.2. Proposed Solution  
 Campus Picks is a mobile app designed to enhance student engagement with university sports through gamification and social interaction. It provides a centralized event calendar with notifications, a virtual betting system using “Campus Coins”, and community-driven features to keep students actively involved. By making sports events more interactive, rewarding, and accessible, Campus Picks strengthens school spirit and fosters a more engaged sports culture on campus.
+
 [Back to Table of Contents](#table-of-contents)  
 
 ## 1.3. Revenue Model  
@@ -72,11 +74,6 @@ Campus Picks is designed to meet specific **user needs**, address **common pain 
 
 [Back to Table of Contents](#table-of-contents)
 
-
-
-[Back to Table of Contents](#table-of-contents)
-
-
 # 2. PAS Description  
 
 | Problem | Alternative | Solutionn |
@@ -94,6 +91,7 @@ Campus Picks is designed to meet specific **user needs**, address **common pain 
 
 # 3. Context Canvas  
 ![ContextCanvas](https://github.com/user-attachments/assets/8562cc26-20be-4850-996b-38106fd2c878)
+
 [Back to Table of Contents](#table-of-contents)  
 
 # 4. Personas  
@@ -101,77 +99,101 @@ Campus Picks is designed to meet specific **user needs**, address **common pain 
   
 ![Persona1](https://github.com/user-attachments/assets/4a87520e-f68b-4bcb-91e9-dbf371df0232)
 ![Persona2](https://github.com/user-attachments/assets/e2e5c762-13fa-4292-893f-c26754229c69)
+
 [Back to Table of Contents](#table-of-contents)  
 
-## 4.2. Analytic  
-[Back to Table of Contents](#table-of-contents)  
+## 4.2. Analytic   
 ![user_analytic drawio](https://github.com/user-attachments/assets/150745fb-26d5-4cc4-978b-d6e418f2d5f5)
 
+[Back to Table of Contents](#table-of-contents)
 
 # 5. Empathy Maps  
 ![Empathy map Trainer_2025-02-05_12-23-36](https://github.com/user-attachments/assets/b064171b-9494-4471-a905-7048566d3695)
 ![WhatsApp Image 2025-02-05 at 07 19 39_eb1bffe2](https://github.com/user-attachments/assets/349466fa-2fbd-410b-aaee-492ec7980e6d)
 ![WhatsApp Image 2025-02-05 at 07 31 07_56439682](https://github.com/user-attachments/assets/c0ba3e9c-b24c-432a-b7e8-8bb70f740055)
+
 [Back to Table of Contents](#table-of-contents)  
 
 
 # 6. Business Questions  
-<table>
+<table border="1" cellspacing="0" cellpadding="5">
   <tr>
     <th>Type</th>
     <th>Question</th>
     <th>Reasoning behind the type</th>
   </tr>
   <tr>
-    <td rowspan="1"><b>Type 1 - App's telemetry </b></td>
+    <td rowspan="2"><b>Type 1</b></td>
     <td><b>How many times have connection errors occurred across all endpoints in the last week?</b></td>
     <td>This is a Type 1 question because it monitors the technical performance of the app, focusing on the stability and reliability across all endpoints.</td>
   </tr>
   <tr>
-    <td rowspan="4"><b>Type 2 - Direct user experience improvement </b></td>
+    <td><b>What is the average response time for key API endpoints over the last week, and are there any noticeable slowdowns?</b></td>
+    <td>This is a Type 1 question because it helps evaluate backend performance trends and detect potential issues before they impact users.</td>
+  </tr>
+  <tr>
+    <td rowspan="4"><b>Type 2</b></td>
     <td><b>Does the user seem to be near a university sports event?</b><br>Yes, then make a pop-up notification appear on their phone letting them know about the event that is taking place nearby.</td>
-    <td>This is a Type 2 question because it enhances the user's experience by providing timely and relevant information based on their location, ensuring they stay informed about nearby events.</td>
+    <td>This is a Type 2 question because it enhances the user's experience by providing timely and relevant information based on their location.</td>
   </tr>
   <tr>
     <td><b>Does the user seem to be at a university sports venue during a game?</b><br>Yes, then show a real-time betting prompt on their screen for the ongoing match with quick bet and reporting options.</td>
-    <td>This is a Type 2 question because it directly improves user engagement by offering real-time betting opportunities, making the app more interactive and relevant during live events.</td>
+    <td>This is a Type 2 question because it increases engagement by providing real-time betting opportunities tailored to the user's situation.</td>
   </tr>
   <tr>
     <td><b>Has the user placed multiple bets on the same team recently?</b><br>Yes, then recommend related bets in a prompt on their screen.</td>
-    <td>This is a Type 2 question because it enhances the user experience by offering personalized betting recommendations, helping users discover new betting opportunities aligned with their interests.</td>
+    <td>This is a Type 2 question because it offers personalized suggestions that enhance user experience and encourage continued engagement.</td>
   </tr>
   <tr>
     <td><b>Is the user actively engaging with a specific team's fan community in the app?</b><br>Yes, then suggest joining related discussion groups, following key influencers, or participating in community challenges related to that team.</td>
-    <td>This is a Type 2 question because it improves user interaction by suggesting relevant social features, encouraging engagement with the community and increasing retention.</td>
+    <td>This is a Type 2 question because it fosters a sense of community and encourages social interactions within the app.</td>
   </tr>
   <tr>
-    <td rowspan="3"><b>Type 3 - Features analysis</b></td>
+    <td rowspan="4"><b>Type 3</b></td>
     <td><b>In the current sports betting environment, what are the preferred types of bets among the users?</b></td>
-    <td>This is a Type 3 question because it provides insights into user preferences, helping refine existing features or introduce new ones that align with user behavior.</td>
+    <td>This is a Type 3 question because it provides insights into user preferences, helping refine features or introduce new ones that align with user behavior.</td>
   </tr>
   <tr>
     <td><b>Which user flows or navigation paths are less intuitive, causing users to struggle or spend extra time finding key features within the application?</b></td>
-    <td>This is a Type 3 question because it identifies usability issues, leading to UI/UX improvements that enhance the overall user experience.</td>
+    <td>This is a Type 3 question because it identifies usability issues, leading to UI/UX improvements that enhance user experience.</td>
   </tr>
   <tr>
     <td><b>What sports events series gather the least attention from our users?</b></td>
-    <td>This is a Type 3 question because it helps the business decide whether to promote, modify, or remove certain event categories based on user engagement data.</td>
+    <td>This is a Type 3 question because it helps decide whether to promote, modify, or remove certain event categories based on user engagement data.</td>
   </tr>
   <tr>
-    <td rowspan="1"><b>Type 4 - Benefits from data</b></td>
+    <td><b>Which features do users attempt to access but abandon before completing an action, and what might be causing this behavior?</b></td>
+    <td>This is a Type 3 question because it helps identify friction points in the user experience, allowing for targeted optimizations.</td>
+  </tr>
+  <tr>
+    <td rowspan="2"><b>Type 4</b></td>
     <td><b>We are a marketplace that allows universities to offer branded merchandise. What are the most popular university teams among students based on their betting activity?</b><br>If the most popular teams are A, B, and C, then we can provide this data to universities so they can stock and promote their branded merchandise accordingly.</td>
     <td>This is a Type 4 question because it leverages user betting data to generate insights that can be monetized by universities for targeted merchandise sales.</td>
   </tr>
   <tr>
-    <td><b>Type *</b></td>
+    <td><b>Which brands or product categories are most frequently mentioned in user discussions, bet descriptions, or event-related chats?</b><br>If brands A, B, and C are commonly discussed, then this data can be sold to advertisers or sponsorship partners to create targeted marketing campaigns within the app.</td>
+    <td>This is a Type 4 question because it helps identify potential sponsorship and advertising opportunities within the app based on user conversations.</td>
+  </tr>
+  <tr>
+    <td rowspan="2"><b>Type *</b></td>
     <td><b>What is the most optimal set of sports to display on the sports category bar based on information on the most popular sports in our application and the screen size of the devices our users have?</b></td>
-    <td>This is a Type * question because it combines feature analysis (popular sports) with app telemetry (screen size considerations), ensuring an optimal and user-friendly UI layout.</td>
+    <td>This is a Type * question because it combines feature analysis (popular sports) with app telemetry (screen size considerations) to optimize the UI layout.</td>
+  </tr>
+  <tr>
+    <td><b>Are there specific app features that significantly slow down performance or cause crashes on lower-end devices?</b></td>
+    <td>This is a Type * question because it helps detect performance issues that could impact user retention and overall app stability.</td>
   </tr>
 </table>
+
+
+
 [Back to Table of Contents](#table-of-contents)  
 
 
-# 7. VD Map  
+# 7. VD Map
+  
+![VD Map S1](https://github.com/user-attachments/assets/7b342188-f444-4c46-b451-c30aaffc0c30)
+
 [Back to Table of Contents](#table-of-contents)  
 
 
