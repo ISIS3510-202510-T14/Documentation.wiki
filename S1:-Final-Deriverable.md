@@ -177,11 +177,11 @@ Campus Picks is designed to meet specific **user needs**, address **common pain 
   <tr>
     <td rowspan="2"><b>Type *</b></td>
     <td><b>What is the most optimal set of sports to display on the sports category bar based on information on the most popular sports in our application and the screen size of the devices our users have?</b></td>
-    <td>This is a Type * question because it combines feature analysis (popular sports) with app telemetry (screen size considerations) to optimize the UI layout.</td>
+    <td>This is a Type * question because it combines type iii - feature analysis (popular sports) with type ii - direct user experience improvement (dynamic change to sports category bar based on screen size) to optimize the UI layout.</td>
   </tr>
   <tr>
     <td><b>Are there specific app features that significantly slow down performance or cause crashes on lower-end devices?</b></td>
-    <td>This is a Type * question because it helps detect performance issues that could impact user retention and overall app stability.</td>
+    <td>This is a Type * question because it helps detect performance issues that could impact user retention and overall app stability combining type i - app telemetry with type iii - features analysis.</td>
   </tr>
 </table>
 
