@@ -112,9 +112,9 @@ Overall, this comprehensive strategy, clearly demonstrated through our Flutter w
 ## 4.5. Reset Password
 ![09_Reset_Password](https://github.com/user-attachments/assets/826ed895-79f9-4717-8e4a-ede66ab8ddb0)
 
-## 4.6. Create
+## 4.6. Create an Account
 ![10_Create An Account](https://github.com/user-attachments/assets/e10c7370-f326-40df-ba19-ccb22833d4b0)
- An Account
+
 
 ## 4.7. Prediction Upcoming
 ![16_Prediction_upcoming](https://github.com/user-attachments/assets/d20b7e2b-d909-4d50-8799-948ded8bea56)
@@ -122,7 +122,7 @@ Overall, this comprehensive strategy, clearly demonstrated through our Flutter w
 ## 4.8. Prediction Upcoming Favorite
 ![16_Prediction_upcoming_favorite](https://github.com/user-attachments/assets/c25035e1-f897-4e14-a7fb-834538788856)
 
-## 4.9. Prediction Finshed
+## 4.9. Prediction Finished
 ![17_Prediction_finished](https://github.com/user-attachments/assets/3c0d6104-3793-4a91-959e-99f4032366b3)
 
 ## 4.10. Match Info
