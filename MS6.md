@@ -110,6 +110,7 @@ Campus Picks transforms the university sports experience by integrating a centra
 # 3. Icons and images
 
 **Some Icons:**
+
 ![SomeIcons](https://github.com/user-attachments/assets/151870cc-fc81-4347-bfa3-be4d21a4ec62)
 
 ---
