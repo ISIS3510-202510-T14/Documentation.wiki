@@ -134,7 +134,7 @@ Overall, this comprehensive strategy, clearly demonstrated through our Flutter w
 ## 4.12. Bet Succesful
 ![35_Bet_Succesful](https://github.com/user-attachments/assets/ddaf1a59-bc77-4ec3-854d-88effaa529b9)
 
-## 4.13. Market Card
+## 4.13. Market Place
 
 ![41_Market_Card](https://github.com/user-attachments/assets/ca0b95d8-8bd2-4d46-9e66-9638b8c4c45c)
 
