@@ -109,6 +109,10 @@ Campus Picks transforms the university sports experience by integrating a centra
 
 # 3. Icons and images
 
+**Some Icons:**
+![SomeIcons](https://github.com/user-attachments/assets/151870cc-fc81-4347-bfa3-be4d21a4ec62)
+
+---
 When it comes to handling images and icons within our application, we decide to follow a comprehensive and careful approach, prioritizing visual clarity, design consistency, and compliance with copyright guidelines.
 
 Firstly, *we exclusively utilize high-quality, royalty-free images* sourced from trusted platforms like *Unsplash*, ensuring each photograph complements the design without legal concerns. We avoid placeholder images and instead carefully select or commission content tailored specifically to our application's aesthetic and functional requirements.
