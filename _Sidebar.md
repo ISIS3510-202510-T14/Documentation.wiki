@@ -8,11 +8,14 @@
    - [MS3: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS3)
    - [MS4: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS4:-Deliverable)
    - [Final Deriverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/S1:-Final-Deriverable)
-   
-## App Reports
-- [App Report 1](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-report)
-
 
 ### Sprint 2
 - [Sprint 2: Home](https://github.com/ISIS3510-202510-T14/Documentation/wiki/Sprint-2)
   - [MS6: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS6)
+
+
+## App Reports
+- [App Report 1](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-report)
+
+
+
