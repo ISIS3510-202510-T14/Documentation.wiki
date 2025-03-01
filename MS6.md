@@ -168,7 +168,7 @@ Below is a more detailed outline of how users flow through the app, highlighting
      - **Prediction Upcoming** → The user is now ready to explore predictions.
 
 6. **Prediction Upcoming**  
-   - **Purpose**: Central hub for viewing upcoming predictions or matches. This is likely the primary home screen for frequent users.  
+   - **Purpose**: Central hub for viewing upcoming predictions or matches. This is the primary home screen for frequent users.  
    - **Paths**:  
      - **Bet Amount** → If the user chooses a specific match to bet on.  
      - **Prediction Finished** → Shows concluded events or matches.  
@@ -187,9 +187,9 @@ Below is a more detailed outline of how users flow through the app, highlighting
      - **Bet Successful** → Confirms that the user’s bet has been placed successfully.
 
 9. **Bet Successful**  
-   - **Purpose**: Provides feedback on a successful bet, possibly including a summary of the wager or links to view more upcoming predictions.  
+   - **Purpose**: Provides feedback on a successful bet.  
    - **Next Step**:  
-     - **Return to Prediction Upcoming** or explore other app sections.
+     - **Return to Prediction Upcoming**.
 
 ---
 
