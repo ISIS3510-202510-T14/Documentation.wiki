@@ -1,3 +1,6 @@
+# Value Proposition
+Campus Picks transforms the university sports experience by integrating a centralized event calendar, a virtual betting system based on non-monetary Campus Coins, and interactive social features into a single platform. Unlike existing solutions that rely on fragmented notifications or generic social media updates—and unlike apps such as BetNow, which focus on real-money betting and expose users to financial risk—Campus Picks consolidates all relevant information, making it easier for students to follow games and engage with campus sports in a safe, risk-free environment.
+
 # Table Of Contents
  - [1. Colour Palette and Its Rationale](#1-colour-palette-and-its-rationale)
    - [1.1. Colour Palette](#11-colour-palette)
