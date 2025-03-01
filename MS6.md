@@ -71,3 +71,23 @@
   The combination of warm greys and vibrant purples results in a dark theme that feels engaging and enjoyable ("fun") rather than stark or overly professional, perfectly matching the specified brand personality.
 
 ---
+
+# 2. Fonts
+
+![Imagen de WhatsApp 2025-02-28 a las 19 22 06_8cf00869](https://github.com/user-attachments/assets/a466e25a-5ed4-4760-b721-f906a0742f01)
+
+# 3. Icons and images
+
+When it comes to handling images and icons within our application, we decide to follow a comprehensive and careful approach, prioritizing visual clarity, design consistency, and compliance with copyright guidelines.
+
+Firstly, *we exclusively utilize high-quality, royalty-free images* sourced from trusted platforms like *Unsplash*, ensuring each photograph complements the design without legal concerns. We avoid placeholder images and instead carefully select or commission content tailored specifically to our application's aesthetic and functional requirements.
+
+To guarantee *text readability over images*, we proactively address contrast issues. Since images often feature a wide range of brightness and color variations, we strategically apply semi-transparent overlays, typically dark overlays for lighter images or lighter overlays for darker backgrounds. This approach tones down visual complexity and ensures text stands out clearly. Additionally, we apply subtle, glow-like text shadows around text elements, enhancing legibility without sacrificing the image’s vibrancy.
+
+Regarding *icons, our strategy prioritizes visual quality, scalability, and uniqueness. **We generate many icons using AI tools* to produce original, custom graphics free from copyright constraints. Moreover, we choose scalable file formats such as SVG, EPS, or PDF whenever possible. These formats allow icons to scale smoothly at various sizes without losing clarity or becoming pixelated, crucial for maintaining professional and sharp visuals across different screen sizes.
+
+We strictly respect the intended sizes of both images and icons. Bitmap images, including photographs and screenshots, are never scaled beyond their original dimensions to avoid quality degradation. When needing larger icons, instead of scaling small assets (like standard 24px icons) to bigger sizes, we place the original-sized icon within visually appealing containers or use higher-resolution, specifically designed graphics. Conversely, we also avoid scaling down large graphics excessively, particularly screenshots, which can render important details or text illegible. Instead, we present partial screenshots or capture images specifically optimized for smaller layouts.
+
+Finally, handling *user-uploaded content* presents unique challenges since we have limited control over the image quality, aspect ratio, or colors. To address these concerns, we constrain user images within fixed-size containers using techniques such as cropping (BoxFit.cover). This ensures consistent presentation without layout disruption. To further enhance visual clarity, especially when image backgrounds blend into our app’s UI, we employ subtle inner shadows or semi-transparent inner borders around the image container, providing definition without clashing colors or overly harsh borders. In some cases, a semi-transparent overlay is added to unify and harmonize the visual tone.
+
+Overall, this comprehensive strategy, clearly demonstrated through our Flutter widgets and styling approaches, ensures images and icons within our application consistently support usability, visual appeal, and a polished user experience.
