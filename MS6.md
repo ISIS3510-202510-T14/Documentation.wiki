@@ -1,11 +1,11 @@
-# Colour Palette and Its Rationale
+# 1. Colour Palette and Its Rationale
 
-## Colour Palette
+## 1.1 Colour Palette
 
 ![PaletaColores](https://github.com/user-attachments/assets/38749292-dda7-4c1e-884b-5479af6abc8a)
 
 
-##  Rationale for the Selected Color Palette
+## 1.2. Rationale for the Selected Color Palette
 ### 1. *Use of HSL (Hue, Saturation, Lightness)*  
 - *Human-friendly:*  
   The palette is defined entirely using the HSL color space, offering intuitive control over color choices. HSL allows direct manipulation of colors based on human perception rather than opaque hex or RGB values, making it easier to create coherent and visually pleasing schemes.
