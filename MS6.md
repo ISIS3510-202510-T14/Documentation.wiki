@@ -91,3 +91,51 @@ We strictly respect the intended sizes of both images and icons. Bitmap images, 
 Finally, handling *user-uploaded content* presents unique challenges since we have limited control over the image quality, aspect ratio, or colors. To address these concerns, we constrain user images within fixed-size containers using techniques such as cropping (BoxFit.cover). This ensures consistent presentation without layout disruption. To further enhance visual clarity, especially when image backgrounds blend into our app’s UI, we employ subtle inner shadows or semi-transparent inner borders around the image container, providing definition without clashing colors or overly harsh borders. In some cases, a semi-transparent overlay is added to unify and harmonize the visual tone.
 
 Overall, this comprehensive strategy, clearly demonstrated through our Flutter widgets and styling approaches, ensures images and icons within our application consistently support usability, visual appeal, and a polished user experience.
+
+
+# 4. UI prototype
+
+## 4.1. Start 
+
+![Start](https://github.com/user-attachments/assets/52f29ee4-aa46-4863-b792-7a890ca16d6a)
+
+## 4.2. Sign In
+
+![05_Sign_In](https://github.com/user-attachments/assets/79b84c6f-0684-45e3-8d4e-eb60279fbce4)
+
+## 4.3. Sign Up
+![06_Sign_Up](https://github.com/user-attachments/assets/fd6ab39f-66ba-4707-bec6-9c326d0dc582)
+
+## 4.4. Forgot Password
+![08_Forgot_Password](https://github.com/user-attachments/assets/2fed10bc-62a5-4180-aa28-62cf3b6f5060)
+
+## 4.5. Reset Password
+![09_Reset_Password](https://github.com/user-attachments/assets/826ed895-79f9-4717-8e4a-ede66ab8ddb0)
+
+## 4.6. Create
+![10_Create An Account](https://github.com/user-attachments/assets/e10c7370-f326-40df-ba19-ccb22833d4b0)
+ An Account
+
+## 4.7. Prediction Upcoming
+![16_Prediction_upcoming](https://github.com/user-attachments/assets/d20b7e2b-d909-4d50-8799-948ded8bea56)
+
+## 4.8. Prediction Upcoming Favorite
+![16_Prediction_upcoming_favorite](https://github.com/user-attachments/assets/c25035e1-f897-4e14-a7fb-834538788856)
+
+## 4.9. Prediction Finshed
+![17_Prediction_finished](https://github.com/user-attachments/assets/3c0d6104-3793-4a91-959e-99f4032366b3)
+
+## 4.10. Match Info
+![Match Info](https://github.com/user-attachments/assets/016d89ef-9b1a-40dc-82c4-67f0ed6e22b9)
+
+## 4.11. Bet Amount
+![33_Bet_Amount](https://github.com/user-attachments/assets/1befbf5c-766f-4789-b2e0-013fdeeda97c)
+
+## 4.12. Bet Succesful
+![35_Bet_Succesful](https://github.com/user-attachments/assets/ddaf1a59-bc77-4ec3-854d-88effaa529b9)
+
+## 4.13. Market Card
+
+![41_Market_Card](https://github.com/user-attachments/assets/ca0b95d8-8bd2-4d46-9e66-9638b8c4c45c)
+
+
