@@ -138,4 +138,58 @@ Overall, this comprehensive strategy, clearly demonstrated through our Flutter w
 
 ![41_Market_Card](https://github.com/user-attachments/assets/ca0b95d8-8bd2-4d46-9e66-9638b8c4c45c)
 
+# 5. Navigational Patterns
+
+Below is a more detailed outline of how users flow through the app, highlighting each screen’s purpose and the transitions between them. This structure ensures a clear, user-friendly experience:
+
+1. **Splash Screen**  
+   - **Purpose**: The initial welcome screen that showcases the app’s branding and sets the tone for the user experience.  
+   - **Next Step**: Users can proceed to either **Sign In** or **Sign Up**.
+
+2. **Sign In**  
+   - **Purpose**: Returning users enter their credentials.  
+   - **Paths**:  
+     - **Successful Login** → Redirects to **Prediction Upcoming**.  
+     - **Forgot Password** → Takes users to the **Forgot Password** screen.
+
+3. **Forgot Password**  
+   - **Purpose**: Helps users recover or reset their credentials if they can’t log in.  
+   - **Next Step**:  
+     - **Reset Password** → After confirmation, user can return to **Sign In**.
+
+4. **Sign Up**  
+   - **Purpose**: New users create an account by providing basic details.  
+   - **Next Step**:  
+     - **Create an Account** → Once completed, user is taken to **Prediction Upcoming**.
+
+5. **Create an Account**  
+   - **Purpose**: Completes the registration process, ensuring the user’s profile is set up.  
+   - **Next Step**:  
+     - **Prediction Upcoming** → The user is now ready to explore predictions.
+
+6. **Prediction Upcoming**  
+   - **Purpose**: Central hub for viewing upcoming predictions or matches. This is likely the primary home screen for frequent users.  
+   - **Paths**:  
+     - **Bet Amount** → If the user chooses a specific match to bet on.  
+     - **Prediction Finished** → Shows concluded events or matches.  
+     - **Prediction Favorite** → Displays the user’s favorited predictions.  
+     - **Market Place** → Offers a broader range of betting opportunities or markets.  
+     - **Match Info** → Provides detailed information about a selected match or event.
+
+7. **Match Info**  
+   - **Purpose**: Presents in-depth details of a specific match, including teams, stats, and other relevant data.  
+   - **Next Step**:  
+     - **Bet Amount** → The user can place a wager on the match.
+
+8. **Bet Amount**  
+   - **Purpose**: Allows the user to select and confirm their wager.  
+   - **Next Step**:  
+     - **Bet Successful** → Confirms that the user’s bet has been placed successfully.
+
+9. **Bet Successful**  
+   - **Purpose**: Provides feedback on a successful bet, possibly including a summary of the wager or links to view more upcoming predictions.  
+   - **Next Step**:  
+     - **Return to Prediction Upcoming** or explore other app sections.
+
+---
 
