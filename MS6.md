@@ -1,6 +1,29 @@
+# Table Of Contents
+ - [1. Colour Palette and Its Rationale](#1-colour-palette-and-its-rationale)
+   - [1.1. Colour Palette](#11-colour-palette)
+   - [1.2. Rationale for the Selected Color Palette](#12-rationale-for-the-selected-color-palette)
+ - [2. Fonts](#2-fonts)
+ - [3. Icons and images](#3-icons-and-images)
+ - [4. UI prototype](#4-ui-prototype)
+   - [4.1. Start](#41-start)
+   - [4.2. Sign In](#42-sign-in)
+   - [4.3. Sign Up](#43-sign-up)
+   - [4.4. Forgot Password](#44-forgot-password)
+   - [4.5. Reset Password](#45-reset-password)
+   - [4.6. Create an Account](#46-create-an-account)
+   - [4.7. Prediction Upcoming](#47-prediction-upcoming)
+   - [4.8. Prediction Upcoming Favorite](#48-prediction-upcoming-favorite)
+   - [4.9. Prediction Finished](#49-prediction-finished)
+   - [4.10. Match Info](#410-match-info)
+   - [4.11. Bet Amount](#411-bet-amount)
+   - [4.12. Bet Succesful](#412-bet-succesful)
+   - [4.13. Market Place](#413-market-place)
+ - [5. Navigational Patterns](#5-navigational-patterns)
+
+
 # 1. Colour Palette and Its Rationale
 
-## 1.1 Colour Palette
+## 1.1. Colour Palette
 
 ![PaletaColores](https://github.com/user-attachments/assets/38749292-dda7-4c1e-884b-5479af6abc8a)
 
