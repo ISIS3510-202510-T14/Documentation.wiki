@@ -1,8 +1,8 @@
 
 # Table Of Contents
  - [1. Value of Smart and CAS Features](#1-colour-palette-and-its-rationale)
-   - [1.1. How do the CAS Features Help Generate Value?](12-how-do-the-cas-features-help-generate-value) 
-   - [1.2. How do the Smart Features Help Generate value?](12-how-do-the-smart-features-help-generate-value) 
+   - [1.1. How do the CAS Features Help Generate Value?](#12-how-do-the-cas-features-help-generate-value) 
+   - [1.2. How do the Smart Features Help Generate value?](#12-how-do-the-smart-features-help-generate-value) 
 
  - [2. UI prototype](#2-ui-prototype)
    - [2.1. Start](#21-start)
