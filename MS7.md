@@ -14,9 +14,9 @@
    - [2.9. Prediction Finished](#29-prediction-finished)
    - [2.10. Match Info](#210-match-info)
    - [2.11. Bet Amount](#211-bet-amount)
-   - [2.12. Bet Amount Confirm](#212-bet-amount)
-   - [2.13. Bet Succesful](#413-bet-succesful)
-   - [2.14. Market Place](#414-market-place)
+   - [2.12. Bet Amount Confirm](#212-bet-amount-confirm)
+   - [2.13. Bet Succesful](#213-bet-succesful)
+   - [2.14. Market Place](#214-market-place)
 
 
 
