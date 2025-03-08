@@ -12,6 +12,7 @@
 ### Sprint 2
 - [Sprint 2: Home](https://github.com/ISIS3510-202510-T14/Documentation/wiki/Sprint-2)
   - [MS6: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS6)
+  - [MS7: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS7)
 
 
 ## App Reports
