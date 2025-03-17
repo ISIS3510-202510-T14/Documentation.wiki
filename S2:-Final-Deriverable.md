@@ -96,12 +96,15 @@
 ---
 
 # 3. Architectural Design (AD)
-**Description:**  
-- Include a complete architectural design.  
-  - Outline architecture design choices, design patterns, and tactics.  
-  - Provide diagrams with accompanying rationale (explain each diagram).
 
-*(Section awaiting content...)*
+## 3.1 Viewpoints
+
+Below is the diagram representing the software viewpoints architecture we intend to define:
+
+![viewpoints](https://github.com/user-attachments/assets/eda9debd-7b1d-4b56-a453-899a88037b7d)
+
+*Note:* The Concurrency and Operation viewpoints are intentionally omitted in this documentation.
+
 
 ---
 
