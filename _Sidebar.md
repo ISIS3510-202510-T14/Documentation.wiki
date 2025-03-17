@@ -17,6 +17,7 @@
 
 ## App Reports
 - [App Report 1](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-report)
+- [App Report 2](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-Report-2)
 
 ## Utils
 - [Git-Branch-Management-Commands](https://github.com/ISIS3510-202510-T14/Documentation/wiki/Git-Branch-Management-Commands
