@@ -14,12 +14,12 @@
 ---
 
 ## 1. Business Questions (BQs)
-**Description:**  
-- List all the business questions to be implemented in this sprint, including the question type and rationale (as part of the Wiki).  
-- These questions must be from the Sprint 1 deliverable list (with any feedback comments noted).  
-- It is mandatory that these BQs are implemented in the analytics system.
 
-*(Section awaiting content...)*
+| **Business Question**                                                     | **If Yes, Then...**                                                                                                                    | **Question Type & Rationale**                                                                                                                                          |
+|---------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Does the user seem to be at a university sports venue during a game?**  | Show a real-time betting prompt on their screen for the ongoing match with quick bet and reporting options.                             | **Type 2**: Increases engagement by providing real-time betting opportunities tailored to the user's situation.                                                                                              |
+| **Does the user seem to be near a university sports event?**              | Make a pop-up notification appear on their phone letting them know about the event that is taking place nearby.                         | **Type 2**: Enhances the user's experience by providing timely and relevant information based on their location.                                                                                              |
+| **Has the user placed multiple bets on the same team recently?**          | Recommend related bets in a prompt on their screen.                                                                                     | **Type 2**: Offers personalized suggestions that enhance user experience and encourage continued engagement.                                                                                                 |
 
 ---
 
