@@ -191,6 +191,40 @@
    - **How:** After logging in, the user can access the profile screen (often via an icon or side menu). The profile displays the user’s name or handle and possibly a profile picture (optional for MVP). In terms of settings, the user can toggle permissions or preferences: for example, enabling/disabling location-based prompts or context notifications, managing notification frequency, etc. If the user wants to tailor the experience, they could select favorite sports or teams from a list – this data would be saved to their profile and used by the Smart Bet Recommendations engine (Feature 4) to suggest more relevant bets. The profile section would also include a **“Log Out”** button and basic account management like password change or a link to support (if any). On the backend side, these preferences are stored with the user’s account record. The design stays minimal: a single scrollable screen with clear sections (Account Info, Preferences, etc.), using standard Android form switches and menus.  
    - **Why:** While not directly tied to placing bets, a profile/settings section is important for **user comfort and control**. It lets users know they have an account identity in the app (increasing engagement and trust) and allows them to manage aspects of the experience – which is crucial in a context-aware app that uses location and notifications. For example, a user who doesn’t want location-based prompts can turn that off, improving their satisfaction rather than uninstalling the app. Likewise, choosing favorite teams/sports can enhance the effectiveness of other features (notifications and recommendations) by aligning with user interests. Including profile management in the MVP ensures the app isn’t a “black box” – users aren’t locked into default behaviors and can personalize certain elements, all while keeping the overall UI **streamlined and easy to navigate** (an essential aspect of a user-friendly MVP).
 
+Below is **Feature #12**, focusing on a **navigation design** (e.g., navbar, tab bar, or drawer) that unifies access to the previously mentioned features. As requested, it follows the same **What/How/Why** format and integrates seamlessly with the rest of the MVP functionality.
+
+---
+
+### 12. **Unified Navigation Design (Nav Bar / Drawer / Tabs)**
+
+- **What**:  
+  A structured navigation layout that allows users to quickly switch between the core sections of the app—e.g., Home (Sports Events), Live Games, Bet History, and Profile/Settings. This ensures a consistent and intuitive user flow across all the features listed so far.
+
+- **How**:
+  1. **Navigation Pattern**:  
+     - **Bottom Navigation Bar**: Common in Android apps for up to 3–5 primary sections. It typically includes icons (and optionally text labels) for quick access.  
+     - **Navigation Drawer**: If more space is required for secondary links or if a simpler main screen is desired, an expandable drawer can be used.  
+
+     For an MVP, a **Bottom Navigation Bar** with 3–4 main items is often more straightforward and modern:
+     - **“Home/Events”** (Default/Primary): Shows the Sports Event & Odds Browser (Feature 7).  
+     - **“Live”**: Direct link to any live game list or real-time betting (Feature 9).  
+     - **“History”**: Direct link to Bet History & Outcome Tracking (Feature 10).  
+     - **“Profile”** (or a similar icon): Takes users to the User Profile & Preferences (Feature 11).
+
+  2. **Navigation Implementation**:  
+     - Use **Android’s Jetpack Navigation Component** or a standard Fragment-based approach, with each feature represented by a fragment or activity.  
+     - Set up consistent **App Bars/Toolbars** for each screen, showing relevant titles (“Events,” “Live Games,” “History,” “Profile”), with a back button when necessary.  
+     - For cross-feature transitions (e.g., tapping an event on the “Home” screen navigates to a detail screen for Bet Selection & Bet Slip Confirmation, Feature 8), ensure that the user can easily return to the main screen via the nav bar or the top-left “Back” arrow.  
+
+  3. **Contextual Navigation**:  
+     - If a real-time prompt (Feature 2) or context-aware notification (Feature 3) takes the user to a specific bet page, the user should still be able to access the bottom nav to switch sections.  
+     - Highlight the active section of the navigation bar using a colored icon or text label to let the user know where they are in the app.
+
+- **Why**:  
+  - **User-Friendliness**: Having a unified nav structure is crucial for discoverability and consistency across all features. Users expect to find primary app sections in a persistent navigation bar or a clearly accessible drawer.  
+  - **Efficiency**: Quick switching between the main features—Events, Live, History, Profile—improves overall usability, especially for an app that depends on timely interaction and real-time updates.  
+  - **Scalability**: As more features are added in future iterations (e.g., payments, advanced stats), a well-designed navigation system allows easy expansion without confusing the user.
+
 ---
 
 # 5. Viva Voce – Part 1 (AP and BQ)
