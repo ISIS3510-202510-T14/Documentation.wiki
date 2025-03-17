@@ -1,5 +1,3 @@
-# Sprint 2 Deliverables
-
 ## Table of Contents
 1. [Business Questions (BQs)](#1-business-questions-bqs)
 2. [Analytics Pipeline (AP)](#2-analytics-pipeline-ap)
