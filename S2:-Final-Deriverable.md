@@ -1,8 +1,3 @@
----
-title: "Sprint 2 Deliverables"
-layout: default
----
-
 # Sprint 2 Deliverables
 
 Below is a structured outline of every deliverable item described in the document.  
