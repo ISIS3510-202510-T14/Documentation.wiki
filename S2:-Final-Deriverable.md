@@ -105,6 +105,23 @@ Below is the diagram representing the software viewpoints architecture we intend
 
 *Note:* The Concurrency and Operation viewpoints are intentionally omitted in this documentation.
 
+## 3.2 Context Diagram
+
+The context diagram shows the **Sports Betting MVP** system and its external interactions at a high level.
+
+![context_diagram](https://github.com/user-attachments/assets/70bc716a-ba0f-4fa7-9c18-6ac59b01c9ab)
+
+### Central Component
+- **Sports Betting MVP**: Core system, central node for all connections.
+
+### External Entities and Connections
+1. **End User**: Bets and gets prompts—bidirectional link.
+2. **Auth Provider**: Authenticates users—sends validation data.
+3. **Mobile OS Location Services**: Gives location data—sends GPS/geofence info.
+4. **University Sports Calendar**: Provides event schedules—sends game data.
+5. **Odds Feed**: Supplies betting odds—sends real-time odds.
+6. **Analytics Pipeline**: Processes data, sends insights—bidirectional link.
+
 
 ---
 
