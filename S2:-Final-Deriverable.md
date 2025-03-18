@@ -2022,48 +2022,7 @@ Below is **Feature #12**, focusing on a **navigation design** (e.g., navbar, tab
 
 ---
 
-# 5. Viva Voce – Part 1 (AP and BQ)
-**Description:**  
-- Be prepared to justify and explain the implemented analytics pipeline.  
-- Discuss the X business questions (where X equals the number of group members; each member must implement one BQ).
-
-*(Section awaiting content...)*
-
----
-
-# 6. Viva Voce – Part 2 (AD Implementation and Arguments)
-**Description:**  
-- Implement X architectural and design patterns in mobile applications (where X equals the number of group members; each member must implement at least one).  
-- Justify design choices by explaining styles and design patterns used.
-
-*(Section awaiting content...)*
-
----
-
-# 7. Viva Voce – Part 3 (GUI)
-**Description:**  
-- Implement X views per platform following the approved UI/UX designs (where X equals the number of subgroup members; each member implements at least one view).  
-- Be ready to justify and explain these views.
-
-*(Section awaiting content...)*
-
----
-
-# 8. Viva Voce – Part 4 (IF – Implemented Features)
-**Description:**  
-- Present and justify all implemented features with a minimum per platform of:  
-  a. One functionality that uses at least one phone sensor.  
-  b. One functionality that answers type 2 questions.  
-  c. One functionality that is context aware.  
-  d. One functionality considered a smart feature.  
-  e. One functionality that allows user authentication.  
-  f. One functionality that uses external services (at least one, different from authentication, connected to the backend).
-
-*(Section awaiting content...)*
-
----
-
-# 9. Ethics Component
+# 5. Ethics Component
 **Description:**  
 - Deliver the ethics portion as specified in the syllabus (worth up to 46 points).
 
@@ -2071,21 +2030,4 @@ Below is **Feature #12**, focusing on a **navigation design** (e.g., navbar, tab
 
 ---
 
-# 10. Collaboration & Team Competences
-**Description:**  
-- **Team Competences:**  
-  - Use technology tools correctly (e.g., repository, Wiki) ensuring all team members contribute (commit history, etc.).  
-  - Report tasks and progress using repository mechanisms (issues, milestones).
-  
-*(Section awaiting content...)*
 
----
-
-# 11. Individual Process Competences
-**Description:**  
-- **Written Artifacts:**  
-  - Deliver clearly organized and consistently formatted documents.  
-- **Repository Tools Usage:**  
-  - Demonstrate effective use of milestones, issues, squash and merge, Kanban boards, and detailed commits.
-
-*(Section awaiting content...)*
