@@ -126,9 +126,7 @@ The context diagram shows the **Sports Betting MVP** system and its external int
 
 ---
 
-## 3.5 API Contract
-
----
+## 3.5 API Contract and Component Rationale
 
 ### 1. Real-Time Database (Firebase)
 
