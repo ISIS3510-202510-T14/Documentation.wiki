@@ -1,9 +1,24 @@
 # Table of Contents
+
 1. [Business Questions (BQs)](#1-business-questions-bqs)
+
 2. [Analytics Pipeline (AP)](#2-analytics-pipeline-ap)
+   - [1. Detecting the User’s Presence at a University Sports Venue During a Game](#1-detecting-the-users-presence-at-a-university-sports-venue-during-a-game)
+   - [2. Detecting Proximity to a University Sports Event](#2-detecting-proximity-to-a-university-sports-event)
+   - [3. Identifying Users Who Have Placed Multiple Bets on the Same Team](#3-identifying-users-who-have-placed-multiple-bets-on-the-same-team)
+
 3. [Architectural Design (AD)](#3-architectural-design-ad)
+   - [3.1 Viewpoints](#31-viewpoints)
+   - [3.2 Context Diagram](#32-context-diagram)
+   - [3.3 Functional Diagram](#33-functional-diagram)
+   - [3.4 Data Model](#34-data-model)
+   - [3.5 API Contract and Component Rationale](#35-api-contract-and-component-rationale)
+   - [3.6 Input/Output Format for API Contract](#36-inputoutput-format-for-api-contract)
+
 4. [List of Implemented Features (IF)](#4-list-of-implemented-features-if)
+
 5. [Ethics Component](#9-ethics-component)
+
 
 ---
 
@@ -90,6 +105,7 @@
 ---
 
 # 3. Architectural Design (AD)
+---
 
 ## 3.1 Viewpoints
 
@@ -291,9 +307,6 @@ root: {
   - Our main user identifier is the Firebase Auth `uid`, so we store that in the ACID `user.user_id` column to unify them.
   - For events, we store the ACID DB’s `rt_event_id` in the RTDB’s `<eventId>`.  
 - **Security Rules**: In Firebase, we ensure read/write configuration rules so only authorized modules/users can modify data where appropriate.  
-
----
-
 
 ---
 
