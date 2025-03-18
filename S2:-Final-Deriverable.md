@@ -129,7 +129,7 @@ The context diagram shows the **Sports Betting MVP** system and its external int
 ## 3.3 Functional Diagram
 
 Each component and its rationale will be explained in section 3.5.
-![functional](https://github.com/user-attachments/assets/bca232fb-0a41-417f-9ad8-a51bee7642f2)
+![functional](https://github.com/user-attachments/assets/87a87e45-d2c7-41e3-9a6d-8fe7afcb3fbf)
 
 
 ---
