@@ -105,6 +105,8 @@ Below is the diagram representing the software viewpoints architecture we intend
 
 *Note:* The Concurrency and Operation viewpoints are intentionally omitted in this documentation.
 
+---
+
 ## 3.2 Context Diagram
 
 The context diagram shows the **Sports Betting MVP** system and its external interactions at a high level.
@@ -122,6 +124,403 @@ The context diagram shows the **Sports Betting MVP** system and its external int
 5. **Odds Feed**: Supplies betting odds—sends real-time odds.
 6. **Analytics Pipeline**: Processes data, sends insights—bidirectional link.
 
+---
+
+## 3.5 API Contract
+
+---
+
+### 1. Real-Time Database (Firebase)
+
+**Purpose**  
+- Store and synchronize real-time data (sports events, recommended bets, location-based logs) to client apps.  
+- Provide a high-level interface for other modules to read/write real-time data.
+
+**Typical Usage**  
+- The **Bet Management Module** manages references to upcoming events and recommended bets here (CRUD).  
+- The **Location/Time-Based Event Processor** stores location/incidents logs.  
+- The **Analytics & Recommendation Engine** writes recommended bets & metrics.  
+- The mobile app (user) synchronizes to these references in real time.
+
+Since Firebase Real-Time Database does not follow a strict REST pattern (using WebSocket-like syncing or REST endpoints under the hood), we define an abstract contract:
+
+#### API Contract
+```plaintext
+1) readData(path: string) => Promise<any>
+   - Reads data from a specified path in the real-time DB.
+   - Input: path (e.g. "events/<eventId>", "recommendedBets/<userId>", etc.)
+   - Output: data object (exact fields omitted here).
+
+2) writeData(path: string, data: any) => Promise<void>
+   - Writes/overwrites data at a specified path.
+   - Input: path, data payload.
+   - No direct output (success/failure).
+
+3) updateData(path: string, partialData: any) => Promise<void>
+   - Performs partial update/merge at a path.
+   - Input: path, partialData.
+   - No direct output (success/failure).
+
+4) deleteData(path: string) => Promise<void>
+   - Deletes data at a specified path.
+   - Input: path.
+   - No direct output (success/failure).
+```
+
+> **Note:** In actual Firebase usage, these calls might be handled by client SDK methods or admin SDK calls from the server side. The above is an abstract interface.
+
+---
+
+### 2. ACID Database (SQL)
+
+**Purpose**  
+- Provide transactional integrity for critical data like bets, user balances, and relationships to real-time entities.  
+- The **Bet Management Module** and **User Management Module** perform synchronous CRUD and transactional operations here.  
+- The **Analytics & Recommendation Engine** periodically reads from this DB for data ingestion.
+
+#### API Contract
+```plaintext
+1) createRecord(entityName: string, payload: any) => Promise<RecordID>
+   - Inserts a new record of a specified entity (e.g. "bet", "user", "event") in the ACID DB.
+   - Input: entityName, payload.
+   - Output: newly created record ID.
+
+2) readRecord(entityName: string, recordId: string) => Promise<any>
+   - Retrieves a single record by ID.
+   - Input: entityName, recordId.
+   - Output: record data.
+
+3) updateRecord(entityName: string, recordId: string, payload: any) => Promise<void>
+   - Updates an existing record by ID (often within a transaction).
+   - Input: entityName, recordId, payload.
+   - No direct output (success/failure).
+
+4) deleteRecord(entityName: string, recordId: string) => Promise<void>
+   - Deletes a record by ID.
+   - Input: entityName, recordId.
+   - No direct output (success/failure).
+
+5) runTransactionalOperation(operations: DBOperation[]) => Promise<void>
+   - Executes a sequence of inserts/updates/deletes atomically.
+   - Input: array of operations (insert, update, delete).
+   - No direct output (success/failure).
+
+6) queryRecords(entityName: string, queryParams: QueryParams) => Promise<any[]>
+   - Retrieves multiple records based on filters, joins, etc.
+   - Input: entityName, query parameters.
+   - Output: list of matching records.
+```
+
+---
+
+### 3. Sports Data Integration Module  
+*(**Background Worker** – polls external providers & registers webhooks)*
+
+**Purpose**  
+- Acts as an adapter to external sports data providers.  
+- Updates the Real-Time DB and/or ACID DB with upcoming event info, live data (odds, scores), and final results.  
+- Runs on a **scheduled task** (e.g. every minute) to poll for non-live events.  
+- Registers **webhooks** with providers for a real-time feed on active/live events.
+
+#### API Contract
+
+> **Inbound from internal system** (if needed, e.g., for starting/stopping tasks):
+```plaintext
+1) startPolling(providerId: string) => void
+   - Initiates periodic polling for a given provider.
+
+2) stopPolling(providerId: string) => void
+   - Stops periodic polling for a given provider.
+
+3) registerEventWebhook(eventId: string, callbackUrl: string) => void
+   - Registers a webhook on the external provider for a specific live event.
+
+4) onWebhookReceived(payload: any) => void
+   - Endpoint invoked by sports providers to deliver live updates.
+   - Typically an HTTP endpoint to receive provider webhook callbacks.
+   - Internally, updates the Real-Time and/or ACID DB (e.g., update scores, odds).
+```
+
+> **Outbound to Real-Time / ACID DB**  
+- No direct “API” calls here; rather, this module uses the interfaces of the Real-Time DB and ACID DB to perform writes/updates.
+
+---
+
+### 4. Sports Data Provider (External)
+
+**Purpose**  
+- External service(s) providing live sports data.  
+- Since this is not under our control, we define the minimal expected interactions.
+
+#### API Contract (High-Level)
+
+> **Inbound** (from us to the provider):
+```plaintext
+1) pollEvents(providerId: string) => any
+   - Calls the provider’s REST endpoint to get upcoming events or odds.
+   - Called every minute by the Sports Data Integration Module.
+
+2) registerWebhook(eventId: string, callbackUrl: string) => void
+   - Requests the provider to send live updates for eventId to our callbackUrl.
+```
+
+> **Outbound** (from provider to us via webhooks):
+```plaintext
+1) POST /webhook/<providerName>
+   - The provider calls our URL with real-time updates (scores, odds).
+   - The exact path is determined by our server configuration.
+```
+
+---
+
+### 5. Location/Time-Based Event Processor  
+*(**Real-time Processing Service** subscribed to spatiotemporal events)*
+
+**Purpose**  
+- Receives user location and timing data (via the Unified API) to check proximity or attendance at events.  
+- Reads event data from the Real-Time DB (e.g., event location, start time) to determine if the user is “near” or “attending.”  
+- Logs these occurrences in the Real-Time DB.  
+- Sends notifications to the **Push Service** when conditions are met.
+
+#### API Contract
+
+> **Inbound** (invoked by the Unified API Layer or via a pub/sub topic):
+```plaintext
+1) processLocationUpdate(userId: string, locationData: any, timestamp: Date) => void
+   - Processes incoming location/time data from the user.
+   - Reads event info from the Real-Time DB to check if the user is near/attending.
+   - Publishes any relevant “proximity” or “attendance” messages internally.
+```
+
+> **Outbound** (to Real-Time DB and Push Service):
+```plaintext
+2) recordProximityIncident(userId: string, eventId: string) => void
+   - Writes a proximity log to the Real-Time DB (e.g., "incidents/proximity/...").
+
+3) recordAttendanceIncident(userId: string, eventId: string) => void
+   - Writes an attendance log to the Real-Time DB (e.g., "incidents/attendance/...").
+
+4) sendNotification(userId: string, notificationData: any) => void
+   - Invokes the external Push Service to alert the user of proximity or attendance triggers.
+   - Includes minimal data: user identifier and message content.
+```
+
+> **Asynchronous Nature:**  
+- This processor may run as a **real-time service** subscribed to an internal queue/topic (e.g., published by the Unified API whenever a user sends location updates).
+
+---
+
+### 6. Push Service (External)
+
+**Purpose**  
+- External push mechanism (e.g., via Firebase) for sending notifications to user devices.  
+- Not controlled by our backend, so we define a minimal “interface” for how we call it.
+
+#### API Contract (High-Level)
+```plaintext
+1) sendPushMessage(userToken: string, messagePayload: any) => void
+   - Called by internal modules (e.g., Location/Time-Based Event Processor) with the user's device token and message content.
+   - The push service handles actual delivery to the user’s mobile device.
+```
+
+---
+
+### 7. Analytics & Recommendation Engine  
+*(**Batch/Stream Processing Service**, runs nightly or on a schedule)*
+
+**Purpose**  
+- Periodically ingests data from the ACID DB (bets, users) and Real-Time DB (location incidents, events) to compute:
+  - Recommended bets per user.
+  - Metrics such as conversion rate and total attendance.
+- Stores the results back to the Real-Time Database.
+
+#### API Contract
+
+> **Inbound** (internal scheduling or manual trigger):
+```plaintext
+1) runDailyAnalytics() => void
+   - Main entry point invoked by a scheduler (cron-like job).
+   - Reads data from the ACID & Real-Time DB, runs calculations, then persists results.
+```
+
+> **Outbound** (to Real-Time DB):
+```plaintext
+2) storeRecommendations(userId: string, recommendations: any) => void
+   - Writes recommended bets data for a user to the Real-Time DB (e.g., "recommendedBets/<userId>").
+
+3) storeMetrics(metrics: any) => void
+   - Writes aggregated metrics (e.g., attendance counts, conversion rates) back to the Real-Time DB 
+     (e.g., "analytics/metrics").
+```
+
+---
+
+### 8. Bet Management Module (Core Business Logic Service)
+
+**Purpose**  
+- Manages all **bet**-related operations: listing events, placing bets, retrieving bet history, etc.  
+- Synchronously called by the **Unified API Layer** for each user request.  
+- Interacts with both:  
+  - **ACID DB** for transactional bet creation, updates, and user balances.  
+  - **Real-Time DB** for reading events or recommended bets references.
+
+#### API Contract
+
+> **Inbound** (from the Unified API Layer):
+```plaintext
+1) listEvents(filterParams: any) => Promise<any[]>
+   - Returns a list of upcoming events (optionally filtered by date, team, location, etc.).
+   - Internally reads Real-Time DB references (or a mix with the ACID DB if events are stored there).
+
+2) listRecommendedBets(userId: string, filterParams: any) => Promise<any[]>
+   - Retrieves recommended bets for a user from the Real-Time DB (e.g., "recommendedBets/<userId>").
+   - Optionally applies filtering or sorting.
+
+3) placeBet(userId: string, betInfo: any) => Promise<BetConfirmation>
+   - Creates a new bet transaction (ACID DB).
+   - Deducts the user balance, inserts the bet record, and returns a confirmation (bet ID, status).
+
+4) getBetHistory(userId: string) => Promise<any[]>
+   - Queries the ACID DB for past bets (SELECT).
+   - Returns minimal data (bet IDs, outcomes).
+
+5) getBetDetails(betId: string) => Promise<any>
+   - Returns detailed information for a specific bet (e.g., stake, odds, result) from the ACID DB.
+
+6) createOrUpdateEvent(eventInfo: any) => Promise<string>
+   - (Optional) Used for administrative or scheduled tasks to create/update event records in both the ACID DB and Real-Time DB.
+   - Returns the event ID.
+```
+
+---
+
+### 9. User Management Module (Support Service)
+
+**Purpose**  
+- Handles standard user CRUD operations (profiles, preferences) separate from authentication.  
+- Synchronously called by the **Unified API Layer** for user-related requests (e.g., updating profiles).  
+- Stores user information in the ACID DB (and optionally in the Real-Time DB if needed).
+
+#### API Contract
+
+> **Inbound** (from the Unified API Layer):
+```plaintext
+1) createUser(userData: any) => Promise<UserID>
+   - Creates a user record in the ACID DB (and, if relevant, in the Real-Time DB).
+
+2) getUser(userId: string) => Promise<any>
+   - Retrieves user information from the ACID DB.
+
+3) updateUser(userId: string, userData: any) => Promise<void>
+   - Updates user information in the ACID DB.
+
+4) deleteUser(userId: string) => Promise<void>
+   - Removes the user record from the ACID DB (and any references in the Real-Time DB).
+```
+
+---
+
+### 10. User Authentication Service (External)
+
+**Purpose**  
+- Provided by Firebase, this service handles registration, login, and token issuance.  
+- We do not implement it ourselves; we only define how to integrate with it.
+
+#### API Contract (High-Level)
+```plaintext
+1) POST /auth/register 
+   - Firebase endpoint to create new user credentials.
+   - Returns an auth token or user ID upon success.
+
+2) POST /auth/login 
+   - Firebase endpoint to validate credentials and return a session token.
+
+3) verifyToken(token: string) => Promise<AuthUser>
+   - Firebase method to verify the authenticity of a JWT or similar credential.
+   - Typically used internally by the Unified API Layer to authorize requests.
+```
+
+---
+
+### 11. Unified API Layer (API Gateway)
+
+**Purpose**  
+- Serves as the *entry point* for all **user-facing HTTP/HTTPS** calls.  
+- Forwards requests to the **Bet Management Module** or **User Management Module**.  
+- Relays location updates to the **Location/Time-Based Event Processor** when needed.  
+- Delegates authentication to Firebase (via token verification) as requests arrive.
+
+#### API Contract
+
+> **Inbound** (from Mobile App / User):
+```plaintext
+1) POST /users
+   - Creates a user (invokes User Management Module's createUser).
+
+2) GET /users/{userId}
+   - Retrieves user info (invokes User Management Module's getUser).
+
+3) PUT /users/{userId}
+   - Updates user info (invokes User Management Module's updateUser).
+
+4) DELETE /users/{userId}
+   - Deletes a user (invokes User Management Module's deleteUser).
+
+5) GET /events
+   - Returns upcoming events (invokes Bet Management Module's listEvents).
+
+6) GET /events/recommended
+   - Returns recommended bets for the authenticated user (invokes Bet Management Module's listRecommendedBets).
+
+7) POST /bets
+   - Places a bet (invokes Bet Management Module's placeBet).
+
+8) GET /bets
+   - Retrieves bet history (invokes Bet Management Module's getBetHistory).
+
+9) GET /bets/{betId}
+   - Retrieves details for a specific bet (invokes Bet Management Module's getBetDetails).
+
+10) POST /location
+   - Receives user location/time data (for geofencing).
+   - Forwards data to the Location/Time-Based Event Processor (e.g., processLocationUpdate).
+```
+
+> **Outbound:**  
+- This layer simply orchestrates requests to internal modules and returns HTTP responses to the client.
+
+---
+
+### 12. User (Mobile App)
+
+**Purpose**  
+- Interacts with the **Unified API Layer** over HTTPS and synchronizes with the **Real-Time Database** (via Firebase).  
+- Receives push notifications from the **Push Service**.
+
+#### Key Interactions (Not a Strict API)
+1. **Login/Register** – Uses Firebase Auth endpoints (`/auth/login`, `/auth/register`).
+2. **View/Filter Events** – Calls `GET /events` on the Unified API; also syncs with the Real-Time DB for live updates.
+3. **View Recommended Bets** – Calls `GET /events/recommended`; automatically updated if Real-Time DB contains a recommended bets node for the user.
+4. **Place a Bet** – Calls `POST /bets`.
+5. **View Bet History** – Calls `GET /bets` and `GET /bets/{betId}`.
+6. **Send Location Updates** – Calls `POST /location` frequently or streams location data (implementation-specific).
+
+---
+
+## Asynchronous or Background Processes
+
+The following components operate outside the direct request/response cycle:
+
+1. **Sports Data Integration Module**  
+   - Runs on a scheduled interval to poll external sports data providers.  
+   - Receives asynchronous **webhooks** from providers for live events.
+
+2. **Location/Time-Based Event Processor**  
+   - Subscribed to user location events (via an internal queue or direct calls from the Unified API).  
+   - Processes real-time checks and logs results to the Real-Time DB while triggering push notifications.
+
+3. **Analytics & Recommendation Engine**  
+   - Executes daily or periodic batch jobs to ingest data, compute recommendations, and store metrics.
 
 ---
 
