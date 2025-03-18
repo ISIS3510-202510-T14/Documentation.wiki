@@ -3,13 +3,7 @@
 2. [Analytics Pipeline (AP)](#2-analytics-pipeline-ap)
 3. [Architectural Design (AD)](#3-architectural-design-ad)
 4. [List of Implemented Features (IF)](#4-list-of-implemented-features-if)
-5. [Viva Voce – Part 1 (AP and BQ)](#5-viva-voce--part-1-ap-and-bq)
-6. [Viva Voce – Part 2 (AD-implementation-and-arguments)](#6-viva-voce--part-2-ad-implementation-and-arguments)
-7. [Viva Voce – Part 3 (GUI)](#7-viva-voce--part-3-gui)
-8. [Viva Voce – Part 4 (IF – Implemented Features)](#8-viva-voce--part-4-if--implemented-features)
-9. [Ethics Component](#9-ethics-component)
-10. [Collaboration & Team Competences](#10-collaboration--team-competences)
-11. [Individual Process Competences](#11-individual-process-competences)
+5. [Ethics Component](#9-ethics-component)
 
 ---
 
