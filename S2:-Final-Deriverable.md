@@ -3,9 +3,9 @@
 1. [Business Questions (BQs)](#1-business-questions-bqs)
 
 2. [Analytics Pipeline (AP)](#2-analytics-pipeline-ap)
-   - [1. Measuring Real-Time User Attendance at University Sports Events](#1-attendace)
-   - [2. Evaluating Proximity-to-Attendance Conversion at University Sports Events](#2-measuring-real-time-user-attendance-at-university-sports-events)
-   - [3. Identifying Users Who Have Placed Multiple Bets on the Same Team](#3-evaluating-proximity-to-attendance-conversion-at-university-sports-events)
+   - [1. Measuring Real-Time User Attendance at University Sports Events](#1-measuring-real-time-user-attendance-at-university-sports-events)
+   - [2. Evaluating Proximity-to-Attendance Conversion at University Sports Events](#2-evaluating-proximity-to-attendance-conversion-at-university-sports-events)
+   - [3. Identifying Users Who Have Placed Multiple Bets on the Same Team](#3-identifying-users-who-have-placed-multiple-bets-on-the-same-team)
    - [4. AP Design](#4-ap-design)
 
 3. [Architectural Design (AD)](#3-architectural-design-ad)
