@@ -6,6 +6,7 @@
    - [1. Detecting the User’s Presence at a University Sports Venue During a Game](#1-detecting-the-users-presence-at-a-university-sports-venue-during-a-game)
    - [2. Detecting Proximity to a University Sports Event](#2-detecting-proximity-to-a-university-sports-event)
    - [3. Identifying Users Who Have Placed Multiple Bets on the Same Team](#3-identifying-users-who-have-placed-multiple-bets-on-the-same-team)
+ - [4. AP Design](#4-identifying-users-who-have-placed-multiple-bets-on-the-same-team)
 
 3. [Architectural Design (AD)](#3-architectural-design-ad)
    - [3.1 Viewpoints](#32-viewpoints)
