@@ -103,7 +103,7 @@ Below is the diagram representing the software viewpoints architecture we intend
 
 ![viewpoints](https://github.com/user-attachments/assets/eda9debd-7b1d-4b56-a453-899a88037b7d)
 
-*Note:* The Concurrency and Operation viewpoints are intentionally omitted in this documentation.
+*Note:* The Concurrency, Operation, Deployment and Development viewpoints are intentionally omitted in this documentation.
 
 ---
 
@@ -123,6 +123,10 @@ The context diagram shows the **Sports Betting MVP** system and its external int
 4. **University Sports Calendar**: Provides event schedules—sends game data.
 5. **Odds Feed**: Supplies betting odds—sends real-time odds.
 6. **Analytics Pipeline**: Processes data, sends insights—bidirectional link.
+
+---
+
+## 3.3 Functional Diagram
 
 ---
 
