@@ -9,12 +9,12 @@
    - [4. AP Design](#4-ap-design)
 
 3. [Architectural Design (AD)](#3-architectural-design-ad)
-   - [3.1 Viewpoints](#32-viewpoints)
-   - [3.2 Context Diagram](#33-context-diagram)
-   - [3.3 Functional Diagram](#34-functional-diagram)
-   - [3.4 Data Model](#35-data-model)
-   - [3.5 API Contract and Component Rationale](#36-api-contract-and-component-rationale)
-   - [3.6 Input/Output Format for API Contract](#37-inputoutput-format-for-api-contract)
+   - [3.1 Viewpoints](#31-viewpoints)
+   - [3.2 Context Diagram](#32-context-diagram)
+   - [3.3 Functional Diagram](#33-functional-diagram)
+   - [3.4 Data Model](#34-data-model)
+   - [3.5 API Contract and Component Rationale](#35-api-contract-and-component-rationale)
+   - [3.6 Input/Output Format for API Contract](#36-inputoutput-format-for-api-contract)
 
 4. [List of Implemented Features (IF)](#4-list-of-implemented-features-if)
 
