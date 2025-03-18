@@ -3,8 +3,8 @@
 1. [Business Questions (BQs)](#1-business-questions-bqs)
 
 2. [Analytics Pipeline (AP)](#2-analytics-pipeline-ap)
-   - [1. Detecting the User’s Presence at a University Sports Venue During a Game](#1-detecting-the-users-presence-at-a-university-sports-venue-during-a-game)
-   - [2. Detecting Proximity to a University Sports Event](#2-detecting-proximity-to-a-university-sports-event)
+   - [1. Measuring Real-Time User Attendance at University Sports Events](#1-attendace)
+   - [2. Evaluating Proximity-to-Attendance Conversion at University Sports Events](#2-proximity)
    - [3. Identifying Users Who Have Placed Multiple Bets on the Same Team](#3-identifying-users-who-have-placed-multiple-bets-on-the-same-team)
    - [4. AP Design](#4-ap-design)
 
@@ -37,47 +37,48 @@
 
 ---
 
-## 1. Detecting the User’s Presence at a University Sports Venue During a Game
+## 1. Measuring Real-Time User Attendance at University Sports Events
 
 **Reframed BQ:**  
-> *“How can we ingest and analyze real-time location data to determine if a user is physically within a university sports venue during an active event, and then store these findings so we can trigger real-time betting prompts?”*
+> *“What is the most effective way to leverage real-time user location data to accurately quantify live attendance at university sports events, enabling targeted engagement strategies such as real-time betting promotions?”*
 
 ### **Analytics Pipeline Focus**  
 - **Ingestion**:  
-  - Collect real-time device GPS signals or beacon data from the user’s mobile app.  
+  - Continuously collect real-time GPS coordinates or beacon data from mobile devices of active users.
 - **Processing**:  
-  - Compare user coordinates against a geofenced map of sports venues where events are in progress.  
-  - Check event schedules (ingested from a sports calendar API) to confirm a live game.  
-  - Inference engine decides if the user’s coordinates intersect with an “active game zone.”  
+  - Compare incoming user location data against geofenced sports venue maps.
+  - Verify event status through integration with external sports event calendars.
+  - Identify and confirm user presence within active event zones (`isAtGame = true`).
 - **Storage**:  
-  - Store the derived event-participation status (e.g., `isAtGame = true`) in a session or user-specific record for quick retrieval.  
+  - Store attendance confirmation data per event (e.g., total attendee count, individual attendance statuses) in a real-time database for immediate retrieval and analysis.
 - **Insights for the Analytics Persona**:  
-  - Allows product managers or marketing analysts to see how many users are currently attending games and measure real-time engagement.
+  - Empowers product managers and marketing analysts with immediate visibility into real-time attendance, enabling optimized, location-specific promotional activities.
 
 **End-user Trigger**:  
-- If the pipeline flags `isAtGame = true`, display a real-time betting prompt in the user’s mobile app.
+- Real-time betting prompts or contextual notifications triggered directly to users identified as present at live events.
 
 ---
 
-## 2. Detecting Proximity to a University Sports Event
+## 2. Evaluating Proximity-to-Attendance Conversion at University Sports Events
 
 **Reframed BQ:**  
-> *“How can we continuously gather and process user location data to detect when someone is near an upcoming university sports event, store that proximity insight, and trigger a relevant notification?”*
+> *“How can the business continuously track and analyze user proximity to university sports venues, measure conversion rates from proximity to actual event attendance, and use these insights to enhance the effectiveness of location-based promotional notifications?”*
 
 ### **Analytics Pipeline Focus**  
 - **Ingestion**:  
-  - Stream user’s GPS location data at set intervals.  
-  - Pull data from an events database (e.g., local sports calendar) to know event times and coordinates.  
+  - Continuously ingest streaming GPS location data from mobile app users.
+  - Retrieve upcoming event details (location, date, and time) from an integrated sports events database.
 - **Processing**:  
-  - Use geospatial algorithms to determine “proximity threshold” (e.g., 500 meters from the stadium).  
-  - Filter or aggregate user location events to flag those crossing the threshold.  
+  - Apply geospatial algorithms to detect users crossing predefined proximity thresholds (e.g., within 500 meters) around sports venues.
+  - Monitor subsequent user movements to validate attendance within event geofences during scheduled event times.
+  - Calculate the conversion rate of users transitioning from "near-event" status to confirmed attendees.
 - **Storage**:  
-  - Write proximity detections to a short-term events table or cache, keyed by user ID and event ID.  
+  - Persist proximity detection and attendance confirmation events, along with calculated conversion metrics, in structured analytics storage.
 - **Insights for the Analytics Persona**:  
-  - Historical logs of how many users crossed proximity boundaries for events—helpful for analyzing marketing campaign effectiveness or event attendance patterns.
+  - Allows business stakeholders to measure and optimize the effectiveness of proximity-based marketing initiatives, enhancing targeted engagement and maximizing attendance conversions.
 
 **End-user Trigger**:  
-- If a user is flagged as “near event,” automatically push a notification about the ongoing or upcoming match.
+- Immediate, relevant notifications prompting users who enter proximity zones to attend events or engage with event-specific promotions, including betting opportunities.
 
 ---
 
