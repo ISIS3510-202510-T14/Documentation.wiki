@@ -2,6 +2,7 @@
 1. [Business Questions (BQs)](#1-business-questions-bqs)
 2. [Analytics Pipeline (AP)](#2-analytics-pipeline-ap)
 3. [Architectural Design (AD)](#3-architectural-design-ad)
+3.1 [Architectural Design (AD)](#3-architectural-design-ad)
 4. [List of Implemented Features (IF)](#4-list-of-implemented-features-if)
 5. [Viva Voce – Part 1 (AP and BQ)](#5-viva-voce--part-1-ap-and-bq)
 6. [Viva Voce – Part 2 (AD-implementation-and-arguments)](#6-viva-voce--part-2-ad-implementation-and-arguments)
@@ -696,6 +697,1207 @@ The following components operate outside the direct request/response cycle:
 
 3. **Analytics & Recommendation Engine**  
    - Executes daily or periodic batch jobs to ingest data, compute recommendations, and store metrics.
+
+---
+
+## 3.6 Input/Output Format for API Contract
+
+> **Key Conventions Used Throughout**  
+> - **JSON-based** request/response bodies (or message payloads).  
+> - **ISO 8601** timestamps (UTC) for date/time fields (e.g., `"2025-01-15T19:20:30Z"`).  
+> - **Strings** for UUIDs or Firebase IDs (e.g., `"user_id": "abc123"`).  
+> - **Numbers** for currency/balance/odds/stakes, with decimal precision as appropriate.  
+> - **Optional fields** are noted as such.  
+> - **Examples** are illustrative. Field names must remain consistent with your final code and DB schema.
+
+---
+
+## 1. Real-Time Database (Firebase) API
+
+This interface (often just the Firebase Admin SDK or client SDK) abstracts reading/writing data at paths in the NoSQL store. While Firebase doesn’t strictly use REST calls for all operations, below is a **logical** contract.
+
+### 1.1 `readData(path: string) => Promise<any>`
+
+**Purpose**  
+Retrieve JSON data from a specified Firebase RTDB path.
+
+**Input**  
+```json
+{
+  "path": "string" // e.g. "events/event123", "recommendedBets/userABC", etc.
+}
+```
+
+- `path`: The hierarchical location in RTDB from which data should be read.
+
+**Output**  
+```json
+{
+  "data": { ... } // The JSON object stored at the specified path, or null if not found.
+}
+```
+
+**Example**  
+- **Input**: `path = "events/event123"`  
+- **Output**:  
+  ```json
+  {
+    "data": {
+      "acidEventId": "ee4b9f1f",
+      "name": "Team A vs Team B",
+      "sport": "soccer",
+      "location": { "lat": 40.7128, "lng": -74.0060 },
+      "startTime": "2025-01-15T19:00:00Z",
+      "status": "upcoming",
+      "providerId": "extProvider001"
+    }
+  }
+  ```
+
+---
+
+### 1.2 `writeData(path: string, data: any) => Promise<void>`
+
+**Purpose**  
+**Create/overwrite** data at a path in Firebase RTDB.
+
+**Input**  
+```json
+{
+  "path": "string",
+  "data": { ... } // Arbitrary JSON structure to store
+}
+```
+
+**Output**  
+No direct output—just a success/failure (exception) response.
+
+**Example**  
+- **Input**:  
+  ```json
+  {
+    "path": "recommendedBets/userABC/reco001",
+    "data": {
+      "eventId": "event123",
+      "betType": "WIN",
+      "description": "Recommended bet for next match",
+      "createdAt": "2025-01-16T02:00:00Z"
+    }
+  }
+  ```
+
+---
+
+### 1.3 `updateData(path: string, partialData: any) => Promise<void>`
+
+**Purpose**  
+**Merge** or partially update fields at a path.
+
+**Input**  
+```json
+{
+  "path": "string",
+  "partialData": { ... } // Only changed fields
+}
+```
+
+**Output**  
+No direct output—just success/failure.
+
+**Example**  
+- **Input**:  
+  ```json
+  {
+    "path": "events/event123",
+    "partialData": {
+      "status": "live"
+    }
+  }
+  ```
+  This merges `"status": "live"` into the existing event node.
+
+---
+
+### 1.4 `deleteData(path: string) => Promise<void>`
+
+**Purpose**  
+Delete data at the specified path.
+
+**Input**  
+```json
+{
+  "path": "string"
+}
+```
+
+**Output**  
+No direct output—just success/failure.
+
+---
+
+## 2. ACID Database (SQL) API
+
+Generic interface for **CRUD** + queries + transactions. In practice, you’ll have more specific APIs for user, event, bet, etc. But here’s the **generic** version.
+
+### 2.1 `createRecord(entityName: string, payload: any) => Promise<RecordID>`
+
+**Purpose**  
+Insert a new row in the specified table (user, event, bet, etc.).
+
+**Input**  
+```json
+{
+  "entityName": "string", // e.g. "user", "event", "bet"
+  "payload": {
+    // The fields relevant to that entity
+    // Example for "user":
+    "user_id": "string",
+    "email": "string",
+    "phone": "string (optional)",
+    "name": "string (optional)",
+    "balance": number,
+    "created_at": "string (ISO timestamp)",
+    "updated_at": "string (ISO timestamp)"
+    // ...
+  }
+}
+```
+
+> The `payload` shape depends on the entity:
+> - **user**: must include at least `user_id`, possibly `email`, `balance` (if used).
+> - **event**: must include at least `event_id`, `name`, `start_time`.
+> - **bet**: must include at least `bet_id`, `user_id`, `event_id`, `stake`, `odds`, `status`.
+
+**Output**  
+```json
+{
+  "recordId": "string" // The newly inserted primary key
+}
+```
+- Typically, this might return the same ID you passed, or an auto-generated one.
+
+---
+
+### 2.2 `readRecord(entityName: string, recordId: string) => Promise<any>`
+
+**Purpose**  
+Retrieve a **single** row by its primary key.
+
+**Input**  
+```json
+{
+  "entityName": "string", // e.g. "user"
+  "recordId": "string"    // e.g. "abc123"
+}
+```
+
+**Output**  
+```json
+{
+  "record": {
+    // The full row data
+  }
+}
+```
+- The schema of `record` depends on `entityName`.
+
+**Example**  
+- **Input**:  
+  ```json
+  {
+    "entityName": "bet",
+    "recordId": "bet555"
+  }
+  ```
+- **Output**:
+  ```json
+  {
+    "record": {
+      "bet_id": "bet555",
+      "user_id": "userABC",
+      "event_id": "event123",
+      "stake": 50.0,
+      "odds": 1.85,
+      "status": "placed",
+      "created_at": "2025-01-15T19:05:00Z",
+      "updated_at": "2025-01-15T19:05:00Z"
+    }
+  }
+  ```
+
+---
+
+### 2.3 `updateRecord(entityName: string, recordId: string, payload: any) => Promise<void>`
+
+**Purpose**  
+Update an existing row. Usually in an atomic transaction if needed.
+
+**Input**  
+```json
+{
+  "entityName": "string",
+  "recordId": "string",
+  "payload": {
+    // Fields to update
+    "status": "string",
+    "updated_at": "2025-01-15T20:00:00Z"
+  }
+}
+```
+
+**Output**  
+No direct output—just success/failure.
+
+---
+
+### 2.4 `deleteRecord(entityName: string, recordId: string) => Promise<void>`
+
+**Purpose**  
+Delete an existing row by ID.
+
+**Input**  
+```json
+{
+  "entityName": "string",
+  "recordId": "string"
+}
+```
+
+**Output**  
+No direct output—just success/failure.
+
+---
+
+### 2.5 `runTransactionalOperation(operations: DBOperation[]) => Promise<void>`
+
+**Purpose**  
+Execute multiple inserts/updates/deletes **atomically**.
+
+**Input**  
+```json
+{
+  "operations": [
+    {
+      "type": "insert" | "update" | "delete",
+      "entityName": "string",
+      "recordId": "string (if needed for update/delete)",
+      "payload": { ... } // For insert/update
+    },
+    // additional operations...
+  ]
+}
+```
+
+**Output**  
+No direct output—just success/failure (rollback if any operation fails).
+
+---
+
+### 2.6 `queryRecords(entityName: string, queryParams: QueryParams) => Promise<any[]>`
+
+**Purpose**  
+Retrieve **multiple** rows by filter, sorting, etc.
+
+**Input**  
+```json
+{
+  "entityName": "string",
+  "queryParams": {
+    "filters": [
+      { "field": "string", "operator": "=", "value": "any" },
+      // additional filters
+    ],
+    "sort": { "field": "string", "direction": "ASC" | "DESC" },
+    "limit": number
+    // other query options
+  }
+}
+```
+
+**Output**  
+```json
+{
+  "results": [
+    { ... }, // each array element is one record
+    ...
+  ]
+}
+```
+
+**Example**  
+- **Input**:  
+  ```json
+  {
+    "entityName": "bet",
+    "queryParams": {
+      "filters": [
+        { "field": "user_id", "operator": "=", "value": "userABC" }
+      ],
+      "sort": { "field": "created_at", "direction": "DESC" },
+      "limit": 50
+    }
+  }
+  ```
+- **Output**:  
+  ```json
+  {
+    "results": [
+      {
+        "bet_id": "bet777",
+        "user_id": "userABC",
+        ...
+      },
+      ...
+    ]
+  }
+  ```
+
+---
+
+## 3. Sports Data Integration Module
+
+A **background worker** that polls external sports providers and handles webhooks.
+
+### 3.1 `startPolling(providerId: string) => void`
+
+**Input**  
+```json
+{
+  "providerId": "string"
+}
+```
+- Example: `"providerId": "extProvider001"`.
+
+**Behavior**  
+- Instructs the module to start the scheduled task that calls the provider’s `pollEvents`.
+
+No direct output.
+
+---
+
+### 3.2 `stopPolling(providerId: string) => void`
+
+**Input**  
+```json
+{
+  "providerId": "string"
+}
+```
+Stops the poll. No direct output.
+
+---
+
+### 3.3 `registerEventWebhook(eventId: string, callbackUrl: string) => void`
+
+**Input**  
+```json
+{
+  "eventId": "string",
+  "callbackUrl": "string" // e.g. "https://api.myapp.com/webhook/externalProvider"
+}
+```
+
+No direct output.
+
+---
+
+### 3.4 `onWebhookReceived(payload: any) => void`
+
+**Inbound HTTP** from external providers. The payload typically includes live updates for an event.
+
+**Input (example)**  
+```json
+{
+  "eventId": "string",
+  "timestamp": "string (ISO8601)",
+  "type": "scoreUpdate" | "oddsUpdate" | "eventEnd" | ...,
+  "details": {
+    "score": "2-1",
+    "odds": 1.75,
+    "status": "live"
+  }
+}
+```
+- The exact shape depends on each provider’s spec, but we expect at least an `eventId`.
+
+**Behavior**  
+- The module updates Real-Time DB (e.g., `/events/<eventId>`) and/or ACID DB `event` row with new data.  
+- No direct return. Respond with HTTP 200 to the provider if successful.
+
+---
+
+## 4. Sports Data Provider (External)
+
+We **do not** control the provider’s internals, but the minimal contract is:
+
+### 4.1 `pollEvents(providerId: string) => any`
+
+**Input**  
+```json
+{
+  "providerId": "string"
+}
+```
+The module calls the provider’s REST endpoint with this `providerId`. The provider responds with:
+
+**Output Example**  
+```json
+{
+  "events": [
+    {
+      "providerEventId": "AAA111",
+      "name": "Team A vs Team B",
+      "startTime": "2025-01-15T19:00:00Z",
+      "status": "upcoming",
+      "odds": 1.85
+      // ...
+    },
+    ...
+  ]
+}
+```
+
+### 4.2 `registerWebhook(eventId: string, callbackUrl: string) => void`
+
+We request the provider to send live updates to our `callbackUrl`. Implementation detail—just conceptual.
+
+### 4.3 `POST /webhook/<providerName>`
+
+The provider calls our `onWebhookReceived` method with a JSON payload (previously shown).
+
+---
+
+## 5. Location/Time-Based Event Processor
+
+A real-time service for geofencing logic.
+
+### 5.1 `processLocationUpdate(userId: string, locationData: any, timestamp: Date) => void`
+
+**Input**  
+```json
+{
+  "userId": "string", 
+  "locationData": {
+    "lat": number,
+    "lng": number
+  },
+  "timestamp": "string (ISO8601)"
+}
+```
+
+**Behavior**  
+- Reads from RTDB `/events/...` to see if user is near an event location at `timestamp`.  
+- Might call `recordProximityIncident` or `recordAttendanceIncident`, then `sendNotification`.
+
+No direct output.
+
+---
+
+### 5.2 `recordProximityIncident(userId: string, eventId: string) => void`
+
+**Input**  
+```json
+{
+  "userId": "string",
+  "eventId": "string"
+}
+```
+
+**Behavior**  
+- Writes a new node under `incidents/proximity/<incidentId>` in RTDB, e.g.:
+  ```json
+  {
+    "userId": "string",
+    "eventId": "string",
+    "timestamp": "2025-01-15T19:10:00Z"
+  }
+  ```
+No direct output.
+
+---
+
+### 5.3 `recordAttendanceIncident(userId: string, eventId: string) => void`
+
+**Input**  
+```json
+{
+  "userId": "string",
+  "eventId": "string"
+}
+```
+
+**Behavior**  
+- Similar to proximity, but logs under `incidents/attendance/<incidentId>`.
+No direct output.
+
+---
+
+### 5.4 `sendNotification(userId: string, notificationData: any) => void`
+
+**Input**  
+```json
+{
+  "userId": "string",
+  "notificationData": {
+    "title": "string",
+    "body": "string",
+    "eventId": "string (optional, if relevant)",
+    // ...
+  }
+}
+```
+
+**Behavior**  
+- Invokes the external Firebase Push Service with the user’s device token + message.  
+No direct output.
+
+---
+
+## 6. Push Service (External)
+
+### 6.1 `sendPushMessage(userToken: string, messagePayload: any) => void`
+
+**Input**  
+```json
+{
+  "userToken": "string", // The device token from Firebase
+  "messagePayload": {
+    "title": "string",
+    "body": "string",
+    "clickAction": "string (optional)",
+    // ...
+  }
+}
+```
+
+No direct output (the push service handles actual delivery).
+
+---
+
+## 7. Analytics & Recommendation Engine
+
+A **batch/stream** process that runs nightly or periodically.
+
+### 7.1 `runDailyAnalytics() => void`
+
+No direct input—triggered by a scheduler.
+
+**Behavior**  
+1. Reads user/bet data from ACID DB.  
+2. Reads incidents from RTDB.  
+3. Computes recommended bets, usage metrics.  
+4. Writes to RTDB via `storeRecommendations` and `storeMetrics`.
+
+No direct output.
+
+---
+
+### 7.2 `storeRecommendations(userId: string, recommendations: any) => void`
+
+**Input**  
+```json
+{
+  "userId": "string",
+  "recommendations": [
+    {
+      "recommendationId": "string (unique within user)",
+      "eventId": "string (RTDB key)",
+      "betType": "string", // e.g. "WIN", "OVER_UNDER"
+      "description": "string",
+      "createdAt": "string (ISO8601)"
+    },
+    ...
+  ]
+}
+```
+
+**Behavior**  
+- For each item in `recommendations`, writes to `recommendedBets/<userId>/<recommendationId>` in RTDB.
+
+No direct output.
+
+---
+
+### 7.3 `storeMetrics(metrics: any) => void`
+
+**Input**  
+```json
+{
+  "metrics": [
+    {
+      "metricId": "string (push key or UUID)",
+      "type": "string", // e.g. "conversionRate", "attendanceCount"
+      "eventId": "string (optional if metric is event-specific)",
+      "value": number,
+      "timestamp": "string (ISO8601)"
+    },
+    ...
+  ]
+}
+```
+
+**Behavior**  
+- Writes each metric to `analytics/metrics/<metricId>`.
+
+No direct output.
+
+---
+
+## 8. Bet Management Module
+
+Core business logic for bets and events. Called synchronously by the API Layer.
+
+### 8.1 `listEvents(filterParams: any) => Promise<any[]>`
+
+**Input**  
+```json
+{
+  "filterParams": {
+    "sport": "string (optional)",
+    "startDate": "string (ISO8601, optional)",
+    "endDate": "string (ISO8601, optional)",
+    // etc.
+  }
+}
+```
+
+**Output**  
+```json
+{
+  "events": [
+    {
+      "eventId": "string (RTDB key)",
+      "acidEventId": "string (ACID DB ref)",
+      "name": "string",
+      "sport": "string",
+      "location": { "lat": number, "lng": number },
+      "startTime": "string (ISO8601)",
+      "status": "string",
+      "providerId": "string"
+    },
+    ...
+  ]
+}
+```
+
+> Internally, the module may read from RTDB `/events` or from the ACID DB’s `event` table.
+
+---
+
+### 8.2 `listRecommendedBets(userId: string, filterParams: any) => Promise<any[]>`
+
+**Input**  
+```json
+{
+  "userId": "string",
+  "filterParams": {
+    // Possibly filter by sport, date, etc.
+  }
+}
+```
+
+**Output**  
+```json
+{
+  "recommendedBets": [
+    {
+      "recommendationId": "string",
+      "eventId": "string",
+      "betType": "string",
+      "description": "string",
+      "createdAt": "string (ISO8601)"
+    },
+    ...
+  ]
+}
+```
+> Pulled from `recommendedBets/<userId>` in RTDB, possibly filtered.
+
+---
+
+### 8.3 `placeBet(userId: string, betInfo: any) => Promise<BetConfirmation>`
+
+**Input**  
+```json
+{
+  "userId": "string",
+  "betInfo": {
+    "eventId": "string",      // references ACID DB's event or RTDB's <eventId>
+    "stake": number,
+    "odds": number,
+    "status": "placed" // default
+  }
+}
+```
+
+**Output**  
+```json
+{
+  "betId": "string",
+  "status": "placed", // or "error" if something fails
+  "timestamp": "2025-01-15T19:20:00Z"
+}
+```
+
+**Behavior**  
+- Deducts user’s balance, creates a row in `bet` table.  
+- If success, returns `betId` plus final status.  
+
+---
+
+### 8.4 `getBetHistory(userId: string) => Promise<any[]>`
+
+**Input**  
+```json
+{
+  "userId": "string"
+}
+```
+
+**Output**  
+```json
+{
+  "bets": [
+    {
+      "betId": "string",
+      "eventId": "string",
+      "stake": number,
+      "odds": number,
+      "status": "string",
+      "created_at": "string (ISO8601)",
+      "updated_at": "string (ISO8601)"
+    },
+    ...
+  ]
+}
+```
+> This is data from the ACID DB `bet` table (filtered by `user_id`).
+
+---
+
+### 8.5 `getBetDetails(betId: string) => Promise<any>`
+
+**Input**  
+```json
+{
+  "betId": "string"
+}
+```
+
+**Output**  
+```json
+{
+  "bet": {
+    "betId": "string",
+    "userId": "string",
+    "eventId": "string",
+    "stake": number,
+    "odds": number,
+    "status": "string",
+    "created_at": "string (ISO8601)",
+    "updated_at": "string (ISO8601)"
+  }
+}
+```
+> A single record from ACID DB’s `bet` table.
+
+---
+
+### 8.6 `createOrUpdateEvent(eventInfo: any) => Promise<string>`
+
+**Input**  
+```json
+{
+  "eventInfo": {
+    "eventId": "string (RTDB key) (optional for create)",
+    "acidEventId": "string (ACID DB primary key) (optional)",
+    "name": "string",
+    "sport": "string",
+    "location": { "lat": number, "lng": number },
+    "startTime": "string (ISO8601)",
+    "status": "string",
+    "providerId": "string"
+  }
+}
+```
+
+**Output**  
+```json
+{
+  "eventId": "string" // The final RTDB key or ACID key used
+}
+```
+
+**Behavior**  
+- Writes/updates both the ACID `event` table and the RTDB `events/<eventId>` node to keep them in sync.
+
+---
+
+## 9. User Management Module (Support Service)
+
+### 9.1 `createUser(userData: any) => Promise<UserID>`
+
+**Input**  
+```json
+{
+  "userData": {
+    "user_id": "string",   // often the same as Firebase uid
+    "email": "string (unique)",
+    "phone": "string (optional)",
+    "name": "string (optional)",
+    "balance": number (optional, default=0)
+  }
+}
+```
+
+**Output**  
+```json
+{
+  "userId": "string"
+}
+```
+
+---
+
+### 9.2 `getUser(userId: string) => Promise<any>`
+
+**Input**  
+```json
+{
+  "userId": "string"
+}
+```
+
+**Output**  
+```json
+{
+  "user": {
+    "user_id": "string",
+    "email": "string",
+    "phone": "string",
+    "name": "string",
+    "balance": number,
+    "created_at": "string",
+    "updated_at": "string"
+  }
+}
+```
+
+---
+
+### 9.3 `updateUser(userId: string, userData: any) => Promise<void>`
+
+**Input**  
+```json
+{
+  "userId": "string",
+  "userData": {
+    "phone": "string",
+    "name": "string",
+    "balance": number,
+    // ...
+  }
+}
+```
+No output (just success/failure).
+
+---
+
+### 9.4 `deleteUser(userId: string) => Promise<void>`
+
+**Input**  
+```json
+{
+  "userId": "string"
+}
+```
+No output (just success/failure).
+
+---
+
+## 10. User Authentication Service (External)
+
+Typically, you use **Firebase Auth** endpoints:
+
+### 10.1 `POST /auth/register`
+
+**Input**  
+```json
+{
+  "email": "string",
+  "password": "string"
+}
+```
+
+**Output**  
+```json
+{
+  "uid": "string", // Firebase user ID
+  "idToken": "string" // JWT
+}
+```
+
+---
+
+### 10.2 `POST /auth/login`
+
+**Input**  
+```json
+{
+  "email": "string",
+  "password": "string"
+}
+```
+
+**Output**  
+```json
+{
+  "uid": "string",
+  "idToken": "string"
+}
+```
+
+---
+
+### 10.3 `verifyToken(token: string) => Promise<AuthUser>`
+
+**Input**  
+```json
+{
+  "token": "string (JWT or similar)"
+}
+```
+
+**Output**  
+```json
+{
+  "uid": "string",
+  "email": "string",
+  "name": "string (optional)",
+  "phone": "string (optional)"
+}
+```
+
+---
+
+## 11. Unified API Layer (API Gateway)
+
+This layer **exposes HTTP endpoints** to the mobile app. It **forwards** requests to the relevant modules. Below are the **request/response** formats for each HTTP route.
+
+### 11.1 `POST /users`
+
+- **Request Body**  
+  ```json
+  {
+    "email": "string",
+    "phone": "string (optional)",
+    "name": "string (optional)",
+    "balance": number (optional)
+  }
+  ```
+  > The Gateway might also get the `uid` from Firebase Auth in the headers.
+
+- **Response Body**  
+  ```json
+  {
+    "userId": "string"
+  }
+  ```
+
+### 11.2 `GET /users/{userId}`
+
+- **Response Body**  
+  ```json
+  {
+    "user": {
+      "user_id": "string",
+      "email": "string",
+      "phone": "string",
+      "name": "string",
+      "balance": number,
+      "created_at": "string",
+      "updated_at": "string"
+    }
+  }
+  ```
+
+### 11.3 `PUT /users/{userId}`
+
+- **Request Body**  
+  ```json
+  {
+    "phone": "string (optional)",
+    "name": "string (optional)",
+    "balance": number (optional)
+  }
+  ```
+- **Response**: No body (just success status).
+
+### 11.4 `DELETE /users/{userId}`
+
+- **Response**: No body (just success status).
+
+---
+
+### 11.5 `GET /events`
+
+- **Query Params** (optional) for filtering (e.g. `?sport=soccer&startDate=2025-01-15`).
+- **Response Body**  
+  ```json
+  {
+    "events": [
+      {
+        "eventId": "string",
+        "acidEventId": "string",
+        "name": "string",
+        "sport": "string",
+        "location": { "lat": number, "lng": number },
+        "startTime": "string (ISO8601)",
+        "status": "string",
+        "providerId": "string"
+      },
+      ...
+    ]
+  }
+  ```
+
+### 11.6 `GET /events/recommended`
+
+- **Response Body**  
+  ```json
+  {
+    "recommendedBets": [
+      {
+        "recommendationId": "string",
+        "eventId": "string",
+        "betType": "string",
+        "description": "string",
+        "createdAt": "string (ISO8601)"
+      },
+      ...
+    ]
+  }
+  ```
+  > The Gateway deduces `userId` from auth token, then calls `listRecommendedBets`.
+
+---
+
+### 11.7 `POST /bets` (Place a Bet)
+
+- **Request Body**  
+  ```json
+  {
+    "eventId": "string",
+    "stake": number,
+    "odds": number
+  }
+  ```
+- **Response Body**  
+  ```json
+  {
+    "betId": "string",
+    "status": "placed" | "error",
+    "timestamp": "string (ISO8601)"
+  }
+  ```
+
+### 11.8 `GET /bets` (Bet History)
+
+- **Response Body**  
+  ```json
+  {
+    "bets": [
+      {
+        "betId": "string",
+        "eventId": "string",
+        "stake": number,
+        "odds": number,
+        "status": "string",
+        "created_at": "string",
+        "updated_at": "string"
+      },
+      ...
+    ]
+  }
+  ```
+
+### 11.9 `GET /bets/{betId}`
+
+- **Response Body**  
+  ```json
+  {
+    "bet": {
+      "betId": "string",
+      "userId": "string",
+      "eventId": "string",
+      "stake": number,
+      "odds": number,
+      "status": "string",
+      "created_at": "string",
+      "updated_at": "string"
+    }
+  }
+  ```
+
+---
+
+### 11.10 `POST /location`
+
+- **Request Body**  
+  ```json
+  {
+    "lat": number,
+    "lng": number,
+    "timestamp": "string (ISO8601)"
+  }
+  ```
+  > The Gateway identifies `userId` from auth token, then calls `processLocationUpdate(userId, {lat, lng}, timestamp)`.
+
+- **Response**:  
+  No body (just success status).
+
+---
+
+## 12. User (Mobile App)
+
+The Flutter app calls the **Unified API** endpoints in JSON over HTTPS. It also directly **syncs** with the Real-Time Database (e.g., `events/<eventId>`) to get immediate updates.  
+- **Push Notifications** are received via Firebase Cloud Messaging on the device.
+
+**Relevant Data Structures**  
+- For push messages:  
+  ```json
+  {
+    "notification": {
+      "title": "string",
+      "body": "string"
+    },
+    "data": {
+      "eventId": "string",
+      "type": "proximityAlert",
+      ...
+    }
+  }
+  ```
+
+---
+
+## Final Notes
+
+1. **Consistency with ACID Model**  
+   - Whenever we use `"eventId"` in an RTDB structure, it refers to `rt_event_id` or an auto-generated Firebase key. Meanwhile, `acidEventId` is the primary key in `event` table.  
+   - Similarly, `"userId"` is both the Firebase Auth `uid` and the `user.user_id` in ACID for a 1:1 mapping.
+
+2. **Extending Fields**  
+   - If we need additional fields (e.g., `teamAName`, `teamBName`, `score`), we just include them in the relevant requests and DB records. The core shape remains the same.
+
+3. **Data Validation**  
+   - For each input payload, we validate types (e.g., `stake` > 0, `odds` > 1.0, `balance` >= 0, etc.) and handle errors accordingly.
+
+4. **Timestamp Storage**  
+   - We store times in **ISO8601** strings, but our actual DB schema use `DATETIME`/`TIMESTAMP` types.
+
+5. **Security**  
+   - Our system require only authorized users can call certain endpoints (e.g., a user can only `GET /users/{userId}` for their own ID unless admin). Also set **Firebase RTDB rules** to protect these paths from unauthorized writes.
 
 ---
 
