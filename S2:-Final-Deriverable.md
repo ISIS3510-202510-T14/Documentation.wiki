@@ -15,6 +15,7 @@
    - [3.4 Data Model](#34-data-model)
    - [3.5 API Contract and Component Rationale](#35-api-contract-and-component-rationale)
    - [3.6 Input/Output Format for API Contract](#36-inputoutput-format-for-api-contract)
+   - [3.7 Mobile App Diagram](#37-mobile-app-diagram)
 
 4. [List of Implemented Features (IF)](#4-list-of-implemented-features-if)
 
@@ -1936,6 +1937,10 @@ The Flutter app calls the **Unified API** endpoints in JSON over HTTPS. It also 
 
 5. **Security**  
    - Our system require only authorized users can call certain endpoints (e.g., a user can only `GET /users/{userId}` for their own ID unless admin). Also set **Firebase RTDB rules** to protect these paths from unauthorized writes.
+
+---
+
+## 3.7 Mobile App Diagram
 
 ---
 
