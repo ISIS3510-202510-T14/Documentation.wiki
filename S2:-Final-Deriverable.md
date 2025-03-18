@@ -104,7 +104,9 @@
 - When the “loyalty index” passes a threshold, prompt the user with related bet offers or suggestions during their next session.
 
 ## 4. AP Design
-![analytic_pipeline](https://github.com/user-attachments/assets/a920f0ba-0661-4ccf-aa4a-700c14485fb7)
+![ap](https://github.com/user-attachments/assets/843edf2c-2161-419d-bc4f-c0fd0b2d9c88)
+
+
 **Explanation:**
 
 1. **Data Ingestion:** The engine begins by ingesting data from both the Real-Time Database and the ACID Database. This step ensures that the latest user interactions, event logs, and transactional records are available for analysis.
