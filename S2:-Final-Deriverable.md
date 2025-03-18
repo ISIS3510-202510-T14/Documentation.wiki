@@ -8,12 +8,12 @@
    - [3. Identifying Users Who Have Placed Multiple Bets on the Same Team](#3-identifying-users-who-have-placed-multiple-bets-on-the-same-team)
 
 3. [Architectural Design (AD)](#3-architectural-design-ad)
-   - [3.1 Viewpoints](#31-viewpoints)
-   - [3.2 Context Diagram](#32-context-diagram)
-   - [3.3 Functional Diagram](#33-functional-diagram)
-   - [3.4 Data Model](#34-data-model)
-   - [3.5 API Contract and Component Rationale](#35-api-contract-and-component-rationale)
-   - [3.6 Input/Output Format for API Contract](#36-inputoutput-format-for-api-contract)
+   - [3.1 Viewpoints](#32-viewpoints)
+   - [3.2 Context Diagram](#33-context-diagram)
+   - [3.3 Functional Diagram](#34-functional-diagram)
+   - [3.4 Data Model](#35-data-model)
+   - [3.5 API Contract and Component Rationale](#36-api-contract-and-component-rationale)
+   - [3.6 Input/Output Format for API Contract](#37-inputoutput-format-for-api-contract)
 
 4. [List of Implemented Features (IF)](#4-list-of-implemented-features-if)
 
@@ -101,6 +101,34 @@
 
 **End-user Trigger**:  
 - When the “loyalty index” passes a threshold, prompt the user with related bet offers or suggestions during their next session.
+
+## 4. AP Design
+![analytic_pipeline](https://github.com/user-attachments/assets/a920f0ba-0661-4ccf-aa4a-700c14485fb7)
+**Explanation:**
+
+1. **Data Ingestion:** The engine begins by ingesting data from both the Real-Time Database and the ACID Database. This step ensures that the latest user interactions, event logs, and transactional records are available for analysis.
+
+2. **Processing Steps:**
+   - **Recommendation Calculation:** Utilizing historical betting data and information on upcoming events, the engine computes personalized bet recommendations for users.
+   - **Metrics Computation:** By analyzing logged incidents from the "Location/Time-Based Event Processor," the engine calculates key metrics such as the conversion rate (the percentage of users who were near and eventually attended sports events) and the total number of attendees at each event.
+
+3. **Outputs:** The results from the processing steps—recommended bets and computed metrics—are stored back into the Real-Time Database. This allows other system components and the mobile app to access and utilize this information in real-time.
+
+**Rationale:**
+
+- **Batch Processing:** The engine operates as a scheduled task, likely running daily during off-peak hours (e.g., late night, Colombian time). This approach ensures that resource-intensive computations do not interfere with peak user activity periods.
+
+- **Data Integration:** By aggregating data from both the Real-Time and ACID Databases, the engine can perform comprehensive analyses that consider both real-time user interactions and historical transactional data.
+
+- **Real-Time Updates:** Storing the outputs back into the Real-Time Database facilitates immediate access for other system components and the mobile app, ensuring that users receive up-to-date recommendations and insights.
+
+**Connections:**
+
+- **Input Sources:** The engine connects to the Real-Time Database and the ACID Database to retrieve necessary data for processing.
+
+- **Output Destination:** Processed results are written back to the Real-Time Database, making them accessible to components like the "Bet Management Module" and the mobile app.
+
+- **Interaction with Other Modules:** While the engine primarily interacts with the databases, its outputs influence various system components, including user interfaces and notification services, by providing the data needed for personalized user experiences.
 
 ---
 
