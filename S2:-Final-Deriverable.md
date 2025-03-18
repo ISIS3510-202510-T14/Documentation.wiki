@@ -126,6 +126,175 @@ The context diagram shows the **Sports Betting MVP** system and its external int
 
 ---
 
+## 3.4 Data Model
+
+## ACID Database (SQL)
+
+### 1. `user` Table
+
+Stores core user profile and balance data for betting transactions.
+
+| Column       | Type          | Constraints                          | Description                                                                                         |
+|--------------|---------------|--------------------------------------|-----------------------------------------------------------------------------------------------------|
+| `user_id`    | UUID / STRING | **PK**                                | Unique identifier for the user in ACID DB.                                                          |
+| `email`      | VARCHAR(...)  | **UNIQUE**                            | User’s email address (if needed for contact).                                                       |
+| `phone`      | VARCHAR(...)  | (Optional)                            | Phone number, if relevant.                                                                          |
+| `name`       | VARCHAR(...)  | (Optional)                            | Display name or full name.                                                                          |
+| `balance`    | DECIMAL(...)  | DEFAULT 0                             | Tracks the user’s funds for betting, if the MVP requires an internal balance.                       |
+| `created_at` | DATETIME      | DEFAULT CURRENT_TIMESTAMP             | Timestamp when user row was created.                                                                |
+| `updated_at` | DATETIME      | On update CURRENT_TIMESTAMP           | Timestamp when last updated.                                                                        |
+
+> **Note**: For authentication, we’re relying on Firebase Auth, so we typically store Firebase’s `uid` here (e.g., as `user_id`) or an external mapping. Some teams prefer a separate column for the Firebase UID.
+
+---
+
+### 2. `event` Table
+
+Captures minimal event details needed for transactional integrity of bets. Real-time event data (status changes, geolocation, etc.) will be in Firebase. However, we keep a record here so bets can reference an event even if real-time data changes or is pruned later.
+
+| Column            | Type          | Constraints                          | Description                                                                    |
+|-------------------|---------------|--------------------------------------|--------------------------------------------------------------------------------|
+| `event_id`        | UUID / STRING | **PK**                                | Unique event identifier in ACID DB.                                            |
+| `rt_event_id`     | STRING        | (Optional but recommended)           | Firebase Real-Time Database key (to link with `/events/<eventId>`).            |
+| `name`            | VARCHAR(...)  |                                      | Basic name/label of the event (e.g., “Team A vs Team B”).                      |
+| `provider_id`     | VARCHAR(...)  | (Optional)                            | ID or code referencing which sports data provider or an external event code.   |
+| `start_time`      | DATETIME      |                                      | Planned start time for the event.                                              |
+| `created_at`      | DATETIME      | DEFAULT CURRENT_TIMESTAMP             | Timestamp when created.                                                        |
+| `updated_at`      | DATETIME      | On update CURRENT_TIMESTAMP           | Timestamp when last updated.                                                   |
+
+> **Note**:  
+> - We might store minimal fields only, with more detailed info in Real-Time DB.  
+> - `rt_event_id` ties the same logical event record to the Firebase path (you could store a string like `"evt_abc123"` matching the RT DB node).
+
+---
+
+### 3. `bet` Table
+
+Holds transactional betting records, ensuring ACID properties for creating a bet, updating status, etc.
+
+| Column       | Type           | Constraints                                    | Description                                                                                           |
+|--------------|----------------|------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| `bet_id`     | UUID / STRING  | **PK**                                         | Unique identifier for the bet.                                                                        |
+| `user_id`    | UUID / STRING  | **FK** → `user(user_id)`                       | Which user placed the bet.                                                                            |
+| `event_id`   | UUID / STRING  | **FK** → `event(event_id)`                     | Which event this bet relates to.                                                                      |
+| `stake`      | DECIMAL(...)   | NOT NULL                                       | Amount the user wagered.                                                                              |
+| `odds`       | DECIMAL(...)   | NOT NULL                                       | Odds at the moment of bet placement (could store fractional or decimal).                              |
+| `status`     | VARCHAR(...)   | DEFAULT 'placed'                               | Current bet status: e.g., `placed`, `won`, `lost`, `canceled`.                                        |
+| `created_at` | DATETIME       | DEFAULT CURRENT_TIMESTAMP                      | Timestamp when the bet was placed.                                                                    |
+| `updated_at` | DATETIME       | On update CURRENT_TIMESTAMP                    | Timestamp when the bet was last updated.                                                              |
+
+---
+
+## Real-Time Database (Firebase)
+
+Firebase RTDB is **NoSQL** and hierarchical. The top-level nodes match the core App flows: events, recommended bets, incidents, analytics, etc. We may store additional metadata under each node.
+
+```
+root: {
+  events: {
+    "<eventId>": {
+      "acidEventId": "...",  // -> event.event_id in ACID DB
+      "name": "...",
+      "sport": "...",        // e.g. 'soccer', 'basketball', etc.
+      "location": {
+        "lat": ...,
+        "lng": ...
+      },
+      "startTime": "...",    // e.g. ISO string of event start
+      "status": "...",       // e.g. 'upcoming', 'live', 'ended'
+      "providerId": "..."    // matches event.provider_id in ACID DB
+      // ... any other details from the sports data feed
+    },
+    ...
+  },
+
+  recommendedBets: {
+    // For each user, store recommended bets
+    "<userId>": {
+      "<recommendationId>": {
+        "eventId": "<eventId>",   // references /events/<eventId>
+        "betType": "...",         // e.g. 'win', 'over/under', ...
+        "description": "...",     // any short text or reason
+        "createdAt": "...",       // when recommendation was generated
+        // ... other fields as needed
+      },
+      ...
+    }
+  },
+
+  incidents: {
+    // Log proximity or attendance events
+    "proximity": {
+      "<incidentId>": {
+        "userId": "...",      // matches user_id from ACID DB or Firebase Auth UID
+        "eventId": "...",     // matches /events/<eventId>
+        "timestamp": "...",
+        // ... optional location/time data
+      },
+      ...
+    },
+    "attendance": {
+      "<incidentId>": {
+        "userId": "...",
+        "eventId": "...",
+        "timestamp": "...",
+        // ... optional extra fields
+      },
+      ...
+    }
+  },
+
+  analytics: {
+    // Engine’s output for daily metrics, e.g. conversion rates
+    "metrics": {
+      "<metricId>": {
+        "type": "conversionRate" | "attendanceCount" | ...,
+        "eventId": "...", // or possibly "userId", or both
+        "value": ...,     // numeric value
+        "timestamp": "..." 
+        // ... other fields for dimensioning the data
+      },
+      ...
+    }
+  }
+}
+```
+
+### Explanation / Relationships
+
+1. **Events**  
+   - Each `<eventId>` in **`events`** has a reference `acidEventId` that links it to the corresponding **`event`** row in the ACID DB.  
+   - `status`, `providerId`, `location` can be updated frequently by the **Sports Data Integration Module**.
+
+2. **Recommended Bets**  
+   - Organized per-user: `recommendedBets/<userId>/<recommendationId>`.  
+   - Each recommended item references an event by `eventId` (which is the key in `/events`).  
+   - The **Analytics & Recommendation Engine** populates these entries.  
+   - The **Bet Management Module** can read these to display suggestions to the user.
+
+3. **Incidents** (`proximity`, `attendance`)  
+   - Logged by the **Location/Time-Based Event Processor** when it detects a user near or attending an event.  
+   - Each record references `userId` (mapping to ACID DB’s `user.user_id` or directly to the Firebase `uid` if that’s your single source).  
+   - `eventId` references `/events/<eventId>`.
+
+4. **Analytics**  
+   - Contains daily or periodic aggregated metrics the **Analytics & Recommendation Engine** writes (e.g., conversion rates).  
+   - Each metric record could reference an event or a user, or be a global statistic.  
+
+### Notes
+
+- **Key Naming**: The `eventId`, `recommendationId`, `incidentId`, etc. can be Firebase push keys, GUIDs, or human-readable IDs. We assure consistency so references match across the system.  
+- **Field Minimization**: For an initial app design, we might only store the bare minimum in `events` (name, startTime, providerId). Additional data like rosters, detailed stats can be added later.  
+- **Reference Consistency**:  
+  - Our main user identifier is the Firebase Auth `uid`, so we store that in the ACID `user.user_id` column to unify them.
+  - For events, we store the ACID DB’s `rt_event_id` in the RTDB’s `<eventId>`.  
+- **Security Rules**: In Firebase, we ensure read/write configuration rules so only authorized modules/users can modify data where appropriate.  
+
+---
+
+
+---
+
 ## 3.5 API Contract and Component Rationale
 
 ### 1. Real-Time Database (Firebase)
