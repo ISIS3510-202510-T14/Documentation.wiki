@@ -220,7 +220,7 @@ Maintains a minimal event record to support transactional integrity for bets, ev
 | `event_id`    | UUID (or VARCHAR)  | **PK**                                | Unique event identifier in ACID DB.                                                   |
 | `rt_event_id` | VARCHAR(...)       | (Optional, recommended)               | A pointer or reference that correlates to the MongoDB _id if the real-time DB needs it. |
 | `created_at`  | TIMESTAMP          | DEFAULT CURRENT_TIMESTAMP             | Timestamp when the row was created.                                                    |
-| `updated_at`  | TIMESTAMP          | On update CURRENT_TIMESTAMP           | Timestamp when the row was last updated.                                               |
+
 
 
 > **Note**:  
