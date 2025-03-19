@@ -992,7 +992,9 @@ SUBSCRIBE {"userId": "userABC", "filters": {"sport": "basketball"}}
     "sport": "basketball",
     "startTime": "2025-03-19T21:00:00Z",
     "status": "upcoming",
-    "providerId": "providerXYZ"
+    "providerId": "providerXYZ",
+    "team1:" "Los Andes",
+    "team2:" "La javeriana"
   }
 }
 ```
