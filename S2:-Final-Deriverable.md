@@ -203,7 +203,7 @@ Stores core user profile and balance data for betting transactions.
 | `name`       | VARCHAR(...)        | (Optional)                            | Display name or full name.                                                                                |
 | `balance`    | DECIMAL(...)        | DEFAULT 0                             | Tracks the user’s funds for betting (if an internal wallet is required).                                  |
 | `created_at` | TIMESTAMP           | DEFAULT CURRENT_TIMESTAMP             | Timestamp when the user record was created.                                                               |
-
+| `updated_at` | TIMESTAMP           | On update CURRENT_TIMESTAMP           | Timestamp when the record was last updated.                                                               |
 
 > **Note on Authentication**:  
 > - Previously, we might have stored the **Firebase Auth `uid`** in this table. Now, we could store an **External Auth Service ID** or use our Django-based authentication’s primary key here.  
