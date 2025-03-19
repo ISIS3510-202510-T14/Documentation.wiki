@@ -180,167 +180,259 @@ Each component and its rationale will be explained in section 3.5.
 
 ## 3.4 Data Model
 
-## ACID Database (SQL)
+The core design splits data across two databases:
+
+1. **ACID Database (SQL)** — Uses **PostgreSQL**.
+2. **NoSQL Database (Near-Real-Time / Non-Relational)** — Uses **MongoDB**.
+
+This section describes **table schemas** (PostgreSQL) and **collection schemas** (MongoDB) along with their relationships.
+
+---
+
+## ACID Database (PostgreSQL)
 
 ### 1. `user` Table
 
 Stores core user profile and balance data for betting transactions.
 
-| Column       | Type          | Constraints                          | Description                                                                                         |
-|--------------|---------------|--------------------------------------|-----------------------------------------------------------------------------------------------------|
-| `user_id`    | UUID / STRING | **PK**                                | Unique identifier for the user in ACID DB.                                                          |
-| `email`      | VARCHAR(...)  | **UNIQUE**                            | User’s email address (if needed for contact).                                                       |
-| `phone`      | VARCHAR(...)  | (Optional)                            | Phone number, if relevant.                                                                          |
-| `name`       | VARCHAR(...)  | (Optional)                            | Display name or full name.                                                                          |
-| `balance`    | DECIMAL(...)  | DEFAULT 0                             | Tracks the user’s funds for betting, if the MVP requires an internal balance.                       |
-| `created_at` | DATETIME      | DEFAULT CURRENT_TIMESTAMP             | Timestamp when user row was created.                                                                |
-| `updated_at` | DATETIME      | On update CURRENT_TIMESTAMP           | Timestamp when last updated.                                                                        |
+| Column       | Type                | Constraints                          | Description                                                                                               |
+|--------------|---------------------|--------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| `user_id`    | UUID (or VARCHAR)   | **PK**                                | Unique identifier for the user in the ACID DB.                                                            |
+| `email`      | VARCHAR(...)        | **UNIQUE**                            | User’s email address (if needed for contact).                                                             |
+| `phone`      | VARCHAR(...)        | (Optional)                            | Phone number, if relevant.                                                                                |
+| `name`       | VARCHAR(...)        | (Optional)                            | Display name or full name.                                                                                |
+| `balance`    | DECIMAL(...)        | DEFAULT 0                             | Tracks the user’s funds for betting (if an internal wallet is required).                                  |
+| `created_at` | TIMESTAMP           | DEFAULT CURRENT_TIMESTAMP             | Timestamp when the user record was created.                                                               |
+| `updated_at` | TIMESTAMP           | On update CURRENT_TIMESTAMP           | Timestamp when the record was last updated.                                                               |
 
-> **Note**: For authentication, we’re relying on Firebase Auth, so we typically store Firebase’s `uid` here (e.g., as `user_id`) or an external mapping. Some teams prefer a separate column for the Firebase UID.
+> **Note on Authentication**:  
+> - Previously, we might have stored the **Firebase Auth `uid`** in this table. Now, we could store an **External Auth Service ID** or use our Django-based authentication’s primary key here.  
+> - Some implementations prefer to keep a separate column for the external ID, especially if it is neccessary to keep the internal `user_id` distinct from any third-party auth identifiers.
 
 ---
 
 ### 2. `event` Table
 
-Captures minimal event details needed for transactional integrity of bets. Real-time event data (status changes, geolocation, etc.) will be in Firebase. However, we keep a record here so bets can reference an event even if real-time data changes or is pruned later.
+Maintains a minimal event record to support transactional integrity for bets, even if detailed real-time data is stored elsewhere (in MongoDB). This ensures bets always reference a valid event in the SQL database.
 
-| Column            | Type          | Constraints                          | Description                                                                    |
-|-------------------|---------------|--------------------------------------|--------------------------------------------------------------------------------|
-| `event_id`        | UUID / STRING | **PK**                                | Unique event identifier in ACID DB.                                            |
-| `rt_event_id`     | STRING        | (Optional but recommended)           | Firebase Real-Time Database key (to link with `/events/<eventId>`).            |
-| `name`            | VARCHAR(...)  |                                      | Basic name/label of the event (e.g., “Team A vs Team B”).                      |
-| `provider_id`     | VARCHAR(...)  | (Optional)                            | ID or code referencing which sports data provider or an external event code.   |
-| `start_time`      | DATETIME      |                                      | Planned start time for the event.                                              |
-| `created_at`      | DATETIME      | DEFAULT CURRENT_TIMESTAMP             | Timestamp when created.                                                        |
-| `updated_at`      | DATETIME      | On update CURRENT_TIMESTAMP           | Timestamp when last updated.                                                   |
+| Column         | Type                | Constraints                          | Description                                                                             |
+|----------------|---------------------|--------------------------------------|-----------------------------------------------------------------------------------------|
+| `event_id`     | UUID (or VARCHAR)  | **PK**                                | Unique event identifier in ACID DB.                                                     |
+| `rt_event_id`  | VARCHAR(...)        | (Optional, recommended)              | A pointer or reference that correlates to the MongoDB _id if the real-time DB needs it. |
+| `name`         | VARCHAR(...)        |                                      | Basic name/label of the event (e.g., “Team A vs Team B”).                               |
+| `provider_id`  | VARCHAR(...)        | (Optional)                            | ID or code referencing which sports data provider or an external event code.            |
+| `start_time`   | TIMESTAMP          |                                      | Planned start time for the event.                                                       |
+| `created_at`   | TIMESTAMP          | DEFAULT CURRENT_TIMESTAMP             | Timestamp when the row was created.                                                     |
+| `updated_at`   | TIMESTAMP          | On update CURRENT_TIMESTAMP           | Timestamp when the row was last updated.                                                |
 
 > **Note**:  
-> - We might store minimal fields only, with more detailed info in Real-Time DB.  
-> - `rt_event_id` ties the same logical event record to the Firebase path (you could store a string like `"evt_abc123"` matching the RT DB node).
+> - Keep only the critical fields needed for **bets** and other ACID operations.  
+> - Detailed, rapidly changing data (e.g. scores, “live” status) can reside in **MongoDB**.  
+> - The column `rt_event_id` helps tie back to the corresponding document in the MongoDB `events` collection.
 
 ---
 
 ### 3. `bet` Table
 
-Holds transactional betting records, ensuring ACID properties for creating a bet, updating status, etc.
+Stores transactional betting records, ensuring ACID properties (e.g., fund reservation, bet placement, status updates, etc.).
 
-| Column       | Type           | Constraints                                    | Description                                                                                           |
-|--------------|----------------|------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| `bet_id`     | UUID / STRING  | **PK**                                         | Unique identifier for the bet.                                                                        |
-| `user_id`    | UUID / STRING  | **FK** → `user(user_id)`                       | Which user placed the bet.                                                                            |
-| `event_id`   | UUID / STRING  | **FK** → `event(event_id)`                     | Which event this bet relates to.                                                                      |
-| `stake`      | DECIMAL(...)   | NOT NULL                                       | Amount the user wagered.                                                                              |
-| `odds`       | DECIMAL(...)   | NOT NULL                                       | Odds at the moment of bet placement (could store fractional or decimal).                              |
-| `status`     | VARCHAR(...)   | DEFAULT 'placed'                               | Current bet status: e.g., `placed`, `won`, `lost`, `canceled`.                                        |
-| `created_at` | DATETIME       | DEFAULT CURRENT_TIMESTAMP                      | Timestamp when the bet was placed.                                                                    |
-| `updated_at` | DATETIME       | On update CURRENT_TIMESTAMP                    | Timestamp when the bet was last updated.                                                              |
+| Column       | Type                | Constraints                                    | Description                                                                                           |
+|--------------|---------------------|------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| `bet_id`     | UUID (or VARCHAR)  | **PK**                                         | Unique identifier for the bet.                                                                        |
+| `user_id`    | UUID (or VARCHAR)  | **FK** → `user(user_id)`                       | Links to the user who placed the bet.                                                                 |
+| `event_id`   | UUID (or VARCHAR)  | **FK** → `event(event_id)`                     | Links to the event on which the bet was placed.                                                       |
+| `stake`      | DECIMAL(...)        | NOT NULL                                       | Amount wagered by the user.                                                                           |
+| `odds`       | DECIMAL(...)        | NOT NULL                                       | Odds at the moment of bet placement (could be stored as decimal).                                     |
+| `status`     | VARCHAR(...)        | DEFAULT 'placed'                               | Current bet status: e.g., `placed`, `won`, `lost`, `canceled`.                                        |
+| `created_at` | TIMESTAMP           | DEFAULT CURRENT_TIMESTAMP                      | Timestamp when the bet was placed.                                                                    |
+| `updated_at` | TIMESTAMP           | On update CURRENT_TIMESTAMP                    | Timestamp when the bet was last updated.                                                              |
 
 ---
 
-## Real-Time Database (Firebase)
+## NoSQL Database (MongoDB)
 
-Firebase RTDB is **NoSQL** and hierarchical. The top-level nodes match the core App flows: events, recommended bets, incidents, analytics, etc. We may store additional metadata under each node.
+### Database Structure
 
-```
-root: {
-  events: {
-    "<eventId>": {
-      "acidEventId": "...",  // -> event.event_id in ACID DB
-      "name": "...",
-      "sport": "...",        // e.g. 'soccer', 'basketball', etc.
-      "location": {
-        "lat": ...,
-        "lng": ...
-      },
-      "startTime": "...",    // e.g. ISO string of event start
-      "status": "...",       // e.g. 'upcoming', 'live', 'ended'
-      "providerId": "..."    // matches event.provider_id in ACID DB
-      // ... any other details from the sports data feed
-    },
-    ...
+Instead of a single Firebase RTDB hierarchy, we now use **MongoDB** collections. Below is an example logical structure mirroring our previous nodes:
+
+1. **`events`** collection
+2. **`recommendedBets`** collection
+3. **`incidents`** collection (with subtypes or separate collections for proximity vs. attendance)
+4. **`analytics`** collection
+
+For each collection, we store documents with references to the SQL data (e.g., user IDs, event IDs) to maintain **relationship consistency**.
+
+> **Note**:  
+> - We may choose separate collections for `proximity` vs. `attendance` incidents, or use one collection with a `type` field.  
+> - Document `_id` in MongoDB can be an `ObjectId`, a UUID, or any unique string.
+
+---
+
+### 1. `events` Collection
+
+Stores real-time or frequently updated details about sporting events (e.g., location, live status, dynamic odds, etc.). Each MongoDB document might look like:
+
+```json
+{
+  "_id": "<eventId>",        // Could be a UUID or ObjectId
+  "acidEventId": "...",      // References event.event_id in PostgreSQL
+  "name": "Team A vs Team B",
+  "sport": "soccer",         // e.g. "soccer", "basketball", etc.
+  "location": {
+    "lat": 123.456,
+    "lng": 78.910
   },
-
-  recommendedBets: {
-    // For each user, store recommended bets
-    "<userId>": {
-      "<recommendationId>": {
-        "eventId": "<eventId>",   // references /events/<eventId>
-        "betType": "...",         // e.g. 'win', 'over/under', ...
-        "description": "...",     // any short text or reason
-        "createdAt": "...",       // when recommendation was generated
-        // ... other fields as needed
-      },
-      ...
-    }
-  },
-
-  incidents: {
-    // Log proximity or attendance events
-    "proximity": {
-      "<incidentId>": {
-        "userId": "...",      // matches user_id from ACID DB or Firebase Auth UID
-        "eventId": "...",     // matches /events/<eventId>
-        "timestamp": "...",
-        // ... optional location/time data
-      },
-      ...
-    },
-    "attendance": {
-      "<incidentId>": {
-        "userId": "...",
-        "eventId": "...",
-        "timestamp": "...",
-        // ... optional extra fields
-      },
-      ...
-    }
-  },
-
-  analytics: {
-    // Engine’s output for daily metrics, e.g. conversion rates
-    "metrics": {
-      "<metricId>": {
-        "type": "conversionRate" | "attendanceCount" | ...,
-        "eventId": "...", // or possibly "userId", or both
-        "value": ...,     // numeric value
-        "timestamp": "..." 
-        // ... other fields for dimensioning the data
-      },
-      ...
-    }
-  }
+  "startTime": "2025-03-19T20:00:00Z",
+  "status": "upcoming",      // e.g., "upcoming", "live", "ended"
+  "providerId": "...",       // matches event.provider_id in ACID DB
+  // Additional fields from the sports data feed as needed
+  "updatedAt": "2025-03-19T19:00:00Z"
 }
 ```
 
-### Explanation / Relationships
+> - The field **`acidEventId`** links back to the **`event`** table’s primary key (`event_id`), ensuring the ACID DB and MongoDB remain in sync.  
+> - The field **`_id`** in MongoDB can match the `rt_event_id` in the PostgreSQL `event` table if we want a consistent ID across both databases.
+
+---
+
+### 2. `recommendedBets` Collection
+
+Stores **per-user** recommended bets. The Analytics & Recommendation Engine writes to this collection so the mobile app (or other modules) can read and display suggestions in near real time.
+
+A document could look like:
+
+```json
+{
+  "_id": "<recommendationId>",
+  "userId": "<userId>",      // Matches user.user_id in PostgreSQL
+  "eventId": "<eventId>",    // Matches events._id in MongoDB
+  "betType": "win",          // e.g. "win", "over/under", "handicap", etc.
+  "description": "Team A is likely to win based on performance...",
+  "createdAt": "2025-03-19T01:23:45Z"
+}
+```
+
+> - Previously in Firebase, we might have nested recommendations under `/recommendedBets/<userId>/...`; in MongoDB, we can either keep them in a **single collection** (with a `userId` field) or store them in a *sub-collection* per user.  
+> - This structure supports easy querying (e.g., `find({ userId: <someUserId> })`).
+
+---
+
+### 3. `incidents` Collection(s)
+
+Logs **user proximity** and **attendance** incidents. These are created by the **Location/Time-Based Event Processor** when it detects relevant spatiotemporal events.
+
+We may store proximity and attendance in **separate collections** or use a single `incidents` collection with a `type` field:
+
+#### Option A: Single Collection
+
+```json
+{
+  "_id": "<incidentId>",
+  "type": "proximity",         // or "attendance"
+  "userId": "<userId>",
+  "eventId": "<eventId>",
+  "timestamp": "2025-03-19T18:30:00Z",
+  // ... any additional location/time data if relevant
+}
+```
+
+#### Option B: Separate Collections
+
+- `incidents_proximity`
+- `incidents_attendance`
+
+Each would have the same fields (minus the `type`), e.g.:
+```json
+// incidents_proximity
+{
+  "_id": "<incidentId>",
+  "userId": "<userId>",
+  "eventId": "<eventId>",
+  "timestamp": "2025-03-19T18:30:00Z"
+  // ...
+}
+
+// incidents_attendance
+{
+  "_id": "<incidentId>",
+  "userId": "<userId>",
+  "eventId": "<eventId>",
+  "timestamp": "2025-03-19T18:45:00Z"
+  // ...
+}
+```
+
+> - The **`userId`** corresponds to `user.user_id` in PostgreSQL.  
+> - The **`eventId`** corresponds to the `_id` in the MongoDB `events` collection.  
+> - We could also store a direct reference to `acidEventId` if we prefer referencing the SQL row.
+
+---
+
+### 4. `analytics` Collection
+
+Holds **aggregated metrics**, such as daily or per-event conversion rates, total attendance, or any other computed KPI from the **Analytics & Recommendation Engine**. A typical document might be:
+
+```json
+{
+  "_id": "<metricId>",
+  "type": "conversionRate",    // e.g. "conversionRate", "attendanceCount", etc.
+  "eventId": "<eventId>",      // or could reference userId, or be a global metric
+  "value": 0.42,               // numeric value for the metric
+  "timestamp": "2025-03-20T02:00:00Z"
+  // ... other dimensions/fields as needed
+}
+```
+
+> - This closely parallels what we had under `analytics/metrics` in Firebase.  
+> - For more complex analytics, we might have multiple documents per date, event, or user segmentation.
+
+---
+
+## Explanation / Relationships
 
 1. **Events**  
-   - Each `<eventId>` in **`events`** has a reference `acidEventId` that links it to the corresponding **`event`** row in the ACID DB.  
-   - `status`, `providerId`, `location` can be updated frequently by the **Sports Data Integration Module**.
+   - **PostgreSQL**: Minimal fields in `event` table (`event_id`, `name`, `start_time`…).  
+   - **MongoDB**: Full or frequently updated fields in `events` collection (`status`, `location`, `providerId`, etc.).  
+   - A document’s `_id` in `events` can map to `rt_event_id` in SQL for cross-referencing.
 
 2. **Recommended Bets**  
-   - Organized per-user: `recommendedBets/<userId>/<recommendationId>`.  
-   - Each recommended item references an event by `eventId` (which is the key in `/events`).  
-   - The **Analytics & Recommendation Engine** populates these entries.  
-   - The **Bet Management Module** can read these to display suggestions to the user.
+   - **MongoDB**: `recommendedBets` collection references `userId` (PostgreSQL `user.user_id`) and `eventId` (MongoDB `events._id`).  
+   - Populated by the **Analytics & Recommendation Engine**.  
+   - Read by the **Bet Management Module** or the mobile app for user-facing recommendations.
 
-3. **Incidents** (`proximity`, `attendance`)  
-   - Logged by the **Location/Time-Based Event Processor** when it detects a user near or attending an event.  
-   - Each record references `userId` (mapping to ACID DB’s `user.user_id` or directly to the Firebase `uid` if that’s your single source).  
-   - `eventId` references `/events/<eventId>`.
+3. **Incidents** (Proximity / Attendance)  
+   - Logged in **MongoDB** by the **Location/Time-Based Event Processor**.  
+   - Each record references `userId` (matching the PostgreSQL user) and `eventId` (matching the MongoDB event document).  
+   - Additional data can be included (GPS coordinates, timestamps, etc.).
 
 4. **Analytics**  
-   - Contains daily or periodic aggregated metrics the **Analytics & Recommendation Engine** writes (e.g., conversion rates).  
-   - Each metric record could reference an event or a user, or be a global statistic.  
+   - Aggregated metrics stored in **MongoDB**.  
+   - Each metric references either an event (`eventId`), a user (`userId`), or a global dimension.  
+   - Used for reporting, insights, or additional recommendation logic.
 
-### Notes
+5. **User Identifiers**  
+   - Our **primary user ID** resides in **PostgreSQL** (`user.user_id`).  
+   - For external authentication, store an additional field (if needed).  
+   - In MongoDB documents, store `userId` that references the primary key from the SQL table.
 
-- **Key Naming**: The `eventId`, `recommendationId`, `incidentId`, etc. can be Firebase push keys, GUIDs, or human-readable IDs. We assure consistency so references match across the system.  
-- **Field Minimization**: For an initial app design, we might only store the bare minimum in `events` (name, startTime, providerId). Additional data like rosters, detailed stats can be added later.  
-- **Reference Consistency**:  
-  - Our main user identifier is the Firebase Auth `uid`, so we store that in the ACID `user.user_id` column to unify them.
-  - For events, we store the ACID DB’s `rt_event_id` in the RTDB’s `<eventId>`.  
-- **Security Rules**: In Firebase, we ensure read/write configuration rules so only authorized modules/users can modify data where appropriate.  
+---
+
+## Additional Considerations
+
+- **UUIDs vs. ObjectIds**:  
+  - In PostgreSQL, we can use UUIDs (native type) or strings as primary keys.  
+  - In MongoDB, the default `_id` is an `ObjectId`, but we can override it with a UUID or string if we want consistency across databases.
+
+- **Real-Time Features**:  
+  - While Firebase RTDB offered built-in real-time listeners, we can achieve near-real-time updates using **MongoDB Change Streams**, **Pub/Sub** messaging, or **WebSockets** integrated with Django Channels or a separate real-time service.
+
+- **Security & Access Control**:  
+  - Instead of Firebase Security Rules, we’ll rely on **Django’s authentication/authorization** and possibly **MongoDB’s access controls**.  
+  - API endpoints in our Django monolith handle read/write logic to both databases, ensuring consistent security policies.
+
+- **Backward Compatibility**:  
+  - If we had stored `uid` from Firebase Auth as our primary user key, we should maintain a mapping in the `user` table so existing IDs still match.  
+  - For any references to `Firebase RTDB keys`, we can store them as strings in MongoDB’s `_id` or a dedicated field, ensuring old references remain valid.
 
 ---
 
