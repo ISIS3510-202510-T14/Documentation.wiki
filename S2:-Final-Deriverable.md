@@ -286,7 +286,9 @@ Stores real-time or frequently updated details about sporting events (e.g., loca
   "status": "upcoming",      // e.g., "upcoming", "live", "ended"
   "providerId": "...",       // matches event.provider_id in ACID DB
   // Additional fields from the sports data feed as needed
-  "updatedAt": "2025-03-19T19:00:00Z"
+  "updatedAt": "2025-03-19T19:00:00Z",
+  "team1:" "Los Andes",
+  "team2:" "La javeriana"
 }
 ```
 
