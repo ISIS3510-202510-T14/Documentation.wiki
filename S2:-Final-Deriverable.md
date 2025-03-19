@@ -1140,7 +1140,9 @@ No direct input; triggered by a scheduler (cron).
       "location": {"lat": 40.7128, "lng": -74.0060},
       "startTime": "2025-03-19T19:00:00Z",
       "status": "upcoming",
-      "providerId": "extProvider001"
+      "providerId": "extProvider001",
+      "team1:" "Los Andes",
+      "team2:" "La javeriana"
     },
     ...
   ]
