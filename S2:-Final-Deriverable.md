@@ -652,7 +652,12 @@ Holds **aggregated metrics**, such as daily or per-event conversion rates, total
    - Retrieves a single bet’s details from PostgreSQL.
 
 6) createOrUpdateEvent(eventInfo: any) => Promise<string>
-   - (Optional) For admin tasks to add minimal event data in PostgreSQL + full details in MongoDB.
+   - (Optional) For admin tasks to add minimal event data in PostgreSQL + full 
+details in MongoDB.
+
+7) getEventDetails(eventId: string) => Promise<any>
+   - Retrieves a single event details from PostgreSQL.
+
 ```
 
 > **Database Access**  
@@ -718,15 +723,16 @@ Holds **aggregated metrics**, such as daily or per-event conversion rates, total
 
 5) GET /events
 6) GET /events/recommended
+7) GET /events/{eventId}
 
-7) POST /bets
-8) GET /bets
-9) GET /bets/{betId}
+8) POST /bets
+9) GET /bets
+10) GET /bets/{betId}
 
-10) POST /location
+11) POST /location
    - Sends location/time data to the Location/Time-Based Event Processor.
 
-11) WS /realtime
+12) WS /realtime
    - (Optional) Upgrades to a WebSocket for real-time event updates, connecting to the Real-Time Event Processor.
 ```
 
