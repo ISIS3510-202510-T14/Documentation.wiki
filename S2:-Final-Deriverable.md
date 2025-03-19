@@ -438,86 +438,39 @@ Holds **aggregated metrics**, such as daily or per-event conversion rates, total
 
 ## 3.5 API Contract and Component Rationale
 
-### 1. Real-Time Database (Firebase)
+### 1. NoSQL Database (MongoDB)
 
 **Purpose**  
-- Store and synchronize real-time data (sports events, recommended bets, location-based logs) to client apps.  
-- Provide a high-level interface for other modules to read/write real-time data.
+- Stores and synchronizes near real-time data such as sports event details, recommended bets, and location-based logs.  
+- Provides a high-level interface for other modules to read and write fast-changing or real-time data.
 
 **Typical Usage**  
-- The **Bet Management Module** manages references to upcoming events and recommended bets here (CRUD).  
-- The **Location/Time-Based Event Processor** stores location/incidents logs.  
-- The **Analytics & Recommendation Engine** writes recommended bets & metrics.  
-- The mobile app (user) synchronizes to these references in real time.
+- The **Bet Management Module** references upcoming events and recommended bets here.  
+- The **Location/Time-Based Event Processor** logs location/incidents.  
+- The **Analytics & Recommendation Engine** writes recommended bets and metrics for near real-time display.  
+- The **Real-Time Event Processor** monitors newly inserted or updated events to broadcast them via WebSockets.  
+- The mobile app (user) subscribes to updates from the **Real-Time Event Processor** or can fetch data via the **Unified API Layer**.
 
-Since Firebase Real-Time Database does not follow a strict REST pattern (using WebSocket-like syncing or REST endpoints under the hood), we define an abstract contract:
-
-#### API Contract
-```plaintext
-1) readData(path: string) => Promise<any>
-   - Reads data from a specified path in the real-time DB.
-   - Input: path (e.g. "events/<eventId>", "recommendedBets/<userId>", etc.)
-   - Output: data object (exact fields omitted here).
-
-2) writeData(path: string, data: any) => Promise<void>
-   - Writes/overwrites data at a specified path.
-   - Input: path, data payload.
-   - No direct output (success/failure).
-
-3) updateData(path: string, partialData: any) => Promise<void>
-   - Performs partial update/merge at a path.
-   - Input: path, partialData.
-   - No direct output (success/failure).
-
-4) deleteData(path: string) => Promise<void>
-   - Deletes data at a specified path.
-   - Input: path.
-   - No direct output (success/failure).
-```
-
-> **Note:** In actual Firebase usage, these calls might be handled by client SDK methods or admin SDK calls from the server side. The above is an abstract interface.
+> **Database Access**  
+> - Accessed directly by Django (or related services) using MongoDB drivers/ODM.  
+> - No separate REST endpoints; modules interact with MongoDB internally.
 
 ---
 
-### 2. ACID Database (SQL)
+### 2. ACID Database (PostgreSQL)
 
 **Purpose**  
-- Provide transactional integrity for critical data like bets, user balances, and relationships to real-time entities.  
-- The **Bet Management Module** and **User Management Module** perform synchronous CRUD and transactional operations here.  
-- The **Analytics & Recommendation Engine** periodically reads from this DB for data ingestion.
+- Ensures transactional integrity for critical data, including bets, user balances, and minimal references to events.  
+- The **Bet Management Module** and **User Management Module** perform synchronous CRUD/transactional operations here.  
+- The **Analytics & Recommendation Engine** periodically reads from this database (e.g., user bets, balances).
 
-#### API Contract
-```plaintext
-1) createRecord(entityName: string, payload: any) => Promise<RecordID>
-   - Inserts a new record of a specified entity (e.g. "bet", "user", "event") in the ACID DB.
-   - Input: entityName, payload.
-   - Output: newly created record ID.
+**Typical Usage**  
+- **Bets**: creation, updates, status changes, user balance handling.  
+- **Users**: core profile data, account/balance info.  
+- **Events**: minimal references (IDs, timestamps) to maintain bet integrity.
 
-2) readRecord(entityName: string, recordId: string) => Promise<any>
-   - Retrieves a single record by ID.
-   - Input: entityName, recordId.
-   - Output: record data.
-
-3) updateRecord(entityName: string, recordId: string, payload: any) => Promise<void>
-   - Updates an existing record by ID (often within a transaction).
-   - Input: entityName, recordId, payload.
-   - No direct output (success/failure).
-
-4) deleteRecord(entityName: string, recordId: string) => Promise<void>
-   - Deletes a record by ID.
-   - Input: entityName, recordId.
-   - No direct output (success/failure).
-
-5) runTransactionalOperation(operations: DBOperation[]) => Promise<void>
-   - Executes a sequence of inserts/updates/deletes atomically.
-   - Input: array of operations (insert, update, delete).
-   - No direct output (success/failure).
-
-6) queryRecords(entityName: string, queryParams: QueryParams) => Promise<any[]>
-   - Retrieves multiple records based on filters, joins, etc.
-   - Input: entityName, query parameters.
-   - Output: list of matching records.
-```
+> **Database Access**  
+> - Accessed via Django ORM calls and transactions; no separate “database API” is published.
 
 ---
 
@@ -525,58 +478,44 @@ Since Firebase Real-Time Database does not follow a strict REST pattern (using W
 *(**Background Worker** – polls external providers & registers webhooks)*
 
 **Purpose**  
-- Acts as an adapter to external sports data providers.  
-- Updates the Real-Time DB and/or ACID DB with upcoming event info, live data (odds, scores), and final results.  
-- Runs on a **scheduled task** (e.g. every minute) to poll for non-live events.  
-- Registers **webhooks** with providers for a real-time feed on active/live events.
+- Serves as an **adapter** to external sports data providers.  
+- Updates **MongoDB** (detailed event status/odds) and **PostgreSQL** (minimal event records, if needed) with new or updated event info.  
+- Operates on a **schedule** (e.g., every minute) to poll for upcoming events.  
+- Registers **webhooks** with providers for real-time updates on live events.
 
 #### API Contract
 
-> **Inbound from internal system** (if needed, e.g., for starting/stopping tasks):
+> **Inbound** (internal or administrative calls)  
 ```plaintext
-1) startPolling(providerId: string) => void
-   - Initiates periodic polling for a given provider.
-
-2) stopPolling(providerId: string) => void
-   - Stops periodic polling for a given provider.
-
-3) registerEventWebhook(eventId: string, callbackUrl: string) => void
-   - Registers a webhook on the external provider for a specific live event.
-
-4) onWebhookReceived(payload: any) => void
-   - Endpoint invoked by sports providers to deliver live updates.
-   - Typically an HTTP endpoint to receive provider webhook callbacks.
-   - Internally, updates the Real-Time and/or ACID DB (e.g., update scores, odds).
+1) startPolling(providerId: string)
+2) stopPolling(providerId: string)
+3) registerEventWebhook(eventId: string, callbackUrl: string)
+4) onWebhookReceived(payload: any) // Provider calls this endpoint with live updates
 ```
 
-> **Outbound to Real-Time / ACID DB**  
-- No direct “API” calls here; rather, this module uses the interfaces of the Real-Time DB and ACID DB to perform writes/updates.
+> **Database Access**  
+> - Writes to **MongoDB** (event details).  
+> - Updates **PostgreSQL** if minimal event references or status are required.
 
 ---
 
 ### 4. Sports Data Provider (External)
 
 **Purpose**  
-- External service(s) providing live sports data.  
-- Since this is not under our control, we define the minimal expected interactions.
+- Third-party service(s) supplying real-time sports data, odds, and scores.  
+- Not under direct control; the **Sports Data Integration Module** interacts with it.
 
 #### API Contract (High-Level)
 
-> **Inbound** (from us to the provider):
+> **Outbound** (our calls to the provider):
 ```plaintext
-1) pollEvents(providerId: string) => any
-   - Calls the provider’s REST endpoint to get upcoming events or odds.
-   - Called every minute by the Sports Data Integration Module.
-
-2) registerWebhook(eventId: string, callbackUrl: string) => void
-   - Requests the provider to send live updates for eventId to our callbackUrl.
+1) pollEvents(providerId: string)
+2) registerWebhook(eventId: string, callbackUrl: string)
 ```
 
-> **Outbound** (from provider to us via webhooks):
+> **Inbound** (provider → our webhook endpoint):
 ```plaintext
-1) POST /webhook/<providerName>
-   - The provider calls our URL with real-time updates (scores, odds).
-   - The exact path is determined by our server configuration.
+1) POST /webhook/<providerName> // Delivers live updates (scores, odds) to our integration module
 ```
 
 ---
@@ -585,250 +524,260 @@ Since Firebase Real-Time Database does not follow a strict REST pattern (using W
 *(**Real-time Processing Service** subscribed to spatiotemporal events)*
 
 **Purpose**  
-- Receives user location and timing data (via the Unified API) to check proximity or attendance at events.  
-- Reads event data from the Real-Time DB (e.g., event location, start time) to determine if the user is “near” or “attending.”  
-- Logs these occurrences in the Real-Time DB.  
-- Sends notifications to the **Push Service** when conditions are met.
+- Receives user location/time data (via the **Unified API Layer**) to determine proximity or attendance at sports events.  
+- Reads event data from **MongoDB** (location, start time, etc.).  
+- Logs proximity/attendance incidents in **MongoDB**.  
+- Notifies the user via an external **Push Service** when conditions match.
 
 #### API Contract
 
-> **Inbound** (invoked by the Unified API Layer or via a pub/sub topic):
+> **Inbound** (from the Unified API Layer or a pub/sub queue):
 ```plaintext
-1) processLocationUpdate(userId: string, locationData: any, timestamp: Date) => void
-   - Processes incoming location/time data from the user.
-   - Reads event info from the Real-Time DB to check if the user is near/attending.
-   - Publishes any relevant “proximity” or “attendance” messages internally.
+1) processLocationUpdate(userId: string, locationData: any, timestamp: Date)
+   - Checks MongoDB for event details, decides proximity/attendance status.
 ```
 
-> **Outbound** (to Real-Time DB and Push Service):
+> **Outbound** (to MongoDB and Push Service):
 ```plaintext
-2) recordProximityIncident(userId: string, eventId: string) => void
-   - Writes a proximity log to the Real-Time DB (e.g., "incidents/proximity/...").
-
-3) recordAttendanceIncident(userId: string, eventId: string) => void
-   - Writes an attendance log to the Real-Time DB (e.g., "incidents/attendance/...").
-
-4) sendNotification(userId: string, notificationData: any) => void
-   - Invokes the external Push Service to alert the user of proximity or attendance triggers.
-   - Includes minimal data: user identifier and message content.
+2) recordProximityIncident(userId: string, eventId: string)
+3) recordAttendanceIncident(userId: string, eventId: string)
+4) sendNotification(userId: string, notificationData: any)
 ```
 
-> **Asynchronous Nature:**  
-- This processor may run as a **real-time service** subscribed to an internal queue/topic (e.g., published by the Unified API whenever a user sends location updates).
+> **Database Access**  
+> - Reads event data from **MongoDB**.  
+> - Writes incidents (proximity, attendance) back to **MongoDB**.
 
 ---
 
-### 6. Push Service (External)
+### 6. Real-Time Event Processor  
+*(**Real-time Processing Service** that pushes new events to users via WebSockets)*
 
 **Purpose**  
-- External push mechanism (e.g., via Firebase) for sending notifications to user devices.  
-- Not controlled by our backend, so we define a minimal “interface” for how we call it.
+- Establishes WebSocket connections with the mobile app (or other frontends) to send newly registered or updated sporting events in real time.  
+- **Listens** to changes in the **MongoDB** `events` collection (e.g., via change streams or other triggers).  
+- Broadcasts relevant updates (e.g., newly created events) to all subscribed clients.
+
+#### API Contract
+
+> **Inbound**  
+- The **Unified API Layer** (or a separate endpoint in the Django monolith) upgrades a request to a **WebSocket** connection, allowing the user (mobile app) to **subscribe** to real-time event notifications.  
+- Internally, the Real-Time Event Processor monitors MongoDB changes to detect new or updated events.
+
+```plaintext
+1) subscribeToEvents(userId: string, socketConnection: WebSocket)
+   - Called when the user’s client opens a WebSocket to the Real-Time Event Processor.
+   - The user may send subscription parameters (e.g., event filters).
+```
+
+> **Outbound**  
+```plaintext
+2) pushNewEvent(eventData: any)
+   - Broadcasts a newly created event (or updated event info) to all subscribed WebSocket clients.
+```
+
+> **Database Access**  
+- **No direct writes** to the database in many cases. It primarily *listens* to MongoDB changes (read operations) and forwards them in real time via WebSockets.  
+- May optionally log or track subscriptions in MongoDB, depending on needs.
+
+---
+
+### 7. Push Service (External)
+
+**Purpose**  
+- Provides external push notifications to users (e.g., prompting them to attend or bet on an event).  
+- We do not implement this in-house.
 
 #### API Contract (High-Level)
 ```plaintext
-1) sendPushMessage(userToken: string, messagePayload: any) => void
-   - Called by internal modules (e.g., Location/Time-Based Event Processor) with the user's device token and message content.
-   - The push service handles actual delivery to the user’s mobile device.
+1) sendPushMessage(userToken: string, messagePayload: any)
 ```
 
 ---
 
-### 7. Analytics & Recommendation Engine  
-*(**Batch/Stream Processing Service**, runs nightly or on a schedule)*
+### 8. Analytics & Recommendation Engine  
+*(**Batch/Stream Processing Service**, scheduled nightly or periodically)*
 
 **Purpose**  
-- Periodically ingests data from the ACID DB (bets, users) and Real-Time DB (location incidents, events) to compute:
-  - Recommended bets per user.
-  - Metrics such as conversion rate and total attendance.
-- Stores the results back to the Real-Time Database.
+- Ingests data from **PostgreSQL** (bets, user data) and **MongoDB** (events, incidents).  
+- Generates recommended bets, attendance metrics, conversion rates, etc.  
+- Writes results (recommended bets, analytics) back into **MongoDB** for near real-time access.
 
 #### API Contract
 
-> **Inbound** (internal scheduling or manual trigger):
+> **Inbound** (e.g., cron job or scheduler):
 ```plaintext
-1) runDailyAnalytics() => void
-   - Main entry point invoked by a scheduler (cron-like job).
-   - Reads data from the ACID & Real-Time DB, runs calculations, then persists results.
+1) runDailyAnalytics()
+   - Main entry point for analytics tasks.
 ```
 
-> **Outbound** (to Real-Time DB):
+> **Outbound** (to MongoDB):
 ```plaintext
-2) storeRecommendations(userId: string, recommendations: any) => void
-   - Writes recommended bets data for a user to the Real-Time DB (e.g., "recommendedBets/<userId>").
-
-3) storeMetrics(metrics: any) => void
-   - Writes aggregated metrics (e.g., attendance counts, conversion rates) back to the Real-Time DB 
-     (e.g., "analytics/metrics").
+2) storeRecommendations(userId: string, recommendations: any)
+3) storeMetrics(metrics: any)
 ```
+
+> **Database Access**  
+> - Reads from **PostgreSQL** (ACID data) and **MongoDB** (events/incidents).  
+> - Writes new recommended bets or metrics into **MongoDB**.
 
 ---
 
-### 8. Bet Management Module (Core Business Logic Service)
+### 9. Bet Management Module (Core Business Logic Service)
 
 **Purpose**  
-- Manages all **bet**-related operations: listing events, placing bets, retrieving bet history, etc.  
-- Synchronously called by the **Unified API Layer** for each user request.  
-- Interacts with both:  
-  - **ACID DB** for transactional bet creation, updates, and user balances.  
-  - **Real-Time DB** for reading events or recommended bets references.
+- Manages bet-centric operations (listing events, placing bets, retrieving bet history).  
+- Called synchronously by the **Unified API Layer**.  
+- Integrates with:  
+  - **PostgreSQL** for bets and user balances (transactional).  
+  - **MongoDB** for real-time event status or recommended bets.
 
 #### API Contract
 
 > **Inbound** (from the Unified API Layer):
 ```plaintext
 1) listEvents(filterParams: any) => Promise<any[]>
-   - Returns a list of upcoming events (optionally filtered by date, team, location, etc.).
-   - Internally reads Real-Time DB references (or a mix with the ACID DB if events are stored there).
+   - Fetches upcoming events from MongoDB.
 
 2) listRecommendedBets(userId: string, filterParams: any) => Promise<any[]>
-   - Retrieves recommended bets for a user from the Real-Time DB (e.g., "recommendedBets/<userId>").
-   - Optionally applies filtering or sorting.
+   - Reads from MongoDB (recommendedBets collection).
 
 3) placeBet(userId: string, betInfo: any) => Promise<BetConfirmation>
-   - Creates a new bet transaction (ACID DB).
-   - Deducts the user balance, inserts the bet record, and returns a confirmation (bet ID, status).
+   - Creates a bet (ACID transaction in PostgreSQL).
 
 4) getBetHistory(userId: string) => Promise<any[]>
-   - Queries the ACID DB for past bets (SELECT).
-   - Returns minimal data (bet IDs, outcomes).
+   - Queries bet records in PostgreSQL.
 
 5) getBetDetails(betId: string) => Promise<any>
-   - Returns detailed information for a specific bet (e.g., stake, odds, result) from the ACID DB.
+   - Retrieves a single bet’s details from PostgreSQL.
 
 6) createOrUpdateEvent(eventInfo: any) => Promise<string>
-   - (Optional) Used for administrative or scheduled tasks to create/update event records in both the ACID DB and Real-Time DB.
-   - Returns the event ID.
+   - (Optional) For admin tasks to add minimal event data in PostgreSQL + full details in MongoDB.
 ```
+
+> **Database Access**  
+> - Django ORM for PostgreSQL (bets, users, minimal event data).  
+> - MongoDB driver for real-time event details or recommended bets.
 
 ---
 
-### 9. User Management Module (Support Service)
+### 10. User Management Module (Support Service)
 
 **Purpose**  
-- Handles standard user CRUD operations (profiles, preferences) separate from authentication.  
-- Synchronously called by the **Unified API Layer** for user-related requests (e.g., updating profiles).  
-- Stores user information in the ACID DB (and optionally in the Real-Time DB if needed).
+- Handles standard user CRUD (profiles, preferences) aside from authentication.  
+- Invoked by the **Unified API Layer** for user-related actions.  
+- Stores user data in **PostgreSQL** (and in MongoDB if additional real-time user data is required).
 
 #### API Contract
 
 > **Inbound** (from the Unified API Layer):
 ```plaintext
-1) createUser(userData: any) => Promise<UserID>
-   - Creates a user record in the ACID DB (and, if relevant, in the Real-Time DB).
-
+1) createUser(userData: any) => Promise<string>
 2) getUser(userId: string) => Promise<any>
-   - Retrieves user information from the ACID DB.
-
 3) updateUser(userId: string, userData: any) => Promise<void>
-   - Updates user information in the ACID DB.
-
 4) deleteUser(userId: string) => Promise<void>
-   - Removes the user record from the ACID DB (and any references in the Real-Time DB).
 ```
+
+> **Database Access**  
+> - PostgreSQL (main user table via Django ORM).
 
 ---
 
-### 10. User Authentication Service (External)
+### 11. User Authentication Service (External)
 
 **Purpose**  
-- Provided by Firebase, this service handles registration, login, and token issuance.  
-- We do not implement it ourselves; we only define how to integrate with it.
+- External service for user sign-up, login, and token management (e.g., OAuth, JWT).  
+- Not implemented internally.
 
 #### API Contract (High-Level)
 ```plaintext
 1) POST /auth/register 
-   - Firebase endpoint to create new user credentials.
-   - Returns an auth token or user ID upon success.
-
 2) POST /auth/login 
-   - Firebase endpoint to validate credentials and return a session token.
-
 3) verifyToken(token: string) => Promise<AuthUser>
-   - Firebase method to verify the authenticity of a JWT or similar credential.
-   - Typically used internally by the Unified API Layer to authorize requests.
 ```
 
 ---
 
-### 11. Unified API Layer (API Gateway)
+### 12. Unified API Layer (API Gateway)
 
 **Purpose**  
-- Serves as the *entry point* for all **user-facing HTTP/HTTPS** calls.  
-- Forwards requests to the **Bet Management Module** or **User Management Module**.  
-- Relays location updates to the **Location/Time-Based Event Processor** when needed.  
-- Delegates authentication to Firebase (via token verification) as requests arrive.
+- The **entry point** for all user-facing HTTP/HTTPS calls.  
+- Routes requests to **Bet Management** and **User Management** modules.  
+- Forwards location updates to the **Location/Time-Based Event Processor**.  
+- May also help establish or route WebSocket connections to the **Real-Time Event Processor**.  
+- Delegates token verification to the **External Authentication Service**.
 
 #### API Contract
 
-> **Inbound** (from Mobile App / User):
+> **Inbound** (from Mobile App / Frontend):
 ```plaintext
 1) POST /users
-   - Creates a user (invokes User Management Module's createUser).
-
 2) GET /users/{userId}
-   - Retrieves user info (invokes User Management Module's getUser).
-
 3) PUT /users/{userId}
-   - Updates user info (invokes User Management Module's updateUser).
-
 4) DELETE /users/{userId}
-   - Deletes a user (invokes User Management Module's deleteUser).
 
 5) GET /events
-   - Returns upcoming events (invokes Bet Management Module's listEvents).
-
 6) GET /events/recommended
-   - Returns recommended bets for the authenticated user (invokes Bet Management Module's listRecommendedBets).
 
 7) POST /bets
-   - Places a bet (invokes Bet Management Module's placeBet).
-
 8) GET /bets
-   - Retrieves bet history (invokes Bet Management Module's getBetHistory).
-
 9) GET /bets/{betId}
-   - Retrieves details for a specific bet (invokes Bet Management Module's getBetDetails).
 
 10) POST /location
-   - Receives user location/time data (for geofencing).
-   - Forwards data to the Location/Time-Based Event Processor (e.g., processLocationUpdate).
+   - Sends location/time data to the Location/Time-Based Event Processor.
+
+11) WS /realtime
+   - (Optional) Upgrades to a WebSocket for real-time event updates, connecting to the Real-Time Event Processor.
 ```
 
-> **Outbound:**  
-- This layer simply orchestrates requests to internal modules and returns HTTP responses to the client.
+> **Database Access**  
+> - The API Layer does **not** directly access databases; it calls internal modules, which perform SQL/NoSQL queries.
 
 ---
 
-### 12. User (Mobile App)
+### 13. User (Mobile App)
 
 **Purpose**  
-- Interacts with the **Unified API Layer** over HTTPS and synchronizes with the **Real-Time Database** (via Firebase).  
+- Communicates with the **Unified API Layer** for synchronous requests (HTTP/HTTPS).  
+- Maintains real-time/near real-time updates through the **Real-Time Event Processor** (WebSockets).  
 - Receives push notifications from the **Push Service**.
 
-#### Key Interactions (Not a Strict API)
-1. **Login/Register** – Uses Firebase Auth endpoints (`/auth/login`, `/auth/register`).
-2. **View/Filter Events** – Calls `GET /events` on the Unified API; also syncs with the Real-Time DB for live updates.
-3. **View Recommended Bets** – Calls `GET /events/recommended`; automatically updated if Real-Time DB contains a recommended bets node for the user.
-4. **Place a Bet** – Calls `POST /bets`.
-5. **View Bet History** – Calls `GET /bets` and `GET /bets/{betId}`.
-6. **Send Location Updates** – Calls `POST /location` frequently or streams location data (implementation-specific).
+#### Key Interactions
+1. **Login/Register** – Uses the **External Auth Service** for credential management.  
+2. **View/Filter Events** – Calls `GET /events` or stays subscribed to the Real-Time Event Processor for new events.  
+3. **View Recommended Bets** – Calls `GET /events/recommended` or listens for updates in real time if needed.  
+4. **Place a Bet** – Calls `POST /bets` (transaction handled in PostgreSQL).  
+5. **View Bet History** – Calls `GET /bets` and `GET /bets/{betId}`.  
+6. **Send Location Updates** – Calls `POST /location` to facilitate proximity/attendance checks.  
+7. **Real-Time Updates** – Opens a WebSocket connection (`WS /realtime`) to receive new event notifications from the Real-Time Event Processor.
 
 ---
 
-## Asynchronous or Background Processes
-
-The following components operate outside the direct request/response cycle:
+## Asynchronous / Background Processes
 
 1. **Sports Data Integration Module**  
-   - Runs on a scheduled interval to poll external sports data providers.  
-   - Receives asynchronous **webhooks** from providers for live events.
+   - Polls external sports providers on a schedule; handles **webhook** callbacks for live events.  
+   - Updates **MongoDB** (detailed event data) and **PostgreSQL** (minimal event records) accordingly.
 
 2. **Location/Time-Based Event Processor**  
-   - Subscribed to user location events (via an internal queue or direct calls from the Unified API).  
-   - Processes real-time checks and logs results to the Real-Time DB while triggering push notifications.
+   - Receives location updates from the Unified API.  
+   - Evaluates proximity/attendance, logs to **MongoDB**, triggers push notifications.
 
-3. **Analytics & Recommendation Engine**  
-   - Executes daily or periodic batch jobs to ingest data, compute recommendations, and store metrics.
+3. **Real-Time Event Processor**  
+   - Monitors **MongoDB** for newly registered events or updates.  
+   - Pushes those changes over WebSockets to subscribed users.
+
+4. **Analytics & Recommendation Engine**  
+   - Scheduled daily ingestion of data from **PostgreSQL** and **MongoDB**.  
+   - Outputs recommended bets and analytics metrics back to **MongoDB**.
+
+---
+
+### Final Notes
+
+- This updated contract reflects a **Django-based** backend (on GCP) using **PostgreSQL** and **MongoDB**.
+- The **Real-Time Event Processor** now appears explicitly, handling WebSocket connections for **immediate** event notifications.  
+- Existing modules (Bet Management, User Management, Analytics) remain intact, but they now interact with MongoDB/PostgreSQL **via Django ORM** or MongoDB drivers instead of Firebase SDK calls.
 
 ---
 
