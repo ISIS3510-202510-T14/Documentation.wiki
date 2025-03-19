@@ -219,9 +219,7 @@ Maintains a minimal event record to support transactional integrity for bets, ev
 |----------------|---------------------|--------------------------------------|-----------------------------------------------------------------------------------------|
 | `event_id`     | UUID (or VARCHAR)  | **PK**                                | Unique event identifier in ACID DB.                                                     |
 | `rt_event_id`  | VARCHAR(...)        | (Optional, recommended)              | A pointer or reference that correlates to the MongoDB _id if the real-time DB needs it. |
-| `name`         | VARCHAR(...)        |                                      | Basic name/label of the event (e.g., “Team A vs Team B”).                               |
-| `provider_id`  | VARCHAR(...)        | (Optional)                            | ID or code referencing which sports data provider or an external event code.            |
-| `start_time`   | TIMESTAMP          |                                      | Planned start time for the event.                                                       |
+
 | `created_at`   | TIMESTAMP          | DEFAULT CURRENT_TIMESTAMP             | Timestamp when the row was created.                                                     |
 | `updated_at`   | TIMESTAMP          | On update CURRENT_TIMESTAMP           | Timestamp when the row was last updated.                                                |
 
