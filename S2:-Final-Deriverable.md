@@ -691,7 +691,7 @@ details in MongoDB.
 ### 11. User Authentication Service (External)
 
 **Purpose**  
-- External service for user sign-up, login, and token management (e.g., OAuth, JWT).  
+- External service for user sign-up, login, and token management.  
 - Not implemented internally.
 
 #### API Contract (High-Level)
@@ -1418,7 +1418,7 @@ No direct input; triggered by a scheduler (cron).
 ### 8.1 `POST /auth/register`
 
 **Purpose**  
-- Registers a new user credential in an external auth provider (e.g., OAuth, custom SSO).
+- Registers a new user credential in an external auth provider.
 
 **Input Example**  
 ```json
@@ -1755,7 +1755,7 @@ In this Flutter application, the architecture follows an enhanced MVVM (Model–
 5. **User Authentication Module (Allows User Authentication)**
    - **What**: Implement a secure login and session management system.
    - **How**:
-     - Support standard OAuth or custom username-password login.
+     - Support standard custom email-password login.
      - Maintain session tokens and encrypt sensitive data.
    - **Why**:
      - Ensures only authorized users can place bets and receive personalized prompts.
