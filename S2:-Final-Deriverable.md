@@ -1822,11 +1822,7 @@ In this Flutter application, the architecture follows an enhanced MVVM (Model–
 ---
 
 # 5. Ethics Component
-**Description:**  
-- Deliver the ethics portion as specified in the syllabus (worth up to 46 points).
-
-*(Section awaiting content...)*
-
+[Ethics video](https://youtu.be/eysiPprqtGk)
 ---
 
 
