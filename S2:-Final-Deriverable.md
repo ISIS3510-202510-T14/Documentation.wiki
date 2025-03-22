@@ -1706,6 +1706,8 @@ With this structure, our **Input/Output** formats align with the new **Django mo
 ---
 
 ## 3.7 Mobile App Diagram
+![mobile_app](https://github.com/user-attachments/assets/ad303762-fc59-4b5c-828f-a1805d3df709)
+In this Flutter application, the architecture follows an enhanced MVVM (Model–View–ViewModel) pattern that integrates multiple modules to ensure separation of concerns and maintainability. The View layer is composed of UI components (e.g., `login_screen.dart`, `home_screen.dart`, and `settings_screen.dart`) that render the interface and capture user interactions. These components are supported by dedicated ViewModels (such as `LoginViewModel`, `HomeViewModel`, and `SettingsViewModel`), which handle presentation logic, state management, and mediate between the UI and the underlying data. The Model layer encapsulates the core business data and logic through entities like the `User Model`, `Auth Model`, and `Settings Model`. To manage data operations efficiently, a Repository layer (with modules like `AuthRepository`, `DataRepository`, and `SettingsRepository`) acts as a mediator, abstracting the complexities of data fetching and updating. Finally, the Service layer, which includes components like `API Service` and `Database Service`, provides low-level functionality for network communication and database interactions. This modular design not only improves testability and scalability but also allows each component to evolve independently without affecting the overall system.
 
 ---
 
