@@ -19,7 +19,7 @@
 
 4. [List of Implemented Features (IF)](#4-list-of-implemented-features-if)
 
-5. [Ethics Component](#9-ethics-component)
+5. [Ethics Component](#5-ethics-component)
 
 
 ---
