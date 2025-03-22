@@ -24,6 +24,8 @@
 
 ---
 
+Attention: you need to place [link](https://drive.google.com/file/d/1TK2cnUhkBmLWkWDMkZoLkT6IHKaMaCtR/view?usp=drive_link ) in the android\app path of the mobile repo for it to work
+
 # 1. Business Questions (BQs)
 
 | **Business Question**                                                     | **If Yes, Then...**                                                                                                                    | **Question Type & Rationale**                                                                                                                                          |
