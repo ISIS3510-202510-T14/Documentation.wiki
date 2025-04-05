@@ -17,6 +17,8 @@
 
 ### Sprint 3
 - [Sprint 3: Home](https://github.com/ISIS3510-202510-T14/Documentation/wiki/Sprint-3)
+  - [Initial EC Scenarios](https://github.com/ISIS3510-202510-T14/Documentation/wiki/Initial-eventual-connectivity-scenarios)
+
 
 ## App Reports
 - [App Report 1](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-report)
@@ -25,5 +27,6 @@
 ## Utils
 - [Git-Branch-Management-Commands](https://github.com/ISIS3510-202510-T14/Documentation/wiki/Git-Branch-Management-Commands
 )
+
 
 
