@@ -15,6 +15,9 @@
   - [MS7: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS7)
   - [Final Deriverable S2](https://github.com/ISIS3510-202510-T14/Documentation/wiki/S2:-Final-Deriverable)
 
+### Sprint 3
+- [Sprint 3: Home](https://github.com/ISIS3510-202510-T14/Documentation/wiki/Sprint-2)
+
 ## App Reports
 - [App Report 1](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-report)
 - [App Report 2](https://github.com/ISIS3510-202510-T14/Documentation/wiki/App-Report-2)
