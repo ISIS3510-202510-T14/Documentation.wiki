@@ -1,2 +1,2 @@
 For detailed documentation and deliverables, please refer to the following item list:
- * [MS6: Deliverable](https://github.com/ISIS3510-202510-T14/Documentation/wiki/MS6)
+ * [Initial EC Scenarios](https://github.com/ISIS3510-202510-T14/Documentation/wiki/Initial-eventual-connectivity-scenarios)
