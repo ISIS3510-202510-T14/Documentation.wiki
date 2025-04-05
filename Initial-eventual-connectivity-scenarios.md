@@ -11,9 +11,21 @@
 
 ### Scenario Diagrams
 
-- **Scenario 1 Diagram:** ![Diagram 1](1.svg)
-- **Scenario 2 Diagram:** ![Diagram 2](2.svg)
-- **Scenario 3 Diagram:** ![Diagram 3](3.svg)
-- **Scenario 4 Diagram:** ![Diagram 4](4.svg)
-- **Scenario 5 Diagram:** ![Diagram 5](5.svg)
-- **Scenario 6 Diagram:** ![Diagram 6](6.svg)
+- **Scenario 1 Diagram:** 
+![1](https://github.com/user-attachments/assets/56068a11-2a3b-49dc-9d96-4c0c3b7c9ec6)
+
+- **Scenario 2 Diagram:** 
+![2](https://github.com/user-attachments/assets/3080d12f-3996-4dee-b2f1-5dc4fa299101)
+
+- **Scenario 3 Diagram:** 
+![3](https://github.com/user-attachments/assets/b292b72c-3b3f-41c5-bf43-b76bec6c28e1)
+
+- **Scenario 4 Diagram:** 
+![4](https://github.com/user-attachments/assets/0376246d-2376-4567-9575-35c74092e4c4)
+
+- **Scenario 5 Diagram:** 
+![5](https://github.com/user-attachments/assets/7b155787-2e44-4774-8be8-e31afa4eb068)
+
+- **Scenario 6 Diagram:** 
+![6](https://github.com/user-attachments/assets/31b7156d-90d2-459c-8324-bef6906ab5d8)
+
