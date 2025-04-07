@@ -26,6 +26,54 @@
 
 Attention: you need to place [link](https://drive.google.com/file/d/1TK2cnUhkBmLWkWDMkZoLkT6IHKaMaCtR/view?usp=drive_link ) in the android\app path of the mobile repo for it to work
 
+# Asignación de Issues
+
+### Backend
+
+#### Sebastián
+- **Readme Creation**
+- **Hotfixes**
+- **Real-Time Event Processor**
+- **Implement Unified API Layer (API Gateway)**
+- **Bet Management Module**
+
+#### Federico
+- **Hotfix of multiple stuff**
+- **Fix Location Processor Event Filtering & Incident Recording**
+- **Fixes: Missing 'created_at' and 'updated_at' Fields in read_record Output**
+- **ACID Database (PostgreSQL)**
+- **Real-Time Database (MongoDB)**
+- **Location/Time-Based Event Processor**
+- **Sports Data Integration Module**
+
+#### David
+- **User Management Module**
+- **Analytics & Recommendation Engine**
+
+---
+
+### Frontend
+
+#### David
+- **Hotfix: User Authentication Flow**
+- **Signup View**
+- **Login View**
+- **General: Connect Flutter project to Firebase**
+
+#### Federico
+- **Hotfix: Missing import**
+- **Matches View enhancements**
+- **Connect Matches View to Backend API**
+- **Sport Event Proximity Notification View (BQ)**
+- **Sport Event Attendance Notification View (BQ)**
+- **Feature Matches View: Matches listing**
+
+#### Sebastian
+- **Place Bet View**
+- **Nav Bar**
+
+---
+
 # 1. Business Questions (BQs)
 
 | **Business Question**                                                     | **If Yes, Then...**                                                                                                                    | **Question Type & Rationale**                                                                                                                                          |
