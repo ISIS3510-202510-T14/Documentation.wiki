@@ -35,18 +35,18 @@ These were the business questions addressed in this sprint:
   </tr>
   <tr>
     <td rowspan="2"><b>Type 1</b></td>
-    <td><b>How many times have connection errors occurred across all endpoints in the last week?</b></td>
+    <td><b>A. How many times have connection errors occurred across all endpoints in the last week?</b></td>
     <td><a href="https://github.com/ISIS3510-202510-T14/Mobile/issues/62">Mobile #62</a></td>
     <td></td>
   </tr>
   <tr>
-    <td><b>What is the average response time for key API endpoints over the last week, and are there any noticeable slowdowns?</b> [1]</td>
+    <td><b>B. What is the average response time for key API endpoints over the last week, and are there any noticeable slowdowns?</b> [1]</td>
     <td><a href="https://github.com/ISIS3510-202510-T14/Mobile/issues/63">Mobile #63</a></td>
     <td><img src="https://github.com/user-attachments/assets/aafb5d8f-8363-4f6b-ad42-a83151802cd4" alt="Response Time Chart" width="200"/></td>
   </tr>
   <tr>
     <td><b>Type 3</b></td>
-    <td><b>How many times have connection errors occurred across all endpoints in the last week?</b></td>
+    <td><b>C. How many times have connection errors occurred across all endpoints in the last week?</b></td>
     <td><a href="https://github.com/ISIS3510-202510-T14/Backend/issues/38">Backend #38</a></td>
     <td></td>
   </tr>
@@ -122,9 +122,19 @@ These were the business questions addressed in this sprint:
 
 # 4. Local Storage Strategy  
 
-- **Short-term storage**: e.g., SharedPreferences for session info  
-- **Long-term storage**: e.g., Room for offline data persistence  
-- **Data types stored**: e.g., User session, parking lot data  
+## 4.1. Short-term storage of email for use in `LoginScreen`
+
+## 4.2. Long-term storage of matches
+
+## 4.3. Long-term storage of bookmarked matches
+
+## 4.4. Long-term storage of recommended bets
+
+## 4.5 Long-term storage of bets done by user
+
+
+
+
 
 [Back to Table of Contents](#table-of-contents)  
 
