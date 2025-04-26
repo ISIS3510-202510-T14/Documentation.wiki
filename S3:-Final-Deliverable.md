@@ -26,8 +26,8 @@ This section lists the work distribution for all features delivered in this spri
 ---
 
 ### Mobile (Flutter App)
-f
-#### Sebastian
+
+#### Sebastián
 - *Business Question A - New Relic Error Logging*
 - *Bet History Screen*
 - *Local Storage for Bets done by User*
