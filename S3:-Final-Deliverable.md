@@ -26,7 +26,7 @@ This section lists the work distribution for all features delivered in this spri
 ---
 
 ### Mobile (Flutter App)
-
+f
 #### Sebastian
 - *Business Question A - New Relic Error Logging*
 - *Bet History Screen*
@@ -99,7 +99,7 @@ SQLite issues | Any catch(DatabaseException) | Schema mismatch / I/O errors | lo
 
 <hr>
 <h3>Diagram</h3>
-![Screenshot_20250426_011221](https://github.com/user-attachments/assets/57242aad-ddf5-451b-8949-3ec9ba5b0f52)
+![Screenshot_20250426_011221](https://github.com/user-attachments/assets/dc90e041-ea4f-4a82-aae5-1fbf007cebed)
 
 
 
