@@ -10,7 +10,7 @@ Thank you for your time and support throughout the project!
 # Table of Contents  
 - [1. Features Delivered](#1-features-delivered)  
 - [2. Business Questions (BQs)](#2-business-questions-bqs)  
-- [3. Connectivity Strategy](#3-eventual-connectivity-strategy)  
+- [3. Eventual Connectivity Strategy](#3-eventual-connectivity-strategy)  
 - [4. Local Storage Strategy](#4-local-storage-strategy)  
 - [5. Multi-threading Strategy](#5-multi-threading-strategy)  
 - [6. Caching Strategy](#6-caching-strategy)
