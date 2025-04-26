@@ -10,13 +10,44 @@
 ---
 
 # 1. Features Delivered  
-This section lists all the features delivered in this sprint, including those from Sprint 2.
+This section lists the work distribution for all features delivered in this sprint.
 
-| Feature | Description |
-|--------|-------------|
-| Feature 1 | _Describe the feature briefly_ |
-| Feature 2 | _Describe the feature briefly_ |
-| ... | ... |
+### Backend
+
+#### Sebastián
+- *NA*
+
+#### Federico
+- *Business Question C - Analytics on Events Attention*
+
+#### David
+- *Business Question B - Endpoint for Logging API Response Times*
+
+---
+
+### Mobile (Flutter App)
+
+#### David
+- *Business Question C - Logging on each call to Backend*
+- *EC Strategy for Login View*
+- *Local Storage for Recommended Bets*
+- *Local Storage for User Email*
+- *Firebase Credentials Persistence*
+
+#### Federico
+- *Bookmark Filter on MatchesScreen*
+- *Bookmarks Screen*
+- *Connectivity Notifier Utility*
+- *Caching Strategy for Team Images*
+- *Local Storage for Matches*
+- *Local Storage for Bookmarked Matches by User*
+
+#### Sebastian
+- *Business Question A - New Relic Error Logging*
+- *Bet History Screen*
+- *Local Storage for Bets done by User*
+- *Thread Optimization with Isolate*
+- *EC Strategy for Place Bet Screen (Use of Local Storage)*
 
 [Back to Table of Contents](#table-of-contents)  
 
@@ -52,8 +83,13 @@ These were the business questions addressed in this sprint:
   </tr>
 </table>
 
+## BQ A
+
+## BQ B
+
 [1] You can visit this dashboard on the `/analytics/metrics-dashboard/` backend endpoint.
 
+## BQ C
 
 
 
@@ -85,8 +121,8 @@ These were the business questions addressed in this sprint:
   </tr>
   <tr>
     <td>3</td>
-    <td>The user attempts to log in online by sending credentials to Firebase for authentication.</td>
-    <td>The application sends the login data to the backend. If authentication is successful, the session is initiated and the token is stored; if connectivity issues cause the authentication to fail, the user is notified and allowed to retry.</td>
+    <td>The app is started for the first time (no user has logged in so far) without an internet connection.</td>
+    <td>The application, which is on the LoginScreen, blocks>
     <td></td>
   </tr>
   <tr>
@@ -97,18 +133,6 @@ These were the business questions addressed in this sprint:
   </tr>
   <tr>
     <td>5</td>
-    <td>The user is near a sports event location.</td>
-    <td>The application detects the user's proximity to an upcoming sports event using geofencing and pushes a notification reminding them about the event.</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>6</td>
-    <td>The user is at an ongoing sports event.</td>
-    <td>Upon detecting the user's presence at the event via geolocation, the application sends a push notification featuring a bet button to encourage immediate betting actions.</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>7</td>
     <td>The user accesses the Recommended Bets section without an Internet connection.</td>
     <td>The app tries to fetch the latest recommendations from the backend; if no network is available, it shows the cached recommendations (sorted by descending date) and notifies the user of offline mode. When connectivity is restored, it syncs in the background and refreshes the view.</td>
     <td></td>
