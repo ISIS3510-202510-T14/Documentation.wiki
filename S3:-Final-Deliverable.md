@@ -124,39 +124,40 @@ You can visit this dashboard on the `/analytics/metrics-dashboard/` backend endp
     <td>1</td>
     <td>The user attempts to place a bet without an internet connection.</td>
     <td>The application notifies the user that the bet could not be processed due to connectivity issues and stores the bet amount along with the selected team. When the user returns, the information will be pre-loaded so they can manually retry the bet.</td>
-    <td></td>
+    <td><img src="https://github.com/user-attachments/assets/16ef4335-2c10-4583-8fd2-5cf25b501a40" width="300"></td>
   </tr>
   <tr>
     <td>2</td>
     <td>The user accesses the list of matches without an internet connection.</td>
     <td>The application attempts to fetch the latest data from the backend to display up-to-date information. Since there is no connection, it falls back to the most recent cached version, prioritizing the latest matches. The user is notified that offline content is being displayed.</td>
-    <td></td>
+    <td><img src="https://github.com/user-attachments/assets/138f2c5b-800b-4769-9166-4af2977a020b" width="300"></td>
   </tr>
   <tr>
     <td>3</td>
     <td>The app is started for the first time (no user has logged in so far) without an internet connection.</td>
-    <td>The application, which is on the LoginScreen, blocks the Log In and Sign Up buttons, shows offline banner and snackbar for as long as user remains offline.>
-    <td></td>
+    <td>The application, which is on the LoginScreen, blocks the Log In and Sign Up buttons, shows offline banner and snackbar for as long as user remains offline.</td>
+    <td><img src="https://github.com/user-attachments/assets/cca8cf2c-3f3c-42de-bb23-7da3db1838e4" width="300"></td>
   </tr>
   <tr>
     <td>4</td>
     <td>The user opens the application offline after having previously logged in.</td>
     <td>The application securely retrieves the stored credentials and allows offline access with limited functionality, displaying a notice about the restrictions.</td>
-    <td></td>
+    <td><img src="https://github.com/user-attachments/assets/36522891-daa9-481d-8968-8e2d9b461f65" width="300"></td>
   </tr>
   <tr>
     <td>5</td>
     <td>The user accesses the Recommended Bets section without an Internet connection.</td>
     <td>The app tries to fetch the latest recommendations from the backend; if no network is available, it shows the cached recommendations and notifies the user of offline mode. When connectivity is restored, it syncs in the background and refreshes the view.</td>
-    <td></td>
+    <td><img src="https://github.com/user-attachments/assets/2d6a1ffb-f61a-4f55-835a-74965e8d833c" width="300"></td>
   </tr>
   <tr>
     <td>6</td>
     <td>The user accesses the Matches section without an Internet connection.</td>
     <td>The app tries to fetch the latest recommendations from the backend; if no network is available, it shows the cached matches and notifies the user of offline mode. When connectivity is restored, it syncs in the background and refreshes the view.</td>
-    <td></td>
+    <td><img src="https://github.com/user-attachments/assets/290505ba-0821-4400-b6a7-956ee7a5ddb0" width="300"></td>
   </tr>
 </table>
+
 
 
 [Back to Table of Contents](#table-of-contents)  
