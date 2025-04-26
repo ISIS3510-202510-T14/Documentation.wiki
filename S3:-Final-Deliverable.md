@@ -24,12 +24,39 @@ This section lists all the features delivered in this sprint, including those fr
 
 # 2. Business Questions (BQs)  
 
-These are the key business questions we aim to address in this sprint:
+These were the business questions addressed in this sprint:
 
-1. _BQ 1_
-2. _BQ 2_
-3. _BQ 3_
-4. _BQ 4_
+<table border="1" cellspacing="0" cellpadding="5">
+  <tr>
+    <th>Type</th>
+    <th style="width: 300px;">Question</th>
+    <th>Done on</th>
+    <th>Evidence</th>
+  </tr>
+  <tr>
+    <td rowspan="2"><b>Type 1</b></td>
+    <td><b>How many times have connection errors occurred across all endpoints in the last week?</b></td>
+    <td><a href="https://github.com/ISIS3510-202510-T14/Mobile/issues/62">Mobile #62</a></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><b>What is the average response time for key API endpoints over the last week, and are there any noticeable slowdowns?</b> [1]</td>
+    <td><a href="https://github.com/ISIS3510-202510-T14/Mobile/issues/63">Mobile #63</a></td>
+    <td><img src="https://github.com/user-attachments/assets/aafb5d8f-8363-4f6b-ad42-a83151802cd4" alt="Response Time Chart" width="200"/></td>
+  </tr>
+  <tr>
+    <td><b>Type 3</b></td>
+    <td><b>How many times have connection errors occurred across all endpoints in the last week?</b></td>
+    <td><a href="https://github.com/ISIS3510-202510-T14/Backend/issues/38">Backend #38</a></td>
+    <td></td>
+  </tr>
+</table>
+
+[1] You can visit this dashboard on the `/analytics/metrics-dashboard/` backend endpoint.
+
+
+
+
 
 [Back to Table of Contents](#table-of-contents)  
 
