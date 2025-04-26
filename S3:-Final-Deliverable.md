@@ -64,10 +64,57 @@ These were the business questions addressed in this sprint:
 
 # 3. Connectivity Strategy  
 
-- **Client**: e.g., Retrofit / Volley / Axios  
-- **Backend**: e.g., Firebase Firestore REST API / Custom REST API  
-- **Communication Type**: Asynchronous using coroutines / LiveData / callbacks  
-- **Error Handling**: Describe fallback mechanisms or error messages  
+<table border="1" cellspacing="0" cellpadding="5">
+  <tr>
+    <th>Scenario ID</th>
+    <th>Event Description</th>
+    <th>System Response</th>
+    <th>Image</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>The user attempts to place a bet without an internet connection.</td>
+    <td>The application notifies the user that the bet could not be processed due to connectivity issues and stores the bet amount along with the selected team. When the user returns, the information will be pre-loaded so they can manually retry the bet.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>The user accesses the list of matches without an internet connection.</td>
+    <td>The application attempts to fetch the latest data from the backend to display up-to-date information. Since there is no connection, it falls back to the most recent cached version, prioritizing the latest matches. The user is notified that offline content is being displayed.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>The user attempts to log in online by sending credentials to Firebase for authentication.</td>
+    <td>The application sends the login data to the backend. If authentication is successful, the session is initiated and the token is stored; if connectivity issues cause the authentication to fail, the user is notified and allowed to retry.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>The user opens the application offline after having previously logged in.</td>
+    <td>The application securely retrieves the stored credentials and allows offline access with limited functionality, displaying a notice about the restrictions.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>The user is near a sports event location.</td>
+    <td>The application detects the user's proximity to an upcoming sports event using geofencing and pushes a notification reminding them about the event.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>The user is at an ongoing sports event.</td>
+    <td>Upon detecting the user's presence at the event via geolocation, the application sends a push notification featuring a bet button to encourage immediate betting actions.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>The user accesses the Recommended Bets section without an Internet connection.</td>
+    <td>The app tries to fetch the latest recommendations from the backend; if no network is available, it shows the cached recommendations (sorted by descending date) and notifies the user of offline mode. When connectivity is restored, it syncs in the background and refreshes the view.</td>
+    <td></td>
+  </tr>
+</table>
+
 
 [Back to Table of Contents](#table-of-contents)  
 
