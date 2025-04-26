@@ -1,3 +1,10 @@
+**⚠️ Important Notice: Eventual Connectivity Scenarios Deprecation**
+
+The following eventual connectivity scenarios (Scenarios 1–7 listed above) are **deprecated** and **must not be considered** for grading purposes in Sprint 3.
+
+Only the eventual connectivity (EC) scenarios explicitly described [here](https://github.com/ISIS3510-202510-T14/Documentation/wiki/S3:-Final-Deliverable#3-eventual-connectivity-strategy) should be **considered** for evaluation in Sprint 3.
+
+
 | Scenario ID | Event Description | System Response | Possible Anti-Patterns | Caching and Recovery Strategy | Storage Type | Stored Data Type |
 |-------------|-------------------|-----------------|------------------------|-------------------------------|--------------|------------------|
 | 1           | The user attempts to place a bet without an internet connection. | The application notifies the user that the bet could not be processed due to connectivity issues and stores the bet amount along with the selected team. When the user returns, the information will be pre-loaded so they can manually retry the bet. | - **#4 (Lost Content):** if the bet is not properly stored or is lost without notification.<br>- **#9 (Unexpected Result):** if the information is not presented to the user for retry. | **#3 Network fallback to cache** | SQLite (e.g., using the sqflite package) | JSON-formatted bet data (amount, selected team, etc.) |
