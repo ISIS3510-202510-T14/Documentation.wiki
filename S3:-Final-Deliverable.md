@@ -83,7 +83,24 @@ These were the business questions addressed in this sprint:
   </tr>
 </table>
 
-## BQ A
+<html><head></head><body><h2>BQ A – New Relic Error-Logging Pipeline</h2>
+<p>Campus Picks funnels <strong>runtime errors</strong> to <strong>New Relic Logs</strong> through an offline-first, batched pipeline.<br>
+Below is how it works and how to replicate it.</p>
+<hr>
+<h3> Capture → <code inline="">ErrorLogRepository.logError()</code></h3>
+
+Layer | Code location | When it fires | Example call
+-- | -- | -- | --
+HTTP failures | BackendApi, BetViewModel, MatchesViewModel, … | catch on any REST call | logError('/api/bets', 'BadStatus500')
+Connectivity | ConnectivityNotifier | ConnectivityResult.none | logError('connectivity_change', 'none')
+Background isolate | IsolateManager._sendDraft() | Failed draft POST | logError('isolate_sync', 'Timeout')
+SQLite issues | Any catch(DatabaseException) | Schema mismatch / I/O errors | logError('local_db_bets', 'MissingColumn')
+
+
+<hr>
+<h3>Diagram</h3>
+![Screenshot_20250426_011221](https://github.com/user-attachments/assets/57242aad-ddf5-451b-8949-3ec9ba5b0f52)
+
 
 
 ## BQ B
