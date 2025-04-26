@@ -7,6 +7,7 @@
 - [4. Local Storage Strategy](#4-local-storage-strategy)  
 - [5. Multi-threading Strategy](#5-multi-threading-strategy)  
 - [6. Caching Strategy](#6-caching-strategy)  
+- [7. Ethics Video](#7-ethics-video)
 
 ---
 
@@ -73,4 +74,11 @@ These are the key business questions we aim to address in this sprint:
 - **Disk caching**: OkHttp cache layer (if used)  
 - **Future plans**: e.g., LRU cache for static assets or frequent queries  
 
-[Back to Table of Contents](#table-of-contents)  
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+# 7. Ethics Video
+
+[Back to Table of Contents](#table-of-contents)
+---
