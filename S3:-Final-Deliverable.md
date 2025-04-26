@@ -61,21 +61,17 @@ These were the business questions addressed in this sprint:
   <tr>
     <th>Type</th>
     <th style="width: 300px;">Question</th>
-    <th>Done on</th>
   </tr>
   <tr>
     <td rowspan="2"><b>Type 1</b></td>
     <td><b>A. How many times have connection errors occurred across all endpoints in the last week?</b></td>
-    <td><a href="https://github.com/ISIS3510-202510-T14/Mobile/issues/62">Mobile #62</a></td>
   </tr>
   <tr>
     <td><b>B. What is the average response time for key API endpoints over the last week, and are there any noticeable slowdowns?</b> [1]</td>
-    <td><a href="https://github.com/ISIS3510-202510-T14/Mobile/issues/63">Mobile #63</a></td>
   </tr>
   <tr>
     <td><b>Type 3</b></td>
     <td><b>C. What sports events series gather the least attention from our users?</b></td>
-    <td><a href="https://github.com/ISIS3510-202510-T14/Backend/issues/38">Backend #38</a></td>
   </tr>
 </table>
 
@@ -96,13 +92,15 @@ SQLite issues | Any catch(DatabaseException) | Schema mismatch / I/O errors | lo
 
 
 ## BQ B
-The dashboard renders an "API Metrics Dashboard" that displays the average response times for different API endpoints. It includes a filter form at the top, allowing users to specify a start and end date as well as minimum and maximum response times to refine the displayed data. The table below the form dynamically lists each endpoint and its corresponding average response time, pulling the data from the backend logs database. If no data matches the filters, the table shows a message indicating that no data is available. The overall design is simple, clean, and user-friendly, making it easy to monitor API performance.
+A "API Metrics Dashboard" dashboard that displays the average response times for different API endpoints. It includes a filter form at the top, allowing users to specify a start and end date as well as minimum and maximum response times to refine the displayed data. The table below the form dynamically lists each endpoint and its corresponding average response time, pulling the data from the backend logs database. If no data matches the filters, the table shows a message indicating that no data is available. The overall design is simple, clean, and user-friendly, making it easy to monitor API performance.
 
 You can visit this dashboard on the `/analytics/metrics-dashboard/` backend endpoint.
 
 ![Metrics_Dashboard](https://github.com/user-attachments/assets/aafb5d8f-8363-4f6b-ad42-a83151802cd4)
 
 ## BQ C
+A new feature has been introduced to the analytics dashboard that visualizes betting activity by sport through a bar chart. This enhancement involves backend changes, including the addition of a `get_bet_count_by_sport` function in `views.py` that maps events to sports and counts associated bets using `Counter`, returning the data as a dictionary. The `dashboard_view` function was also updated to include this data in the context as `sport_bet_counts`. On the frontend, the dashboard now features a new "Sports attention" section containing a bar chart rendered with Chart.js, which dynamically displays data from the backend-provided `sport_bet_counts` variable.
+
 
 
 
@@ -167,6 +165,7 @@ You can visit this dashboard on the `/analytics/metrics-dashboard/` backend endp
 # 4. Local Storage Strategy  
 
 ## 4.1. Short-term storage of email for use in `LoginScreen`
+
 
 ## 4.2. Long-term storage of matches
 
