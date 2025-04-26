@@ -247,6 +247,7 @@ These changes were crucial for optimizing app performance, especially in environ
 
 
 # 8. Ethics Video
+[Ethics video](https://youtu.be/OR2GW4NKWGw)
 
 [Back to Table of Contents](#table-of-contents)
 ---
