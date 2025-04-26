@@ -182,7 +182,8 @@ SQLite issues | Any catch(DatabaseException) | Schema mismatch / I/O errors | lo
 
 ## 4.5 Long-term storage of bets done by user
 
-
+## 4.6 Short-term storage of bet placement
+* **`BetModel` Updates**: Added `isDraft` and `syncedAt` fields to track offline drafts and their sync status. Updated JSON serialization/deserialization to handle these fields (These are written into a local sql db).
 
 
 
