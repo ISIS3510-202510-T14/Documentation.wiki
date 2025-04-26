@@ -1,11 +1,21 @@
+**Some considerations before going into the review of the sprint activities:**
+We would like to highlight that the APK for the mobile application was shared with the TAs via Microsoft Teams. Therefore, we expect any source code to mainly rely on static analysis of the code.
+
+If the TAs wish to perform dynamic analysis (running the app and interacting with the backend services), we kindly ask them to reach out to one of the team members. We will provide the necessary instructions to properly set up and test the mobile app along with the associated infrastructure.
+
+Thank you for your time and support throughout the project!
+
+---
+
 # Table of Contents  
 - [1. Features Delivered](#1-features-delivered)  
 - [2. Business Questions (BQs)](#2-business-questions-bqs)  
 - [3. Connectivity Strategy](#3-connectivity-strategy)  
 - [4. Local Storage Strategy](#4-local-storage-strategy)  
 - [5. Multi-threading Strategy](#5-multi-threading-strategy)  
-- [6. Caching Strategy](#6-caching-strategy)  
-- [7. Ethics Video](#7-ethics-video)
+- [6. Caching Strategy](#6-caching-strategy)
+- [7. New Screens](#7-new-screens)  
+- [8. Ethics Video](#8-ethics-video)
 
 ---
 
@@ -166,17 +176,19 @@ A new feature has been introduced to the analytics dashboard that visualizes bet
 
 ## 4.1. Short-term storage of email for use in `LoginScreen`
 
+On `lib/presentation/screens/login_screen.dart` we implemented a functionality in `LoginScreen` to save the user's email to local storage using `shared_preferences` upon successful login and load it when the screen initializes.
 
 ## 4.2. Long-term storage of matches
+Added `MatchRepository` to handle database operations for matches, including fetching, adding, updating, and removing match records. See (`lib/data/repositories/match_repository.dart`)
 
-## 4.3. Long-term storage of bookmarked matches
+## 4.3. Long-term storage of recommended bets
+Added `RecommendedBetRepository` for managing `RecommendedBet` entities, with methods for CRUD operations. See (`lib/data/repositories/recommended_bet_repository.dart`)
 
-## 4.4. Long-term storage of recommended bets
+## 4.4 Long-term storage of bets done by user
+Added `BetRepository` to abstract database operations for `BetModel`, including methods for insertion, retrieval, updating, and deletion of bets. See (`lib/data/repositories/bet_repository.dart`)
 
-## 4.5 Long-term storage of bets done by user
-
-## 4.6 Short-term storage of bet placement
-* **`BetModel` Updates**: Added `isDraft` and `syncedAt` fields to track offline drafts and their sync status. Updated JSON serialization/deserialization to handle these fields (These are written into a local sql db).
+## 4.5 Short-term storage of bet placement
+`BetModel` Updates: Added `isDraft` and `syncedAt` fields to track offline drafts and their sync status. Updated JSON serialization/deserialization to handle these fields (These are written into a local sql db).
 
 
 
@@ -228,8 +240,13 @@ These changes were crucial for optimizing app performance, especially in environ
 [Back to Table of Contents](#table-of-contents)
 
 ---
+# 7. New Screens
 
-# 7. Ethics Video
+
+[Back to Table of Contents](#table-of-contents)
+
+
+# 8. Ethics Video
 
 [Back to Table of Contents](#table-of-contents)
 ---
