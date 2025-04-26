@@ -10,7 +10,7 @@ Thank you for your time and support throughout the project!
 # Table of Contents  
 - [1. Features Delivered](#1-features-delivered)  
 - [2. Business Questions (BQs)](#2-business-questions-bqs)  
-- [3. Connectivity Strategy](#3-connectivity-strategy)  
+- [3. Connectivity Strategy](#3-eventual-connectivity-strategy)  
 - [4. Local Storage Strategy](#4-local-storage-strategy)  
 - [5. Multi-threading Strategy](#5-multi-threading-strategy)  
 - [6. Caching Strategy](#6-caching-strategy)
@@ -119,7 +119,7 @@ A new feature has been introduced to the analytics dashboard that visualizes bet
 
 ---
 
-# 3. Connectivity Strategy  
+# 3. Eventual Connectivity Strategy  
 
 <table border="1" cellspacing="0" cellpadding="5">
   <tr>
