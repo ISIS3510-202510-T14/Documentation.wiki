@@ -1,6 +1,4 @@
-# Sprint 3 – Technical and Functional Summary  
-
-## Table of Contents  
+# Table of Contents  
 - [1. Features Delivered](#1-features-delivered)  
 - [2. Business Questions (BQs)](#2-business-questions-bqs)  
 - [3. Connectivity Strategy](#3-connectivity-strategy)  
