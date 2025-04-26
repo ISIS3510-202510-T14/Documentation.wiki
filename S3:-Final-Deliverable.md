@@ -133,23 +133,20 @@ These were the business questions addressed in this sprint:
 # 5. Multi-threading Strategy  
 <TO-DO> Section introduction
 
-## Background Synchronization Framework:
+## Background Synchronization Framework
 
-* Added `IsolateManager` in `lib/data/services/isolate_manager.dart`, a singleton that manages a background isolate for running tasks such as draft synchronization. It includes methods for initializing the isolate, enqueuing tasks, and handling inter-isolate communication. (`[lib/data/services/isolate_manager.dartR1-R98](diffhunk://#diff-bb83ccb54b61950c0a4f9add91558a98f001ccbaa4f5c96c2d6576b0133a6eb3R1-R98)`)
+* Added `IsolateManager` in `lib/data/services/isolate_manager.dart`, a singleton that manages a background isolate for running tasks such as draft synchronization. It includes methods for initializing the isolate, enqueuing tasks, and handling inter-isolate communication.
 
-* Created `BackgroundSyncService` in `lib/data/services/background_sync_service.dart` as a façade for enqueuing draft synchronization tasks to the background isolate. (`[lib/data/services/background_sync_service.dartR1-R13](diffhunk://#diff-c442c25c0682dea65be2d8e70534946ed82e22f180439c0a7fabd1e16a1aff59R1-R13)`)
+* Created `BackgroundSyncService` in `lib/data/services/background_sync_service.dart` as a façade for enqueuing draft synchronization tasks to the background isolate.
 
-## Updates to Draft Synchronization Logic:
+## Updates to Draft Synchronization Logic
 
-* Refactored `DraftSyncService` in `lib/data/services/draft_sync_service.dart` to delegate draft synchronization to the background isolate via `BackgroundSyncService`. Removed the inline HTTP POST logic and replaced the `_syncPendingDrafts` method with `_scheduleSync`, which now serializes drafts and sends them to the isolate. (`[[1]](diffhunk://#diff-885de922e96e7a8d624e348b5d80ce59bd8b1db6c0d39ac2af179f8e151a3a41L1-R19)`, `[[2]](diffhunk://#diff-885de922e96e7a8d624e348b5d80ce59bd8b1db6c0d39ac2af179f8e151a3a41L41-L83)`)
+* Refactored `DraftSyncService` in `lib/data/services/draft_sync_service.dart` to delegate draft synchronization to the background isolate via `BackgroundSyncService`. Removed the inline HTTP POST logic and replaced the `_syncPendingDrafts` method with `_scheduleSync`, which now serializes drafts and sends them to the isolate.
 
-## Application Initialization:
+## Application Initialization
 
-* Updated `main.dart` to initialize the background isolate at app startup by calling `IsolateManager().initialize()` in the `main` function. (`[[1]](diffhunk://#diff-e61eb31d013d12616f5532636a88cfa63631dda8f7829e5424e68542214d1608R1)`, `[[2]](diffhunk://#diff-e61eb31d013d12616f5532636a88cfa63631dda8f7829e5424e68542214d1608R85-R87)`)
+* Updated `main.dart` to initialize the background isolate at app startup by calling `IsolateManager().initialize()` in the `main` function.
 
-## Dependency Updates:
-
-* Added the `path` package to `pubspec.yaml` to support isolate-related functionality. (`[pubspec.yamlL28-R28](diffhunk://#diff-8b7e9df87668ffa6a04b32e1769a33434999e54ae081c52e5d943c541d4c0d25L28-R28)`)  
 
 [Back to Table of Contents](#table-of-contents)  
 
