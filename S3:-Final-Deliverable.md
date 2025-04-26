@@ -99,6 +99,8 @@ SQLite issues | Any catch(DatabaseException) | Schema mismatch / I/O errors | lo
 
 <hr>
 <h3>Diagram</h3>
+
+
 ![Screenshot_20250426_011221](https://github.com/user-attachments/assets/dc90e041-ea4f-4a82-aae5-1fbf007cebed)
 
 
