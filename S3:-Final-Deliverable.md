@@ -10,7 +10,7 @@
 ---
 
 # 1. Features Delivered  
-This section lists the work distribution for all features delivered in this sprint.
+This section lists the work distribution for all features delivered in this sprint. For reference on tasks delivered for Sprint 2, visit this [link](https://github.com/ISIS3510-202510-T14/Documentation/wiki/S2:-Final-Deriverable#work-distribution).
 
 ### Backend
 
@@ -27,12 +27,12 @@ This section lists the work distribution for all features delivered in this spri
 
 ### Mobile (Flutter App)
 
-#### David
-- *Business Question C - Logging on each call to Backend*
-- *EC Strategy for Login View*
-- *Local Storage for Recommended Bets*
-- *Local Storage for User Email*
-- *Firebase Credentials Persistence*
+#### Sebastian
+- *Business Question A - New Relic Error Logging*
+- *Bet History Screen*
+- *Local Storage for Bets done by User*
+- *Thread Optimization with Isolate*
+- *EC Strategy for Place Bet Screen (Use of Local Storage)*
 
 #### Federico
 - *Bookmark Filter on MatchesScreen*
@@ -42,12 +42,12 @@ This section lists the work distribution for all features delivered in this spri
 - *Local Storage for Matches*
 - *Local Storage for Bookmarked Matches by User*
 
-#### Sebastian
-- *Business Question A - New Relic Error Logging*
-- *Bet History Screen*
-- *Local Storage for Bets done by User*
-- *Thread Optimization with Isolate*
-- *EC Strategy for Place Bet Screen (Use of Local Storage)*
+#### David
+- *Business Question C - Logging on each call to Backend*
+- *EC Strategy for Login View*
+- *Local Storage for Recommended Bets*
+- *Local Storage for User Email*
+- *Firebase Credentials Persistence*
 
 [Back to Table of Contents](#table-of-contents)  
 
