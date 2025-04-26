@@ -10,7 +10,7 @@
 ---
 
 # 1. Features Delivered  
-This section lists the work distribution for all features delivered in this sprint. For reference on tasks delivered for Sprint 2, visit this [link](https://github.com/ISIS3510-202510-T14/Documentation/wiki/S2:-Final-Deriverable#work-distribution).
+This section lists the work distribution for all features delivered in this sprint. For reference on tasks delivered for Sprint 2 visit this [link](https://github.com/ISIS3510-202510-T14/Documentation/wiki/S2:-Final-Deriverable#work-distribution).
 
 ### Backend
 
