@@ -14,7 +14,7 @@ Thank you for your time and support throughout the project!
 - [4. Local Storage Strategy](#4-local-storage-strategy)  
 - [5. Multi-threading Strategy](#5-multi-threading-strategy)  
 - [6. Caching Strategy](#6-caching-strategy)
-- [7. New Screens](#7-new-screens)  
+- [7. New Functionalities](#7-new-functionalities-not-covered-above)
 - [8. Ethics Video](#8-ethics-video)
 
 ---
@@ -240,11 +240,33 @@ These changes were crucial for optimizing app performance, especially in environ
 [Back to Table of Contents](#table-of-contents)
 
 ---
-# 7. New Screens
+# 7. New Functionalities
+We will explain some of the new functionalities developed in this sprint that have been so far not thoroughly covered above.
+## Bookmark Support
+In the Matches Screen:
 
+1. Each match card has a star icon at the top.
+2. Tapping the star bookmarks the match (highlighting the star).
+3. The AppBar has a star button too; tapping it filters the list to show only bookmarked matches.
+
+This lets users easily track and access their favorite or important games without scrolling through all matches.
+
+<img src="https://github.com/user-attachments/assets/a2d50e54-7b35-4852-a2bf-807be1582c04" width="400"/>
+
+## User Bet History
+This is the "My Bets" screen of our mobile app.
+It lists the user's placed bets, each bet is marked as "PLACED" with a purple label on a card showing:
+1. The match (e.g., Santo Andre W vs Sao Jose W),
+2. The team the user bet on,
+3. The odds,
+4. The stake amount,
+5. And the placement date and time.
+
+<img src="https://github.com/user-attachments/assets/f7479778-5d3e-42a0-a797-0d788da814e9" width="400"/>
 
 [Back to Table of Contents](#table-of-contents)
 
+---
 
 # 8. Ethics Video
 [Ethics video](https://youtu.be/OR2GW4NKWGw)
