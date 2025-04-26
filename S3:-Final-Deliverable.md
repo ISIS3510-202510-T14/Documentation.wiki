@@ -83,77 +83,7 @@ These were the business questions addressed in this sprint:
   </tr>
 </table>
 
-<html><head></head><body><pre><code class="language-markdown">## BQ A – New Relic Error-Logging Pipeline  
-*(owner – Sebastián)*  
-
-Campus Picks pushes **runtime errors** to New Relic’s Log API without ever blocking the UI.  
-Below is the end-to-end flow, followed by setup instructions and code references.
-
----
-
-### 1 ️⃣ Capture ➜ `ErrorLogRepository.logError()`
-
-| Layer | Where it lives | When it fires | Payload |
-|-------|----------------|---------------|---------|
-| **HTTP** | `BackendApi`, `BetViewModel`, `MatchesViewModel`, … | Any `catch` on REST calls | `endpoint`, `error_type`, timestamp |
-| **Connectivity** | `ConnectivityNotifier` | `ConnectivityResult.none` or API failure | `"connectivity_change"` |
-| **Background isolate** | `IsolateManager._sendDraft()` | Failed bet-draft POST | `"isolate_sync"` |
-| **Local DB** | Anywhere `DatabaseException` is trapped | DB schema mismatch, etc. | `"local_db_*"` |
-
-All of them call:
-
-```dart
-await ErrorLogRepository().logError('/api/bets', 'BadStatus500');
-</code></pre>
-<p>which simply inserts a row into the <strong><code inline="">error_logs</code></strong> table created in <strong><code inline="">DatabaseHelper</code> v5</strong>.</p>
-<hr>
-<h3>2 ️⃣ Persist locally (SQLite)</h3>
-<pre><code class="language-sql">CREATE TABLE error_logs (
-  id         INTEGER PRIMARY KEY AUTOINCREMENT,
-  endpoint   TEXT    NOT NULL,
-  error_type TEXT    NOT NULL,
-  timestamp  TEXT    NOT NULL
-);
-</code></pre>
-<p><em>Why local first?</em><br>
-<em>•</em> Works offline<br>
-<em>•</em> Fast (no HTTP in the hot path)<br>
-<em>•</em> Lets us batch &amp; de-duplicate before shipping</p>
-<hr>
-<h3>3 ️⃣ Background upload ➜ <code inline="">UploadService.uploadErrorLogs()</code></h3>
-<pre><code class="language-dart">final payload = [
-  {
-    'common': { 'attributes': { 'app': 'CampusPicks', 'env': 'prod' } },
-    'logs': logs.map((row) =&gt; {
-      'type'     : 'conn_errors',
-      'timestamp': row['timestamp'],
-      'message'  : row['error_type'],
-      'endpoint' : row['endpoint'],
-    }).toList()
-  }
-];
-
-await http.post(
-  Uri.https('log-api.newrelic.com', '/log/v1'),
-  headers: {
-    'Api-Key'      : dotenv.env['NEW_RELIC_USER_LICENSE']!,
-    'Content-Type' : 'application/json',
-  },
-  body: jsonEncode(payload),
-);
-</code></pre>
-<h3>Trigger mechanisms</h3>
-
-Mechanism | File | Frequency | Conditions
--- | -- | -- | --
-Workmanager task | main.dart → callbackDispatcher() | every 24 h | device online
-App launch (temp) | main.dart | once | none
-(Optional) user tap | future settings screen | on demand | none
-
-
-<hr>
-<h3>Diagram</h3>
-![Screenshot_20250426_011221](https://github.com/user-attachments/assets/2b4a37df-3f81-402e-a3f3-54f1875e2958)
+## BQ A
 
 
 ## BQ B
