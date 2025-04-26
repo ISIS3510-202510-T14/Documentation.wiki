@@ -83,10 +83,9 @@ These were the business questions addressed in this sprint:
   </tr>
 </table>
 
-<html><head></head><body><h2>BQ A – New Relic Error-Logging Pipeline</h2>
-<p>Campus Picks funnels <strong>runtime errors</strong> to <strong>New Relic Logs</strong> through an offline-first, batched pipeline.<br>
-Below is how it works and how to replicate it.</p>
-<hr>
+## BQ A 
+Campus Picks funnels runtime errors to New Relic Logs through an offline-first batched pipeline. It works and looks on the way presented below:
+
 <h3> Capture → <code inline="">ErrorLogRepository.logError()</code></h3>
 
 Layer | Code location | When it fires | Example call
@@ -96,18 +95,16 @@ Connectivity | ConnectivityNotifier | ConnectivityResult.none | logError('connec
 Background isolate | IsolateManager._sendDraft() | Failed draft POST | logError('isolate_sync', 'Timeout')
 SQLite issues | Any catch(DatabaseException) | Schema mismatch / I/O errors | logError('local_db_bets', 'MissingColumn')
 
-
-<hr>
-<h3>Diagram</h3>
-
-
 ![Screenshot_20250426_011221](https://github.com/user-attachments/assets/dc90e041-ea4f-4a82-aae5-1fbf007cebed)
 
 
 
 ## BQ B
+The dashboard renders an "API Metrics Dashboard" that displays the average response times for different API endpoints. It includes a filter form at the top, allowing users to specify a start and end date as well as minimum and maximum response times to refine the displayed data. The table below the form dynamically lists each endpoint and its corresponding average response time, pulling the data from the backend logs database. If no data matches the filters, the table shows a message indicating that no data is available. The overall design is simple, clean, and user-friendly, making it easy to monitor API performance.
 
-[1] You can visit this dashboard on the `/analytics/metrics-dashboard/` backend endpoint.
+You can visit this dashboard on the `/analytics/metrics-dashboard/` backend endpoint.
+
+![Metrics_Dashboard](https://github.com/user-attachments/assets/aafb5d8f-8363-4f6b-ad42-a83151802cd4)
 
 ## BQ C
 
