@@ -122,7 +122,7 @@ These were the business questions addressed in this sprint:
   <tr>
     <td>3</td>
     <td>The app is started for the first time (no user has logged in so far) without an internet connection.</td>
-    <td>The application, which is on the LoginScreen, blocks>
+    <td>The application, which is on the LoginScreen, blocks the Log In and Sign Up buttons, shows offline banner and snackbar for as long as user remains offline.>
     <td></td>
   </tr>
   <tr>
@@ -134,7 +134,13 @@ These were the business questions addressed in this sprint:
   <tr>
     <td>5</td>
     <td>The user accesses the Recommended Bets section without an Internet connection.</td>
-    <td>The app tries to fetch the latest recommendations from the backend; if no network is available, it shows the cached recommendations (sorted by descending date) and notifies the user of offline mode. When connectivity is restored, it syncs in the background and refreshes the view.</td>
+    <td>The app tries to fetch the latest recommendations from the backend; if no network is available, it shows the cached recommendations and notifies the user of offline mode. When connectivity is restored, it syncs in the background and refreshes the view.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>The user accesses the Matches section without an Internet connection.</td>
+    <td>The app tries to fetch the latest recommendations from the backend; if no network is available, it shows the cached matches and notifies the user of offline mode. When connectivity is restored, it syncs in the background and refreshes the view.</td>
     <td></td>
   </tr>
 </table>
