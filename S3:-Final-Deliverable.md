@@ -131,7 +131,9 @@ These were the business questions addressed in this sprint:
 ---
 
 # 5. Multi-threading Strategy  
-<TO-DO> Section introduction
+To ensure that resource-intensive tasks such as draft synchronization do not block the main UI thread, we adopted a **multi-threading strategy** using Dart's `Isolate` system. This approach enables true parallelism by offloading heavy operations to a background isolate, ensuring the app remains responsive and performant even during background tasks.
+
+This strategy was critical for improving user experience, particularly in scenarios where users work offline or generate multiple drafts that require later synchronization with the backend. By decoupling synchronization from the main thread, we minimized UI freezes, enhanced reliability, and laid the groundwork for future background processing tasks.
 
 ## Background Synchronization Framework
 
@@ -152,11 +154,22 @@ These were the business questions addressed in this sprint:
 
 ---
 
-# 6. Caching Strategy  
+# 6. Caching Strategy
 
-- **In-memory caching**: e.g., ViewModel state holders  
-- **Disk caching**: OkHttp cache layer (if used)  
-- **Future plans**: e.g., LRU cache for static assets or frequent queries  
+To improve user experience and performance when displaying team logos in match cards, we implemented an **image caching strategy** using the `cached_network_image` package. This approach leverages **network-level caching with disk persistence**, meaning that once an image is fetched, it is stored locally and reused for subsequent loads—eliminating the need to repeatedly download the same image.
+
+These changes were crucial for optimizing app performance, especially in environments with limited connectivity or frequent match updates. By replacing static `Image.asset` calls with `CachedNetworkImage`, we enabled smoother UI rendering, added placeholder and error image handling, and significantly reduced the app’s bandwidth usage during image loading.
+
+## Enhancements to team logo handling:
+
+* `lib/data/models/match_model.dart`: Added `logoTeamA` and `logoTeamB` fields to the `MatchModel` class, defaulting to specific URLs or fallback images if not provided.
+* `lib/presentation/widgets/finished_match_card.dart`, `lib/presentation/widgets/live_match_card.dart`, `lib/presentation/widgets/match_card.dart`: Replaced `Image.asset` with `CachedNetworkImage` for team logos, enabling smooth loading with placeholders and error handling.
+* `pubspec.yaml` Added the `cached_network_image` dependency to support the new image loading mechanism.
+
+## Minor updates and cleanups:
+
+* `lib/data/repositories/favorite_repository.dart`: Added mapping of `home_logo` and `away_logo` fields to `mutableRow` to support the new logo structure.
+* `lib/presentation/viewmodels/matches_view_model.dart`: Updated fallback logos for demo matches to use URLs instead of local assets.
 
 [Back to Table of Contents](#table-of-contents)
 
