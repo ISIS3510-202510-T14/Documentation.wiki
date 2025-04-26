@@ -46,7 +46,7 @@ These were the business questions addressed in this sprint:
   </tr>
   <tr>
     <td><b>Type 3</b></td>
-    <td><b>C. How many times have connection errors occurred across all endpoints in the last week?</b></td>
+    <td><b>C. What sports events series gather the least attention from our users?</b></td>
     <td><a href="https://github.com/ISIS3510-202510-T14/Backend/issues/38">Backend #38</a></td>
     <td></td>
   </tr>
