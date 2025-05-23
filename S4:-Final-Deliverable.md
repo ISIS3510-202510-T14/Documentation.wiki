@@ -123,9 +123,20 @@ _Single-pass bucketing_ is a micro-optimisation because it tweaks just a few sta
 - **Complexity** – stays **O(n)**; logic still traverses the list once, only redundant passes are removed.
 - **Benefit** – two extra list scans and three temporary lists are eliminated, cutting CPU time and allocations during every fetch.
 
-**Profiler screenshots**
+** Screenshots Before Micro-optimisations: **
 
-![[Pasted image 20250522193854.png]]
+![image](https://github.com/user-attachments/assets/760e5a8f-1f94-4c80-9cc8-0a639153f750)
+
+![image](https://github.com/user-attachments/assets/da919fe1-a9d5-4d5f-a63f-61317bbee7b4)
+
+** Screenshots After Micro-optimisations:
+
+![image](https://github.com/user-attachments/assets/b4103ac0-3d3e-4c91-afb9-219011ce2d70)
+
+![image](https://github.com/user-attachments/assets/1d563659-049b-4416-942d-f0d01864b25a)
+
+
+
 
 | Metric (Flutter DevTools)                                                 | **Before** (screens 1 & 2) | **After** (screens 3 & 4) | Δ / Improvement  |
 | ------------------------------------------------------------------------- | -------------------------- | ------------------------- | ---------------- |
@@ -136,6 +147,8 @@ _Single-pass bucketing_ is a micro-optimisation because it tweaks just a few sta
 
 
 ## 2. Android Notifications
+
+
 
 ```diff
 
@@ -276,6 +289,13 @@ _Single-pass bucketing_ is a micro-optimisation because it tweaks just a few sta
 This confined, statement-level change that removes redundant object creation—without altering design or architecture—fits the formal definition of a micro-optimisation.
 
 
+** Screenshots Before Micro-optimisations: **
+![image](https://github.com/user-attachments/assets/a5838cb5-ba72-4fa9-a93c-38a10f01eafe)
+
+
+** Screenshots After Micro-optimisations: **
+![image](https://github.com/user-attachments/assets/13070168-8276-4d09-9293-1d256c6664d2)
+
 
 | Profiling target                             | Before (ms) | After (ms) | Improvement |
 | -------------------------------------------- | ----------: | ---------: | ----------: |
@@ -318,12 +338,21 @@ This confined, statement-level change that removes redundant object creation—w
 - `itemExtent` avoids per-item height measurement during scroll, and `cacheExtent` instructs the engine to build a handful of off-screen items in advance.
 - Net effect: less layout work and smoother scrolling with zero impact on app logic—precisely the intent of a micro-level performance tweak.
 
+** Screenshots Before Micro-optimisations: **
+![image](https://github.com/user-attachments/assets/43968521-40be-4a3d-94d9-2074e44e1314)
+
+** Screenshots After Micro-Optimisations: **
+![image](https://github.com/user-attachments/assets/bea22745-a3e0-4cee-a212-dcd2bee06abd)
+
 
 | Metric                           | Before (`ListView.builder`) | After (`itemExtent` + `cacheExtent`) | Δ     |
 | -------------------------------- | --------------------------- | ------------------------------------ | ----- |
 | **Avg UI frame time**            | ~12 ms                      | ~8 ms                                | −33 % |
 | **Jank frames (>16 ms) in 30 s** | 10–12 spikes                | 1–2 spikes                           | −83 % |
 | **Effective FPS**                | ~59 FPS                     | ~60 FPS                              |       |
+
+
+
 
 
 ## **Batch insertion for Recommended Bet persistence & Constant-time favourite look-ups**
@@ -336,7 +365,7 @@ This confined, statement-level change that removes redundant object creation—w
 ![image](https://github.com/user-attachments/assets/51d7f2df-dc6c-421e-a798-28fbda1416eb)
 ![image](https://github.com/user-attachments/assets/03b1ccbc-7d66-475f-9648-a0f0a298a2f8)
 
-**Results: **
+** Results: **
 
 | Metric                                                    | Baseline | After        | Δ       |
 | --------------------------------------------------------- | -------- | ------------ | ------- |
