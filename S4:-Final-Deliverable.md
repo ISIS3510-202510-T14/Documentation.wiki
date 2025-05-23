@@ -123,13 +123,13 @@ _Single-pass bucketing_ is a micro-optimisation because it tweaks just a few sta
 - **Complexity** – stays **O(n)**; logic still traverses the list once, only redundant passes are removed.
 - **Benefit** – two extra list scans and three temporary lists are eliminated, cutting CPU time and allocations during every fetch.
 
-** Screenshots Before Micro-optimisations: **
+**Screenshots Before Micro-optimisations:**
 
 ![image](https://github.com/user-attachments/assets/760e5a8f-1f94-4c80-9cc8-0a639153f750)
 
 ![image](https://github.com/user-attachments/assets/da919fe1-a9d5-4d5f-a63f-61317bbee7b4)
 
-** Screenshots After Micro-optimisations:
+**Screenshots After Micro-optimisations:**
 
 ![image](https://github.com/user-attachments/assets/b4103ac0-3d3e-4c91-afb9-219011ce2d70)
 
@@ -289,11 +289,11 @@ _Single-pass bucketing_ is a micro-optimisation because it tweaks just a few sta
 This confined, statement-level change that removes redundant object creation—without altering design or architecture—fits the formal definition of a micro-optimisation.
 
 
-** Screenshots Before Micro-optimisations: **
+**Screenshots Before Micro-optimisations:**
 ![image](https://github.com/user-attachments/assets/a5838cb5-ba72-4fa9-a93c-38a10f01eafe)
 
 
-** Screenshots After Micro-optimisations: **
+**Screenshots After Micro-optimisations:**
 ![image](https://github.com/user-attachments/assets/13070168-8276-4d09-9293-1d256c6664d2)
 
 
@@ -338,10 +338,10 @@ This confined, statement-level change that removes redundant object creation—w
 - `itemExtent` avoids per-item height measurement during scroll, and `cacheExtent` instructs the engine to build a handful of off-screen items in advance.
 - Net effect: less layout work and smoother scrolling with zero impact on app logic—precisely the intent of a micro-level performance tweak.
 
-** Screenshots Before Micro-optimisations: **
+**Screenshots Before Micro-optimisations:**
 ![image](https://github.com/user-attachments/assets/43968521-40be-4a3d-94d9-2074e44e1314)
 
-** Screenshots After Micro-Optimisations: **
+**Screenshots After Micro-Optimisations:**
 ![image](https://github.com/user-attachments/assets/bea22745-a3e0-4cee-a212-dcd2bee06abd)
 
 
@@ -357,15 +357,15 @@ This confined, statement-level change that removes redundant object creation—w
 
 ## **Batch insertion for Recommended Bet persistence & Constant-time favourite look-ups**
 
-**Screenshots Before Micro-optimisations: **
+**Screenshots Before Micro-optimisations:**
 ![image](https://github.com/user-attachments/assets/1a2bd319-f584-4050-aac4-20b4f7eef40d)
 ![image](https://github.com/user-attachments/assets/046aba56-e045-4c4c-b5b1-26345f9c5841)
 
-** Screenshots After Micro-optimisations: **
+**Screenshots After Micro-optimisations:**
 ![image](https://github.com/user-attachments/assets/51d7f2df-dc6c-421e-a798-28fbda1416eb)
 ![image](https://github.com/user-attachments/assets/03b1ccbc-7d66-475f-9648-a0f0a298a2f8)
 
-** Results: **
+**Results:**
 
 | Metric                                                    | Baseline | After        | Δ       |
 | --------------------------------------------------------- | -------- | ------------ | ------- |
