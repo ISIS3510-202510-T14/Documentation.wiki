@@ -381,16 +381,30 @@ This confined, statement-level change that removes redundant object creation—w
 ### Sprint 2
 
 - Real-Time Betting prompt Trigger
+  - Uses geofence events and live-game status to display a lightweight “Quick Bet” overlay as soon as a user enters or approaches a stadium during a match.
+
 - Context-Aware notifications about ongoing or upcoming sports events
+  - Monitors the synced sports calendar and GPS proximity; sends push alerts for upcoming or ongoing events when the user is within 500 m of a venue.
+
 - Smart Bet Recommendations identifying repeated bets on the same team and generate personalized bet recommendations
+  - Counts a user’s repeated bets per team and surfaces a “Recommended for you” card before that team’s next fixture, based solely on their bet history.
+
 - User authentication 
+  - Secure email/password signup and login with token-based session management, persisting credentials in encrypted local storage.
+
 - External Sports Calendar integration
-- Bet selection a& Bet Slip Confirmation
+  - Fetches and merges varsity schedules from third-party APIs into the in-app calendar on a daily sync, keeping all game times up to date.
+
+- Bet selection & Bet Slip Confirmation
+  - Tapping a match opens a slip where users pick odds and wager details; a single “Confirm” tap stores the bet locally and queues it for sync when online.
 
 ### Sprint 3
 
  -  Bookmark support for favorite matches.
- - User bet History
+  - Allows users to “star” matches in the calendar; starred items can be filtered to locate favorite matches faster.
+  
+- User bet History
+  - Displays a  list of every wager (team, sport, date).
  
 ### Sprint 4
 
