@@ -1,5 +1,20 @@
 
-
+# Table of Contents
+- [1. Value Proposition](#1-value-proposition)  
+  - [1.1 Student-Side Value](#11-student-side-value)  
+  - [1.2 University / Athletics Value](#12-university--athletics-value)  
+  - [1.3 Sponsor & Merchant Value](#13-sponsor--merchant-value)  
+  - [1.4 Revenue Model Supported by These Metrics](#14-revenue-model-supported-by-these-metrics)  
+  - [1.5 The Data Loop in Practice](#15-the-data-loop-in-practice)  
+  - [1.6 Bottom Line](#16-bottom-line)  
+- [2. Micro-optimisations Strategies](#2-micro-optimisations-strategies)  
+- [3. Functionalities and design details](#3-functionalities-and-design-details)  
+  - [3.1 Delivered features](#31-delivered-features)  
+  - [3.2 BQ](#32-bq)  
+  - [3.3 EC Strategies](#33-ec-strategies)  
+  - [3.4 Local Storage Strategies](#34-local-storage-strategies)  
+  - [3.5 Multi-threading Strategies](#35-multi-threading-strategies)  
+  - [3.5 Caching Strategies](#35-caching-strategies)  
 
 
 
