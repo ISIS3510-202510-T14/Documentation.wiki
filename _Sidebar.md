@@ -21,6 +21,8 @@
   - [Final Deriverable S3](https://github.com/ISIS3510-202510-T14/Documentation/wiki/S3:-Final-Deliverable)
 ### Sprint 4
 - [Sprint 4: Home](https://github.com/ISIS3510-202510-T14/Documentation/wiki/Sprint-4)
+  - [Final Deliverable S4](https://github.com/ISIS3510-202510-T14/Documentation/wiki/S4:-Final-Deliverable)
+ 
 
 
 ## App Reports
