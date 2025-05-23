@@ -64,3 +64,6 @@ The same data that powers user delight is repackaged as attribution proof for sp
 
 Campus Picks moves students from passive scrolling to active cheering by combining real-time proximity alerts, frictionless virtual bets, and an on-the-spot merch store. The university receives concrete attendance and engagement numbers, sponsors get audit-ready exposure stats, and we generate sustainable income through ads, gear sales, and a planned premium layer—**all validated by the metrics already live in our dashboards.**
 
+
+
+
