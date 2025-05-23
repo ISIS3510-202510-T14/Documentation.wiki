@@ -87,8 +87,6 @@ Campus Picks moves students from passive scrolling to active cheering by combini
 
 # 2. Micro-optimisations Strategies
 
-## 2.1 Micro-optimisations applied to Matches feature
-
 | #     | Local change                                                                             | Why it qualifies as a **micro-optimisation**                                                                                                                                                                                              |
 | ----- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **1** | **Single-pass status bucketing** – replace three separate `.where()` calls with one loop | We keep the overall complexity **O(n)** and touch only a few lines; we simply avoid two extra passes over the same list and three temporary allocations.                                                                                  |
@@ -99,7 +97,7 @@ Campus Picks moves students from passive scrolling to active cheering by combini
 
 ---
 
-### 1 · Single-pass status bucketing
+## 1 · Single-pass status bucketing
 
 ```diff
 - liveMatches     = matches.where((m) => m.status.toLowerCase() == 'live').toList();
@@ -137,7 +135,7 @@ _Single-pass bucketing_ is a micro-optimisation because it tweaks just a few sta
 | Slow/jank frames (red bars over 16 ms)                                    | several spikes             | single minor spike        | visibly smoother |
 
 
-### 2. Android Notifications
+## 2. Android Notifications
 
 ```diff
 
@@ -292,7 +290,7 @@ This confined, statement-level change that removes redundant object creation—w
 
 
 
-### 3 · `itemExtent` + `cacheExtent` in `ListView.builder`
+## 3 · `itemExtent` + `cacheExtent` in `ListView.builder`
 
 ```diff
 -return ListView.builder(
@@ -328,6 +326,22 @@ This confined, statement-level change that removes redundant object creation—w
 | **Effective FPS**                | ~59 FPS                     | ~60 FPS                              |       |
 
 
+## **Batch insertion for Recommended Bet persistence & Constant-time favourite look-ups**
+
+**Screenshots Before Micro-optimisations: **
+![image](https://github.com/user-attachments/assets/1a2bd319-f584-4050-aac4-20b4f7eef40d)
+![image](https://github.com/user-attachments/assets/046aba56-e045-4c4c-b5b1-26345f9c5841)
+
+** Screenshots After Micro-optimisations: **
+![image](https://github.com/user-attachments/assets/51d7f2df-dc6c-421e-a798-28fbda1416eb)
+![image](https://github.com/user-attachments/assets/03b1ccbc-7d66-475f-9648-a0f0a298a2f8)
+
+**Results: **
+
+| Metric                                                    | Baseline | After        | Δ       |
+| --------------------------------------------------------- | -------- | ------------ | ------- |
+| fetchMatches execution time                               | 86.3 ms  | **6.2 ms**   | ↓ 93%   |
+| insertRecommendedBets (is called by fetchRecommendedBets) | 12.9 ms  | **< 3.1 ms** | ↓ ≥ 76% |
 
 
 
