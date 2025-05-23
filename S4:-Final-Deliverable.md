@@ -94,6 +94,8 @@ Campus Picks moves students from passive scrolling to active cheering by combini
 | **1** | **Single-pass status bucketing** – replace three separate `.where()` calls with one loop | We keep the overall complexity **O(n)** and touch only a few lines; we simply avoid two extra passes over the same list and three temporary allocations.                                                                                  |
 | **2** | **Cached `AndroidNotificationDetails` instances**                                        | Creating these objects and marshalling them through the platform channel is expensive. By turning them into `static const` singletons we allocate them once at class-load time and reuse forever. No API, logic, or architecture changes. |
 | **3** | `itemExtent` + `cacheExtent` in `ListView.builder`                                       | The visual design is unchanged; we just give the Flutter engine a fixed height hint and pre-fetch off-screen items. This trims layout time and prevents “jank” while scrolling.                                                           |
+| **4** |**Batch insertion for Recommended Bet persistence**: replaced N individual SQLite `INSERT` calls with a single batch transaction via `insertRecommendedBetsBatch(...)`. | Eliminates per-row journaling and multiple round-trips, reducing write time from O(N) separate operations to one, cutting database I/O by ~N×.     |
+| **5** |**Constant-time favourite look-ups**: convert the `favIds` list into a `Set` once (`favSet = favIds.toSet()`) and use `favSet.contains(id)` instead of `List.contains`. | Changes membership test from O(F) per check to O(1), transforming overall loop complexity from O(M·F) to O(M+F), significantly speeding up the loop. |
 
 ---
 
@@ -133,8 +135,7 @@ _Single-pass bucketing_ is a micro-optimisation because it tweaks just a few sta
 | `fetchMatches` – self time                                                | 256 ms                     | **102 ms**                | −60 %            |
 | Avg UI frame time when specifically when changing to the matches view     | 11-12 ms                   | 6-7 ms                    | ≈ −40 %          |
 | Slow/jank frames (red bars over 16 ms)                                    | several spikes             | single minor spike        | visibly smoother |
-| **Batch insertion for Recommended Bet persistence**: replaced N individual SQLite `INSERT` calls with a single batch transaction via `insertRecommendedBetsBatch(...)`. | Eliminates per-row journaling and multiple round-trips, reducing write time from O(N) separate operations to one, cutting database I/O by ~N×.     |
-| **Constant-time favourite look-ups**: convert the `favIds` list into a `Set` once (`favSet = favIds.toSet()`) and use `favSet.contains(id)` instead of `List.contains`. | Changes membership test from O(F) per check to O(1), transforming overall loop complexity from O(M·F) to O(M+F), significantly speeding up the loop. |
+
 
 ### 2. Android Notifications
 
