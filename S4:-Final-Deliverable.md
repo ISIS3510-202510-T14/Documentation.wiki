@@ -15,7 +15,7 @@
   - [3.4 Local Storage Strategies](#34-local-storage-strategies)  
   - [3.5 Multi-threading Strategies](#35-multi-threading-strategies)  
   - [3.5 Caching Strategies](#35-caching-strategies)  
-. [4. Ethics Video](#4-ethics-video)
+- [4. Ethics Video](#4-ethics-video)
 
 
 
