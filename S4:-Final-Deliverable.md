@@ -15,6 +15,7 @@
   - [3.4 Local Storage Strategies](#34-local-storage-strategies)  
   - [3.5 Multi-threading Strategies](#35-multi-threading-strategies)  
   - [3.5 Caching Strategies](#35-caching-strategies)  
+. [4. Ethics Video](#4-ethics-video)
 
 
 
@@ -166,5 +167,9 @@ Campus Picks moves students from passive scrolling to active cheering by combini
 	Implements a time-based caching mechanism with a 10-minute expiration to quickly retrieve product data without unnecessary network requests. The cache is invalidated after the defined period to maintain data freshness.
 	
 - **Image caching strategy for Products :** Uses `cached_network_image` to locally cache product images in the `ProductDetailPage`, enhancing performance by avoiding redundant network requests and improving offline experience.
+
+
+# 4. Ethics Video
+
 
 
