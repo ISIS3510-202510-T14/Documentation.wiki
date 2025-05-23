@@ -401,7 +401,7 @@ This confined, statement-level change that removes redundant object creation—w
 ### Sprint 3
 
  -  Bookmark support for favorite matches.
-  - Allows users to “star” matches in the calendar; starred items can be filtered to locate favorite matches faster.
+   - Allows users to “star” matches in the calendar; starred items can be filtered to locate favorite matches faster.
   
 - User bet History
   - Displays a  list of every wager (team, sport, date).
