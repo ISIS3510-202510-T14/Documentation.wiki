@@ -1,9 +1,12 @@
-## 2. Value Proposition  
+
+
+
+# 2. Value Proposition  
 
 
 
 
-### 2.1  Student-Side Value  
+## 2.1  Student-Side Value  
 
 | **Implemented capability** | **How it works in the app** | **Tangible benefit for the student** |
 |----------------------------|-----------------------------|--------------------------------------|
@@ -25,7 +28,7 @@
 
 ---
 
-### 2.3  Sponsor & Merchant Value  
+## 2.3  Sponsor & Merchant Value  
 
 | Implemented metric                    | Sponsor-facing insight                                   | Practical use                                       |
 | ------------------------------------- | -------------------------------------------------------- | --------------------------------------------------- |
@@ -35,7 +38,7 @@
 
 ---
 
-### 2.4  Revenue Model Supported by These Metrics  
+## 2.4  Revenue Model Supported by These Metrics  
 
 | Stream                                 | Key data that makes it work                                                     | Why it scales                                                                |
 | -------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -45,7 +48,7 @@
 
 ---
 
-### 2.5  The Data Loop in Practice  
+## 2.5  The Data Loop in Practice  
 
 1. **Capture** – GPS pings, bet logs, product views, API telemetry.  
 2. **Insight** – Dashboards answer Type 1 (reliability), Type 2 (contextual triggers), and Type 3 (engagement gaps).  
@@ -58,7 +61,7 @@ The same data that powers user delight is repackaged as attribution proof for sp
 
 ---
 
-### 2.6  Bottom Line  
+## 2.6  Bottom Line  
 
 Campus Picks moves students from passive scrolling to active cheering by combining real-time proximity alerts, frictionless virtual bets, and an on-the-spot merch store. The university receives concrete attendance and engagement numbers, sponsors get audit-ready exposure stats, and we generate sustainable income through ads, gear sales, and a planned premium layer—**all validated by the metrics already live in our dashboards.**
 
