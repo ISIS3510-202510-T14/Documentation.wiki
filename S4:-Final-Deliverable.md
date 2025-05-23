@@ -419,8 +419,8 @@ This confined, statement-level change that removes redundant object creation—w
 |    2      |    2      |          Does the user seem to be at a university sports venue during a game?          |
 |    2      |    2      |          Does the user seem to be near a university sports event?                      |
 |    2      |    2      |          Has the user placed multiple bets on the same team recently?                  |
-|    3      |    2      |          How many times have connection errors occurred across all endpoints in the last week?          |
-|    3      |    2      |          What is the average response time for key API endpoints over the last week, and are there any noticeable slowdowns?  |
+|    3      |    1      |          How many times have connection errors occurred across all endpoints in the last week?          |
+|    3      |    1      |          What is the average response time for key API endpoints over the last week, and are there any noticeable slowdowns?  |
 |    3      |    2      |          What sports events series gather the least attention from our users?          |
 
 ---
