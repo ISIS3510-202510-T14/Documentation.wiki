@@ -1,7 +1,5 @@
 ## 2. Value Proposition  
-*(Based strictly on what is in code, in dashboards, and in the revenue plan today)*  
 
----
 
 
 
@@ -65,5 +63,84 @@ The same data that powers user delight is repackaged as attribution proof for sp
 Campus Picks moves students from passive scrolling to active cheering by combining real-time proximity alerts, frictionless virtual bets, and an on-the-spot merch store. The university receives concrete attendance and engagement numbers, sponsors get audit-ready exposure stats, and we generate sustainable income through ads, gear sales, and a planned premium layer—**all validated by the metrics already live in our dashboards.**
 
 
+# 3. **Functionalities and design details**
+## 3.1 **Delivered features**
+
+### Sprint 2
+
+- Real-Time Betting prompt Trigger
+- Context-Aware notifications about ongoing or upcoming sports events
+- Smart Bet Recommendations identifying repeated bets on the same team and generate personalized bet recommendations
+- User authentication 
+- External Sports Calendar integration
+- Bet selection a& Bet Slip Confirmation
+
+### Sprint 3
+
+ -  Bookmark support for favorite matches.
+ - User bet History
+ 
+### Sprint 4
+
+-  Implemented In-App Merchandise Marketplace:
+    - Displays a native catalog of official university gear and items.
+    - Displays product name, price, image, and category for each item in a scrollable list.
+    - Retrieves product listings from the backend API and renders them in-app.
+
+  - Implemented Product Detail View:
+    - Displays product information including images, price, description, and view count.  Leverages view count visibility to reinforce purchase intent.
+    -   Tracks each user's product views locally enabling personalized recommendations and improved product relevance.
+
+- Shopping cart:
+    - Allows users to mark products they intend to buy, storing those selections locally on the device.
+
+
+--- 
+
+## 3.2 **BQ**
+
+| BQ Type | Business Question                                                                                                         |
+|---------|---------------------------------------------------------------------------------------------------------------------------|
+| 3       | Which features do users attempt to access but abandon before completing an action, and what might be causing this behavior? |
+| 4       | Which marketplace brands or product categories receive the highest number of product views?                                |
+| 4       | We are a marketplace that allows universities to offer branded merchandise. What are the most popular university teams among students based on their betting activity? |
+
+---
+
+## 3.3 **EC Strategies**
+
+- **Product View Synchronization:**  
+  Product view events are captured locally when the user is offline and synchronized with the backend as soon as connectivity is restored. This synchronization occurs automatically upon detecting network reconnection.
+- **Product Data Caching:**  
+  The app checks connectivity status before making network requests. If offline, it fetches product data directly from local storage instead of making HTTP requests. Product data fetched from the backend is cached locally using SQLite. Cached data is displayed when offline in the Market Place View, ensuring continuous user experience and reducing backend requests upon reconnection
+
+---
+
+## 3.4 **Local Storage Strategies**
+
+- **Product Views Local Storage:**  
+  Product views are initially stored in an SQLite database on the device. A `synced` flag is maintained in each record to track synchronization status with the backend. Data remains persistent until synchronization is successfully completed.
+- **Persistent Storage with SQLite:**  
+  Product data is persistently stored using SQLite via the `sqflite` package. This ensures products are accessible offline and improves app resilience.
+
+---
+
+## 3.5 **Multi-threading Strategies**
+
+- **Asynchronous Task Handling for product views:**  
+  Long-running tasks, such as syncing product views and database operations, are managed asynchronously to ensure the UI remains responsive. Operations leverage Flutter’s built-in async/await mechanism to handle tasks without blocking the main thread.
+
+- **Asynchronous operations for products** 
+	Handled using Futures with `async/await` for network requests (`fetchProducts()`), database operations (`insertProduct()`), and caching mechanisms (in-memory caching in `ProductRepository`). Background JSON parsing is offloaded to isolates using `compute()` to maintain UI responsiveness during heavy data processing tasks. Error handling (`try-catch-finally`) ensures robustness, proper fallback to local storage on connectivity failures, and detailed API metrics logging.
+
+---
+
+
+## 3.5 **Caching Strategies**
+
+- **In-memory Cache for Product Data:**  
+	Implements a time-based caching mechanism with a 10-minute expiration to quickly retrieve product data without unnecessary network requests. The cache is invalidated after the defined period to maintain data freshness.
+	
+- **Image caching strategy for Products :** Uses `cached_network_image` to locally cache product images in the `ProductDetailPage`, enhancing performance by avoiding redundant network requests and improving offline experience.
 
 
