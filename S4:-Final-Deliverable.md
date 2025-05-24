@@ -456,6 +456,7 @@ This confined, statement-level change that removes redundant object creation—w
 - **Persistent Storage with SQLite:**  
   Product data is persistently stored using SQLite via the `sqflite` package. This ensures products are accessible offline and improves app resilience.
 
+
 ---
 
 ## 3.5 **Multi-threading Strategies**
@@ -465,6 +466,8 @@ This confined, statement-level change that removes redundant object creation—w
 
 - **Asynchronous operations for products** 
 	Handled using Futures with `async/await` for network requests (`fetchProducts()`), database operations (`insertProduct()`), and caching mechanisms (in-memory caching in `ProductRepository`). Background JSON parsing is offloaded to isolates using `compute()` to maintain UI responsiveness during heavy data processing tasks. Error handling (`try-catch-finally`) ensures robustness, proper fallback to local storage on connectivity failures, and detailed API metrics logging.
+
+-  **Asynchronous I/O for Cart Items:** Asynchronous I/O: all database reads/writes (`_loadCartItems()`, `addToCart()`, `removeFromCart()`, `clearCart()`) and HTTP checkout calls (`create()`) use `async`/`await`, keeping the main thread free for a responsive UI.
 
 ---
 
