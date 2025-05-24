@@ -441,7 +441,8 @@ This confined, statement-level change that removes redundant object creation—w
 
 ###  What are the most popular university teams among students based on their betting activity?
 
-![Imagen de WhatsApp 2025-05-23 a las 21 13 21_d62a23c9](https://github.com/user-attachments/assets/b51e4a2c-6e23-46d4-a025-852f9e64624d)
+![image](https://github.com/user-attachments/assets/79239197-e8bb-471d-88ae-6cddcbddd264)
+
 
 The Team Popularity Dashboard presents a consolidated overview of student betting behavior by ranking university teams according to both total stakes and bet frequency. It features two side-by-side tables: the first orders teams by cumulative wagered amounts and shows the corresponding number of bets, while the second ranks teams by the total count of individual bets and displays the aggregate stake for each. This dual-perspective analysis highlights which university brands command the greatest engagement in the marketplace and informs strategic decisions about the selection and promotion of branded merchandise. The dashboard is accessible at the /analytics/dashboard/team-popularity/ endpoint.
 
