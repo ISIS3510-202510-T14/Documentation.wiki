@@ -1,4 +1,3 @@
-
 # Table of Contents
 - [1. Value Proposition](#1-value-proposition)  
   - [1.1 Student-Side Value](#11-student-side-value)  
@@ -11,19 +10,19 @@
 - [3. Functionalities and design details](#3-functionalities-and-design-details)  
   - [3.1 Delivered features](#31-delivered-features)  
   - [3.2 BQ](#32-bq)  
-  - [3.3 EC Strategies](#33-ec-strategies)  
+  - [3.3 Details for BQ of Sprint 4](#33-details-for-bq-of-sprint-4)  
+  - [3.4 EC Strategies](#34-ec-strategies)  
   - [3.4 Local Storage Strategies](#34-local-storage-strategies)  
   - [3.5 Multi-threading Strategies](#35-multi-threading-strategies)  
-  - [3.5 Caching Strategies](#35-caching-strategies)  
-- [4. Ethics Video](#4-ethics-video)
+  - [3.6 Caching Strategies](#36-caching-strategies)  
+- [4. Ethics Video](#4-ethics-video)  
+- [5. Contributions](#5-contributions)  
+
 
 
 
 
 # 1. Value Proposition  
-
-
-
 
 ## 1.1  Student-Side Value  
 
