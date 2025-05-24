@@ -437,9 +437,29 @@ This confined, statement-level change that removes redundant object creation—w
 |    3      |    1      |          What is the average response time for key API endpoints over the last week, and are there any noticeable slowdowns?  |
 |    3      |    2      |          What sports events series gather the least attention from our users?          |
 
+## 3.3 Details for BQ of Sprint 4:
+
+
+###  What are the most popular university teams among students based on their betting activity?
+
+![Imagen de WhatsApp 2025-05-23 a las 21 13 21_d62a23c9](https://github.com/user-attachments/assets/b51e4a2c-6e23-46d4-a025-852f9e64624d)
+
+The Team Popularity Dashboard presents a consolidated overview of student betting behavior by ranking university teams according to both total stakes and bet frequency. It features two side-by-side tables: the first orders teams by cumulative wagered amounts and shows the corresponding number of bets, while the second ranks teams by the total count of individual bets and displays the aggregate stake for each. This dual-perspective analysis highlights which university brands command the greatest engagement in the marketplace and informs strategic decisions about the selection and promotion of branded merchandise. The dashboard is accessible at the /analytics/dashboard/team-popularity/ endpoint.
+
+### Which marketplace brands or product categories receive the highest number of product views?    
+![image](https://github.com/user-attachments/assets/e9bf1380-6330-4b71-a04c-b7c44495c623)
+![image](https://github.com/user-attachments/assets/94fcaa6a-d864-4c8a-8b47-a0e90c28c2f4)
+
+The Product Views Dashboard provides two clear, side-by-side bar charts that surface exactly which items and categories students interact with most in the marketplace—ranking the top 10 products by individual view count and aggregating views by category (e.g. Ropa, Hogar, Juguetes). These insights empower our partnerships team to demonstrate real engagement metrics to third-party vendors and sponsors, enabling more targeted co-promotions and revenue-share agreements. You can access it at the /analytics/product-views/ endpoint.
+
+### Which features do users attempt to access but abandon before completing an action, and what might be causing this behavior?
+![Imagen de WhatsApp 2025-05-18 a las 18 03 39_5090e9fb](https://github.com/user-attachments/assets/f750f6a5-3345-4f67-90b8-80d6458cae43)
+
+The Incomplete Actions Dashboard highlights exactly which flows users begin but don’t finish—showing, for example, counts of incomplete_bet and incomplete_registration over the last day. By surfacing these abandonment metrics in a simple bar chart, the product team can pinpoint friction points (e.g. a confusing bet slip UI or a cumbersome signup form) and prioritize targeted UX fixes. Reducing these drop-offs boosts overall engagement, completed bets, and user acquisition—making the app more valuable for both students and our institutional partners. You can view it at the /analytics/incomplete-actions/ endpoint.
+
 ---
 
-## 3.3 **EC Strategies**
+## 3.4 **EC Strategies**
 
 - **Product View Synchronization:**  
   Product view events are captured locally when the user is offline and synchronized with the backend as soon as connectivity is restored. This synchronization occurs automatically upon detecting network reconnection.
@@ -472,7 +492,7 @@ This confined, statement-level change that removes redundant object creation—w
 ---
 
 
-## 3.5 **Caching Strategies**
+## 3.6 **Caching Strategies**
 
 - **In-memory Cache for Product Data:**  
 	Implements a time-based caching mechanism with a 10-minute expiration to quickly retrieve product data without unnecessary network requests. The cache is invalidated after the defined period to maintain data freshness.
