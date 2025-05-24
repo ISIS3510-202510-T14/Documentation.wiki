@@ -502,5 +502,28 @@ The Incomplete Actions Dashboard highlights exactly which flows users begin but 
 
 # 4. Ethics Video
 
+# 5. Contributions
+
+- **David:**
+	- Implement BQ question "What are the most popular university teams among students based on their betting activity "
+	- Implemented Cart View for marketplace
+	-  Local Storage for Cart items
+	-  Modified Product Detail to add products to the Cart
+	- EC Strategy for items of Cart View
+	-  Uses asynchronous operations for CartViewModel
+
+- **Sebastián:** 
+	- Implemented BQ "Which features do users attempt to access but abandon before completing an action, and what might be causing this behavior?"
+	-  Implemented Marketplace view.
+	- Implemented caching and Local Storage Strategies for Market Place
+	- EC Strategy for Market Place
+	-  Uses asynchronous operations for MarketPlaceViewModel.
+
+- **Federico:**
+	- Implemented Product Detail for market place
+	- Implemented local Storage and Caching Images for the ProductDetailView
+	-  Implemented BQ "Which marketplace brands or product categories receive the highest number of product views"
+	- Use asynchronous operations for ProductDetailViewModel
+	- EC for views of ProductDetail
 
 
