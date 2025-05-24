@@ -445,6 +445,7 @@ This confined, statement-level change that removes redundant object creation—w
   Product view events are captured locally when the user is offline and synchronized with the backend as soon as connectivity is restored. This synchronization occurs automatically upon detecting network reconnection.
 - **Product Data Caching:**  
   The app checks connectivity status before making network requests. If offline, it fetches product data directly from local storage instead of making HTTP requests. Product data fetched from the backend is cached locally using SQLite. Cached data is displayed when offline in the Market Place View, ensuring continuous user experience and reducing backend requests upon reconnection
+- **Prevent Failed Checkouts in Cart Screen:** - We use an offline-first, connectivity-aware flow: all cart actions (add/remove/clear) write immediately to SQLite, and the “BUY NOW” button is disabled when offline—showing a friendly snackbar instead of attempting checkout—so we prevent failed network calls, avoid data loss or duplicate orders, and keep the UI predictable even on flaky connections.
 
 ---
 
