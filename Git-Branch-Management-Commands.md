@@ -1,4 +1,19 @@
 # Git Branch Management Commands
+0. **Stash**  
+You can stash just your unstaged changes (leaving any staged ones alone) with:
+
+```bash
+git stash push --keep-index
+```
+
+If you also want to include untracked files in that stash, add `-u`:
+
+```bash
+git stash push --keep-index -u
+```
+
+That’ll stash everything that isn’t currently in the index (i.e. all your unstaged changes, plus untracked if you used `-u`).
+
 
 1. **Update Local Remote References**  
    Fetch the latest changes from the remote repository:  
